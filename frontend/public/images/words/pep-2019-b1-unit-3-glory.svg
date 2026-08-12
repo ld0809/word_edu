@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">glory vocabulary illustration</title>
+  <desc id="desc">A science themed study illustration for the word glory</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(278 38% 93%)"/>
+  <path d="M88 126h1024M88 634h1024" stroke="hsl(278 38% 78%)" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(278 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">VOCABULARY</text>
+  <g transform="translate(0 8)"><path d="M528 212v160L392 584c-22 40 8 90 54 90h308c46 0 76-50 54-90L672 372V212" fill="hsl(278 38% 78%)" stroke="hsl(278 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M500 212h200M456 526h288" fill="none" stroke="hsl(278 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="600" cy="476" r="38" fill="hsl(278 42% 44%)" stroke="hsl(278 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M538 438 666 520M666 438 538 520" fill="none" stroke="hsl(278 34% 98%)" stroke-width="12"/></g>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(278 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">glory</text>
+</svg>

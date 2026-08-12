@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+.playwright-cli/
+*.tsbuildinfo
+.DS_Store
+__pycache__/
+db/learning_app.sqlite
+db/learning_app.sqlite-shm
+db/learning_app.sqlite-wal

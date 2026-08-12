@@ -1,0 +1,53 @@
+# 项目协作与知识库规则
+
+本文件是 `gaozhong_english` 的协作入口，规定实现约束、知识库位置和后续迭代的同步方式。
+
+## 项目概览
+
+- 这是一个位于 `frontend/` 的 React/Vite 前端 + `server/` 的 NestJS 后端组成的高中英语单词学习 MVP；学习卡优先使用按词条缓存的网络实拍图，检索按 Wikimedia Commons、Bing 图片搜索多候选择优，LoremFlickr 仅作低优先级兜底，全部失败时回退到按词条 ID 生成的 SVG。图片来源、作者、许可和审核状态由 `data/word-image-manifest.json` 记录，其中 30 个代表词使用人工维护的语义检索短语；学习服务会按清单 mtime 热更新图片映射。
+- 后端统一使用 `/api` 前缀；学习数据写入 `db/learning_app.sqlite`，词库以只读方式读取 `db/pep_senior_high_english_book1.sqlite`。
+- 当前产品流程是注册/登录、选择高中阶段、进入最多 10 个词的学习会话，并记录学习结果。
+- 学习卡直接展示释义、例句和词形变化；上一个/下一个导航固定在页面底部。权威组件说明见 [`docs/knowledge/components/learning-word-card.md`](docs/knowledge/components/learning-word-card.md)。
+
+## 知识库
+
+知识库根目录是 [`docs/knowledge`](docs/knowledge)，入口索引是 [`docs/knowledge/index.md`](docs/knowledge/index.md)。按领域拆分的条目如下：
+
+- 架构：[`architecture/system-overview.md`](docs/knowledge/architecture/system-overview.md)
+- 业务规则：[`business/authentication-and-learning.md`](docs/knowledge/business/authentication-and-learning.md)
+- 学习卡组件：[`components/learning-word-card.md`](docs/knowledge/components/learning-word-card.md)
+- 对外 API：[`public/api-contract.md`](docs/knowledge/public/api-contract.md)
+- 词库与数据管线：[`data/vocabulary-pipeline.md`](docs/knowledge/data/vocabulary-pipeline.md)
+- 本地运维：[`operations/local-development.md`](docs/knowledge/operations/local-development.md)
+
+知识条目必须使用标准相对 Markdown 链接；需要快速跳转时可以使用 `[[entry-name]]` 风格，但不能替代可解析的相对链接。每个条目都必须在标题后立即给出一句话摘要，并保留 `## Architecture`、`## API`、`## Usage`、`## Constraints` 四个稳定章节、源码引用和返回索引的链接。
+
+## 持续更新规则
+
+以下变化必须在同一迭代中更新对应知识条目和索引链接（如条目边界变化）：
+
+- 模块、数据流、数据库表、配置项、部署拓扑、工具类或命令变化：更新架构/运维条目。
+- 登录、权限、学习阶段、调度、记录状态或错误语义变化：更新业务条目和 API 条目。
+- React 页面、学习卡字段、交互、响应式行为或可访问性约束变化：更新组件条目。
+- 路由、请求体、响应体、认证方式或错误码变化：更新 API 条目。
+- 外部服务、来源、SDK、脚本集成或许可证状态变化：更新数据/架构条目，并记录新的 provenance；词卡网络图片必须在清单中保留来源页、作者、原图地址、许可和审核状态。
+- 词库 schema、外部来源、例句/音频/词形生成、审核状态或导入命令变化：更新数据条目。
+- 逐词插图生成脚本、资源覆盖率或图片路径契约变化：更新数据、组件和运维条目。
+- 开发命令、环境变量、数据库检查或测试流程变化：更新运维条目。
+
+一条事实只保留一个权威描述，其他条目通过链接引用它；不要在多个文件复制会漂移的规则。源码引用使用仓库内相对路径，涉及外部数据时同时写明来源、许可证状态和审核状态。`docs/robots.txt` 当前不存在，因此本轮不创建或更新公开文档导出规则；将来新增该文件后，公开文档变更必须同步检查它。
+
+## 验证要求
+
+文档改动后至少检查所有相对链接目标存在，并运行与改动风险匹配的检查。代码改动仍应按需要运行：
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run test:server
+npm run db:test
+npm run db:check
+```
+
+数据管线和本地启动命令以 [`docs/knowledge/operations/local-development.md`](docs/knowledge/operations/local-development.md) 为准。不要把数据库、浏览器会话、验证码、令牌或未审核外部素材写入知识库。

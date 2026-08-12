@@ -1,0 +1,107 @@
+{
+  "scope": "PEP 2019 ordinary senior high school English, compulsory book 1",
+  "retrieved_at": "2026-08-09",
+  "sources": [
+    {
+      "id": "source-pep-senior-vocab-json",
+      "kind": "repository-data",
+      "provider": "lfcypo/pep-senior-eng-vocab-json",
+      "title": "PEP senior English vocabulary JSON (internet-collected)",
+      "repository": "https://github.com/lfcypo/pep-senior-eng-vocab-json",
+      "commit": "de495b596bd270fde5cd8d131aaa954f7cf1592a",
+      "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+      "source_file": "data/raw/pep-senior-eng-vocab-vocabulary.json",
+      "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+      "license": null,
+      "license_status": "unavailable",
+      "license_evidence": "GitHub API license=null and repository tree at the pinned commit contains no LICENSE file.",
+      "license_evidence_url": "https://api.github.com/repos/lfcypo/pep-senior-eng-vocab-json",
+      "verification_status": "pending",
+      "note": "The upstream README says this list was collected from the internet and manually organized; it is not a publisher-issued digital word list. Upstream license is unavailable. Verify against the printed 2019 textbook before marking reviewed."
+    },
+    {
+      "id": "source-pep-senior-vocab-readme",
+      "kind": "provenance-note",
+      "provider": "lfcypo/pep-senior-eng-vocab-json",
+      "title": "Upstream README provenance statement",
+      "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/README.md",
+      "license": null,
+      "license_status": "unavailable",
+      "verification_status": "pending",
+      "note": "README: content collected from the internet and organized by scripts and manual work; no license declaration."
+    },
+    {
+      "id": "source-existing-words-ts",
+      "kind": "existing-app-data",
+      "provider": "local-app",
+      "path": "frontend/src/data/words.ts",
+      "extracted_subset": "data/raw/existing-challenge-sample.json",
+      "license": null,
+      "license_status": "not-applicable",
+      "verification_status": "pending",
+      "note": "The existing challenge sample is retained as an application-level cross-check, not as publisher evidence."
+    },
+    {
+      "id": "source-pep-2019-b1-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 必修第一册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8e62f140-1990-411e-8831-59a69bb53c1d&catalogType=tchMaterial&subCatalog=dzjc&page=19",
+      "asset_url": "https://r3-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/8e62f140-1990-411e-8831-59a69bb53c1d.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%80%E5%86%8C_1756191750259.pdf",
+      "source_file": "data/raw/pep-b1-official-pages.json",
+      "sha256": "9c08267d5c77eb32f415824a02790421c36625b79099cbbf64cc4bc2348a71bb",
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 119-138 were captured from the user's already logged-in Edge session; vocabulary appendix pages 125-131 contain the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-dictionaryapi-dev",
+      "kind": "dictionary-api",
+      "provider": "dictionaryapi.dev",
+      "title": "Free Dictionary API pronunciation metadata",
+      "url": "https://dictionaryapi.dev/",
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Only external audio URLs and returned phonetic text are stored. The API response does not provide a per-file license; audio files are not downloaded or redistributed."
+    },
+    {
+      "id": "source-lemminflect-0.2.3",
+      "kind": "generated-data",
+      "provider": "lemminflect",
+      "title": "lemminflect 0.2.3 inflection candidates",
+      "url": "https://github.com/bjascob/lemminflect",
+      "license": "MIT",
+      "license_status": "provided",
+      "verification_status": "pending",
+      "note": "Generated inflection candidates are retained as pending and require textbook-context review."
+    },
+    {
+      "id": "source-tatoeba-cc-sentences",
+      "kind": "example-sentence-api",
+      "provider": "Tatoeba",
+      "title": "Tatoeba English sentences with direct Mandarin translations",
+      "url": "https://api.tatoeba.org/v1/sentences",
+      "source_file": "data/raw/pep-b1-tatoeba-examples.json",
+      "sha256": "2204ed82f7986f59979f84ec6de998eed5123047313fb6420e37fb939c92ef1b",
+      "license": "Mixed per-sentence Creative Commons licenses",
+      "license_status": "provided",
+      "verification_status": "pending",
+      "note": "Captured with lang=eng, trans:lang=cmn, trans:is_direct=yes, is_unapproved=no, trans:is_unapproved=no, showtrans=matching, limit=100, and sort=relevance. Each selected row preserves sentence and translation IDs, owners, and licenses. Selection requires an exact whole-word or normalized literal-phrase match and an English sentence no longer than 160 characters. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-edge-tts",
+      "kind": "generated-audio",
+      "provider": "edge-tts",
+      "title": "Microsoft Edge Neural generated pronunciation audio",
+      "url": "https://github.com/rany2/edge-tts",
+      "wrapper_url": "https://github.com/travisvn/openai-edge-tts",
+      "source_file": "data/audio/pep-2019-b1/en-US-AvaNeural/",
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "366 local MP3 files generated with en-US-AvaNeural at -10%. The Edge online service terms do not establish redistribution permission; retain for local study use and review before publishing. No credentials, cookies, or tokens were stored."
+    }
+  ]
+}

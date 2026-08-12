@@ -1,0 +1,246 @@
+{
+  "generated_at": "2026-08-09T01:22:35Z",
+  "scope": {
+    "textbook_id": "pep-2019-b1",
+    "title": "普通高中教科书 英语 必修第一册",
+    "edition": "2019",
+    "units": [
+      "Welcome Unit",
+      "Unit 1",
+      "Unit 2",
+      "Unit 3",
+      "Unit 4",
+      "Unit 5"
+    ]
+  },
+  "source": {
+    "id": "source-pep-senior-vocab-json",
+    "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+    "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+    "source_file": "data/raw/pep-senior-eng-vocab-vocabulary.json",
+    "verification_status": "pending",
+    "license": null,
+    "license_status": "unavailable",
+    "manifest_validation": {
+      "verified": true,
+      "manifest": {
+        "scope": "PEP 2019 ordinary senior high school English, compulsory book 1",
+        "retrieved_at": "2026-08-09",
+        "sources": [
+          {
+            "id": "source-pep-senior-vocab-json",
+            "kind": "repository-data",
+            "title": "PEP senior English vocabulary JSON (internet-collected)",
+            "repository": "https://github.com/lfcypo/pep-senior-eng-vocab-json",
+            "commit": "de495b596bd270fde5cd8d131aaa954f7cf1592a",
+            "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+            "source_file": "data/raw/pep-senior-eng-vocab-vocabulary.json",
+            "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+            "license": null,
+            "license_status": "unavailable",
+            "license_evidence": "GitHub API license=null and repository tree at the pinned commit contains no LICENSE file.",
+            "license_evidence_url": "https://api.github.com/repos/lfcypo/pep-senior-eng-vocab-json",
+            "verification_status": "pending",
+            "note": "The upstream README says this list was collected from the internet and manually organized; it is not a publisher-issued digital word list. Upstream license is unavailable. Verify against the printed 2019 textbook before marking reviewed."
+          },
+          {
+            "id": "source-pep-senior-vocab-readme",
+            "kind": "provenance-note",
+            "title": "Upstream README provenance statement",
+            "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/README.md",
+            "license": null,
+            "license_status": "unavailable",
+            "verification_status": "pending",
+            "note": "README: content collected from the internet and organized by scripts and manual work; no license declaration."
+          },
+          {
+            "id": "source-existing-words-ts",
+            "kind": "existing-app-data",
+            "path": "frontend/src/data/words.ts",
+            "extracted_subset": "data/raw/existing-challenge-sample.json",
+            "license": null,
+            "license_status": "not-applicable",
+            "verification_status": "pending",
+            "note": "The existing challenge sample is retained as an application-level cross-check, not as publisher evidence."
+          }
+        ]
+      },
+      "source": {
+        "id": "source-pep-senior-vocab-json",
+        "kind": "repository-data",
+        "title": "PEP senior English vocabulary JSON (internet-collected)",
+        "repository": "https://github.com/lfcypo/pep-senior-eng-vocab-json",
+        "commit": "de495b596bd270fde5cd8d131aaa954f7cf1592a",
+        "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+        "source_file": "data/raw/pep-senior-eng-vocab-vocabulary.json",
+        "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+        "license": null,
+        "license_status": "unavailable",
+        "license_evidence": "GitHub API license=null and repository tree at the pinned commit contains no LICENSE file.",
+        "license_evidence_url": "https://api.github.com/repos/lfcypo/pep-senior-eng-vocab-json",
+        "verification_status": "pending",
+        "note": "The upstream README says this list was collected from the internet and manually organized; it is not a publisher-issued digital word list. Upstream license is unavailable. Verify against the printed 2019 textbook before marking reviewed."
+      },
+      "reason": "manifest path/hash/scope/URL verified"
+    }
+  },
+  "counts": {
+    "source_records_all_books": 2569,
+    "source_records_book_1": 329,
+    "imported_entries": 323,
+    "imported_senses": 405,
+    "base_forms": 323,
+    "pronunciations": 0,
+    "rejected_records": 6
+  },
+  "entries_by_unit": {
+    "Welcome Unit": 50,
+    "Unit 1": 54,
+    "Unit 2": 53,
+    "Unit 3": 55,
+    "Unit 4": 64,
+    "Unit 5": 47
+  },
+  "rejections": [
+    {
+      "record_index": 29,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Welcome Unit",
+        "english": "leave...alone",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "不打扰；不惊动"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 59,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "（书、讲话、节目等的）主题"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 57,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Unit 1",
+        "english": "prefer...to...",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "喜欢……多于……"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 214,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Unit 3",
+        "english": "compare...with/to...",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "与……比较"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 212,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Unit 3",
+        "english": "cut...out",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "停止做（或使用、食用）；剪下"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 202,
+      "record": {
+        "book": "必修第一册",
+        "unit": "Unit 3",
+        "english": "million",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "一百万"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    }
+  ],
+  "coverage": {
+    "entries_with_entry_source": {
+      "count": 323,
+      "total": 323,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 405,
+      "total": 405,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 323,
+      "total": 323,
+      "percent": 100.0
+    }
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 323,
+      "total": 323,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 405,
+      "total": 405,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 323,
+      "total": 323,
+      "percent": 100.0
+    }
+  },
+  "coverage_notes": {
+    "pronunciation": "0%; source JSON does not provide pronunciation data",
+    "inflected_forms": "not imported; source JSON does not provide a reliable inflection table"
+  },
+  "challenge_cross_check": {
+    "entry_present": true,
+    "existing_words_source_linked": true,
+    "source_file": "frontend/src/data/words.ts",
+    "note": "The existing words.ts sample is used only as a provenance cross-check; source verification remains pending."
+  },
+  "gaps": [
+    "The upstream README describes this as internet-collected and manually organized, not an official publisher word list.",
+    "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+    "6 source records were rejected for missing/invalid English or meaning fields and retained in import_rejections rather than fabricated.",
+    "Pronunciations, example sentences, collocations, images, and inflected forms require separate authoritative sources and are not inferred here."
+  ]
+}

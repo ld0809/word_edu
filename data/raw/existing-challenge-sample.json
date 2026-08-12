@@ -1,0 +1,17 @@
+{
+  "extracted_from": "frontend/src/data/words.ts",
+  "lemma": "challenge",
+  "textbook_unit": "Unit 1 Teenage Life",
+  "senses": [
+    {
+      "part_of_speech": "n.",
+      "definitions": ["挑战", "艰巨任务"]
+    },
+    {
+      "part_of_speech": "v.",
+      "definitions": ["向……挑战", "考验"]
+    }
+  ],
+  "forms": ["challenge", "challenges", "challenged", "challenging"],
+  "note": "This is an application sample cross-check, not a publisher-issued vocabulary source. The SQLite importer links the challenge entry to source-existing-words-ts for provenance; the textbook-list senses remain the pinned upstream source until reviewed."
+}

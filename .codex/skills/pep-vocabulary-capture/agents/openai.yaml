@@ -1,0 +1,4 @@
+interface:
+  display_name: "PEP Vocabulary Capture"
+  short_description: "Capture and enrich PEP textbook vocabulary"
+  default_prompt: "Use $pep-vocabulary-capture to add the next PEP textbook vocabulary batch to this project SQLite database."

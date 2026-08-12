@@ -1,0 +1,344 @@
+import {
+  LeftOutlined,
+  LogoutOutlined,
+  ReloadOutlined,
+  RightOutlined,
+} from '@ant-design/icons'
+import { Alert, Button, Progress, Result, Spin, Tag } from 'antd'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ApiError, api, getSafeErrorMessage } from '../api/client'
+import type { LearningSession } from '../api/types'
+import { useAuth } from '../auth/auth-context'
+import { AppLogo } from '../components/AppLogo'
+import { WordFeedbackButton } from '../components/WordFeedbackButton'
+import { WordStudyCard } from '../components/WordStudyCard'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
+
+type PageStatus = 'loading' | 'ready' | 'error' | 'empty' | 'completed'
+
+function clampIndex(index: number, itemCount: number) {
+  if (itemCount === 0) return 0
+  return Math.max(0, Math.min(index, itemCount - 1))
+}
+
+function learningLoadFailureStatus(error: unknown): PageStatus {
+  return error instanceof ApiError && error.code === 'NO_WORDS_AVAILABLE'
+    ? 'empty'
+    : 'error'
+}
+
+export function LearningPage() {
+  const auth = useAuth()
+  const [status, setStatus] = useState<PageStatus>('loading')
+  const [session, setSession] = useState<LearningSession | null>(null)
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [recordedWordIds, setRecordedWordIds] = useState<Set<string>>(new Set())
+  const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [logoutError, setLogoutError] = useState('')
+  const [loggingOut, setLoggingOut] = useState(false)
+  const currentItem = session?.items[currentIndex]
+
+  useDocumentTitle(
+    status === 'completed'
+      ? '学习完成 · 知词'
+      : currentItem
+        ? `${currentItem.word.lemma} · 知词`
+        : '单词学习 · 知词',
+  )
+
+  const loadSession = useCallback(async () => {
+    setStatus('loading')
+    setSaveError('')
+    try {
+      const response = await api.getLearningSession()
+      setSession(response)
+      setCurrentIndex(clampIndex(response.currentIndex, response.items.length))
+      setRecordedWordIds(
+        new Set(
+          response.items.filter((item) => item.recorded).map((item) => item.word.id),
+        ),
+      )
+      setStatus(response.items.length > 0 ? 'ready' : 'empty')
+    } catch (error) {
+      setStatus(learningLoadFailureStatus(error))
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    void api
+      .getLearningSession()
+      .then((response) => {
+        if (!active) return
+        setSession(response)
+        setCurrentIndex(clampIndex(response.currentIndex, response.items.length))
+        setRecordedWordIds(
+          new Set(
+            response.items
+              .filter((item) => item.recorded)
+              .map((item) => item.word.id),
+          ),
+        )
+        setStatus(response.items.length > 0 ? 'ready' : 'empty')
+      })
+      .catch((error: unknown) => {
+        if (active) setStatus(learningLoadFailureStatus(error))
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const progressPercent = useMemo(() => {
+    if (!session?.items.length) return 0
+    return Math.round(((currentIndex + 1) / session.items.length) * 100)
+  }, [currentIndex, session])
+
+  function moveForward() {
+    if (!session) return
+    if (currentIndex >= session.items.length - 1) {
+      setStatus('completed')
+      return
+    }
+    setCurrentIndex((index) => index + 1)
+    setSaveError('')
+  }
+
+  async function recordAndAdvance() {
+    if (!session || !currentItem || saving) return
+    if (currentItem.recorded || recordedWordIds.has(currentItem.word.id)) {
+      moveForward()
+      return
+    }
+
+    setSaving(true)
+    setSaveError('')
+    try {
+      const response = await api.recordLearning(
+        session.sessionId,
+        currentItem.word.id,
+      )
+      setRecordedWordIds((current) => {
+        const next = new Set(current)
+        next.add(currentItem.word.id)
+        return next
+      })
+      if (response.completed || currentIndex >= session.items.length - 1) {
+        setStatus('completed')
+      } else {
+        const nextIndex =
+          Number.isInteger(response.currentIndex) && response.currentIndex > currentIndex
+            ? response.currentIndex
+            : currentIndex + 1
+        setCurrentIndex(clampIndex(nextIndex, session.items.length))
+      }
+    } catch (error) {
+      setSaveError(
+        getSafeErrorMessage(error, '学习记录保存失败，请重试。'),
+      )
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleLogout() {
+    setLoggingOut(true)
+    setLogoutError('')
+    try {
+      await auth.logout()
+    } catch (error) {
+      setLogoutError(getSafeErrorMessage(error, '退出失败，请稍后重试。'))
+    } finally {
+      setLoggingOut(false)
+    }
+  }
+
+  return (
+    <div className="learn-page">
+      <header className="learn-header">
+        <div className="learn-header-inner">
+          <AppLogo />
+          <div className="account-actions">
+            <span className="account-email" title={auth.user?.email}>
+              {auth.user?.email}
+            </span>
+            <Button
+              type="text"
+              icon={<LogoutOutlined />}
+              onClick={handleLogout}
+              loading={loggingOut}
+              aria-label="退出账号"
+            >
+              退出
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {logoutError && (
+        <Alert
+          className="global-alert"
+          type="error"
+          showIcon
+          closable
+          title={logoutError}
+          onClose={() => setLogoutError('')}
+        />
+      )}
+
+      <main className="learning-main">
+        {status === 'loading' && (
+          <div className="content-state" role="status" aria-live="polite">
+            <Spin size="large" />
+            <span>正在安排本次学习</span>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <Result
+            status="warning"
+            title="暂时无法加载学习内容"
+            subTitle="请检查网络连接后重新加载。"
+            extra={
+              <Button
+                type="primary"
+                icon={<ReloadOutlined />}
+                onClick={loadSession}
+                aria-label="重新加载"
+              >
+                重新加载
+              </Button>
+            }
+          />
+        )}
+
+        {status === 'empty' && (
+          <Result
+            status="info"
+            title="今天没有待学习的单词"
+            subTitle="稍后回来，系统会根据学习记录安排复习。"
+            extra={
+              <Button
+                icon={<ReloadOutlined />}
+                onClick={loadSession}
+                aria-label="刷新学习计划"
+              >
+                刷新学习计划
+              </Button>
+            }
+          />
+        )}
+
+        {status === 'completed' && (
+          <Result
+            status="success"
+            title="本次学习已完成"
+            subTitle="学习记录已保存，下一次会按复习节奏重新安排。"
+            extra={
+              <Button
+                type="primary"
+                icon={<ReloadOutlined />}
+                onClick={loadSession}
+                aria-label="再学一组"
+              >
+                再学一组
+              </Button>
+            }
+          />
+        )}
+
+        {status === 'ready' && session && currentItem && (
+          <div className={`learning-workspace${saveError ? ' has-save-error' : ''}`}>
+            <section className="session-overview" aria-label="本次学习进度">
+              <div className="session-title-row">
+                <div>
+                  <span className="session-kicker">今日学习</span>
+                  <strong>
+                    {currentIndex + 1} / {session.items.length}
+                  </strong>
+                </div>
+                <div className="session-counts">
+                  <Tag color="orange">复习 {session.reviewCount}</Tag>
+                  <Tag color="green">新词 {session.newCount}</Tag>
+                </div>
+              </div>
+              <Progress
+                percent={progressPercent}
+                showInfo={false}
+                strokeColor="#237a57"
+                railColor="#e6ebe8"
+                aria-label={`学习进度 ${currentIndex + 1} / ${session.items.length}`}
+              />
+            </section>
+
+            <p className="sr-only" role="status" aria-live="polite">
+              正在学习 {currentItem.word.lemma}，第 {currentIndex + 1} 个，共{' '}
+              {session.items.length} 个
+            </p>
+
+            <div className="word-feedback-row">
+              <WordFeedbackButton
+                wordId={currentItem.word.id}
+                lemma={currentItem.word.lemma}
+                sessionId={session.sessionId}
+              />
+            </div>
+
+            <WordStudyCard item={currentItem} />
+
+            <nav className="study-navigation" aria-label="单词学习导航">
+              {saveError && (
+                <Alert
+                  className="save-alert"
+                  type="error"
+                  showIcon
+                  title={saveError}
+                  action={
+                    <Button size="small" danger onClick={recordAndAdvance}>
+                      重试保存
+                    </Button>
+                  }
+                />
+              )}
+              <div className="study-navigation-inner">
+                <Button
+                  size="large"
+                  icon={<LeftOutlined />}
+                  disabled={currentIndex === 0 || saving}
+                  aria-label="上一个单词"
+                  onClick={() => {
+                    setCurrentIndex((index) => Math.max(0, index - 1))
+                    setSaveError('')
+                  }}
+                >
+                  上一个单词
+                </Button>
+                <Button
+                  type="primary"
+                  size="large"
+                  iconPlacement="end"
+                  icon={<RightOutlined />}
+                  loading={saving}
+                  disabled={saving}
+                  aria-label={
+                    saving
+                      ? '正在保存学习记录'
+                      : currentIndex === session.items.length - 1
+                        ? '完成本次学习'
+                        : '下一个单词'
+                  }
+                  onClick={recordAndAdvance}
+                >
+                  {currentIndex === session.items.length - 1
+                    ? '完成本次学习'
+                    : '下一个单词'}
+                </Button>
+              </div>
+            </nav>
+          </div>
+        )}
+      </main>
+    </div>
+  )
+}

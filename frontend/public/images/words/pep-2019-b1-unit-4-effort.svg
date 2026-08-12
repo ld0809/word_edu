@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">effort vocabulary illustration</title>
+  <desc id="desc">A emotion themed study illustration for the word effort</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(104 38% 93%)"/>
+  <path d="M88 126h1024M88 634h1024" stroke="hsl(104 38% 78%)" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(104 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">VOCABULARY</text>
+  <g transform="translate(0 8)"><path d="M600 606 348 372c-86-80-30-222 78-222 72 0 124 48 174 104 50-56 102-104 174-104 108 0 164 142 78 222L600 606Z" fill="hsl(104 38% 78%)" stroke="hsl(104 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M474 360c30-38 72-56 122-56M604 304c50 0 92 18 122 56" fill="none" stroke="hsl(104 42% 44%)" stroke-width="18" stroke-linecap="round"/></g>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(104 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">effort</text>
+</svg>

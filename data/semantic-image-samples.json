@@ -1,0 +1,212 @@
+[
+  {
+    "wordId": "pep-2019-b1-unit-2-admire",
+    "scene": "A learner looks at a work of art with appreciation.",
+    "searchQuery": "person looking at artwork museum",
+    "primaryIcon": "Eye",
+    "secondaryIcon": "Sparkles"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-1-adventure",
+    "scene": "A traveler follows a compass toward mountain peaks.",
+    "searchQuery": "mountain hiking adventure traveler",
+    "primaryIcon": "Compass",
+    "secondaryIcon": "Mountain"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-aid",
+    "scene": "A helping hand offers care to someone in need.",
+    "searchQuery": "first aid helping person",
+    "primaryIcon": "HandHeart",
+    "secondaryIcon": "LifeBuoy"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-architect",
+    "scene": "An architect plans a building with a ruler and blueprint.",
+    "searchQuery": "architect blueprint building plan",
+    "primaryIcon": "Ruler",
+    "secondaryIcon": "Building2"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-athlete",
+    "scene": "An athlete trains toward a medal.",
+    "searchQuery": "running athlete stadium",
+    "primaryIcon": "PersonStanding",
+    "secondaryIcon": "Medal"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-badminton",
+    "scene": "A badminton player serves a shuttlecock toward the target.",
+    "searchQuery": "badminton player shuttlecock",
+    "primaryIcon": "CircleDotDashed",
+    "secondaryIcon": "Trophy"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-1-ballet",
+    "scene": "A ballet dancer performs to music on stage.",
+    "searchQuery": "ballet dancer stage",
+    "primaryIcon": "PersonStanding",
+    "secondaryIcon": "Music"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-5-calligraphy",
+    "scene": "A calligrapher writes flowing characters with a pen.",
+    "searchQuery": "Chinese calligraphy writing",
+    "primaryIcon": "PenTool",
+    "secondaryIcon": "ScrollText"
+  },
+  {
+    "wordId": "pep-2019-b1-welcome-campus",
+    "scene": "Students learn and meet among school buildings on campus.",
+    "searchQuery": "school campus students",
+    "primaryIcon": "GraduationCap",
+    "secondaryIcon": "School"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-castle",
+    "scene": "A castle rises on a hill with towers and walls.",
+    "searchQuery": "castle hill",
+    "primaryIcon": "Castle",
+    "secondaryIcon": "Mountain"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-champion",
+    "scene": "A champion celebrates with a trophy.",
+    "searchQuery": "sports champion trophy",
+    "primaryIcon": "Trophy",
+    "secondaryIcon": "Medal"
+  },
+  {
+    "wordId": "pep-2019-b1-welcome-confidence",
+    "scene": "A confident student presents an idea to classmates.",
+    "searchQuery": "student presentation classroom",
+    "primaryIcon": "Presentation",
+    "secondaryIcon": "Sparkles"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-context",
+    "scene": "A learner understands a message by connecting words around it.",
+    "searchQuery": "people conversation discussion",
+    "primaryIcon": "MessagesSquare",
+    "secondaryIcon": "Lightbulb"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-credit-card",
+    "scene": "A credit card is used for a purchase.",
+    "searchQuery": "credit card payment",
+    "primaryIcon": "CreditCard",
+    "secondaryIcon": "CircleDollarSign"
+  },
+  {
+    "wordId": "pep-2019-b1-welcome-curious",
+    "scene": "A curious learner investigates a question with a magnifying glass.",
+    "searchQuery": "student magnifying glass discovery",
+    "primaryIcon": "Search",
+    "secondaryIcon": "Lightbulb"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-1-debate",
+    "scene": "Two speakers exchange arguments in a debate.",
+    "searchQuery": "debate speakers",
+    "primaryIcon": "MessagesSquare",
+    "secondaryIcon": "Mic"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-destination",
+    "scene": "A map pin marks the destination of a journey.",
+    "searchQuery": "travel destination landscape",
+    "primaryIcon": "MapPin",
+    "secondaryIcon": "Map"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-disaster",
+    "scene": "A storm alert signals a dangerous disaster.",
+    "searchQuery": "natural disaster storm",
+    "primaryIcon": "CloudLightning",
+    "secondaryIcon": "TriangleAlert"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-first-aid-kit",
+    "scene": "A first aid kit is ready for an emergency.",
+    "searchQuery": "first aid kit emergency",
+    "primaryIcon": "BriefcaseMedical",
+    "secondaryIcon": "HeartPulse"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-fitness",
+    "scene": "Fitness training builds strength with weights.",
+    "searchQuery": "fitness training weights",
+    "primaryIcon": "Dumbbell",
+    "secondaryIcon": "HeartPulse"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-flight",
+    "scene": "An airplane takes flight above the clouds.",
+    "searchQuery": "airplane flight clouds",
+    "primaryIcon": "Plane",
+    "secondaryIcon": "Cloud"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-5-global",
+    "scene": "A globe represents the shared world.",
+    "searchQuery": "Earth from space globe",
+    "primaryIcon": "Globe2",
+    "secondaryIcon": "UsersRound"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-2-hike",
+    "scene": "A hiker follows footprints along a mountain trail.",
+    "searchQuery": "hiking mountain trail",
+    "primaryIcon": "Mountain",
+    "secondaryIcon": "Footprints"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-injury",
+    "scene": "A bandage protects an injury during recovery.",
+    "searchQuery": "injury bandage treatment",
+    "primaryIcon": "Bandage",
+    "secondaryIcon": "HeartPulse"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-marathon",
+    "scene": "A marathon runner races against the clock.",
+    "searchQuery": "city marathon race pack runners street finish line",
+    "primaryIcon": "Timer",
+    "secondaryIcon": "Footprints"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-shelter",
+    "scene": "A shelter provides a safe place from the weather.",
+    "searchQuery": "emergency shelter people",
+    "primaryIcon": "House",
+    "secondaryIcon": "CloudRain"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-ski",
+    "scene": "A skier moves down a snowy mountain slope.",
+    "searchQuery": "skiing snowy mountain",
+    "primaryIcon": "MountainSnow",
+    "secondaryIcon": "PersonStanding"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-3-stress",
+    "scene": "Stress weighs on the mind and needs care.",
+    "searchQuery": "anxious student exam stress classroom",
+    "primaryIcon": "Brain",
+    "secondaryIcon": "CloudLightning"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-survivor",
+    "scene": "A survivor is supported and recovers after danger.",
+    "searchQuery": "disaster survivor support",
+    "primaryIcon": "LifeBuoy",
+    "secondaryIcon": "HeartPulse"
+  },
+  {
+    "wordId": "pep-2019-b1-unit-4-volcanic-eruption",
+    "scene": "A volcanic eruption sends flame and ash above a mountain.",
+    "searchQuery": "volcanic eruption volcano",
+    "primaryIcon": "Mountain",
+    "secondaryIcon": "Flame"
+  }
+]

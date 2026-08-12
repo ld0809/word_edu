@@ -1,0 +1,16 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Word study illustration</title>
+  <desc id="desc">An open book with a vocabulary card and a pencil</desc>
+  <rect width="1200" height="750" rx="28" fill="#EAF4EE"/>
+  <path d="M154 184C154 160.804 172.804 142 196 142H1004C1027.2 142 1046 160.804 1046 184V608C1046 631.196 1027.2 650 1004 650H196C172.804 650 154 631.196 154 608V184Z" fill="#F9FCFA" stroke="#B7D2C1" stroke-width="8"/>
+  <path d="M600 196V587" stroke="#C9DDD0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M244 240C349 208 461 214 563 270V567C456 513 346 511 244 541V240Z" fill="#FFFFFF" stroke="#A7C8B4" stroke-width="8"/>
+  <path d="M956 240C851 208 739 214 637 270V567C744 513 854 511 956 541V240Z" fill="#FFFFFF" stroke="#A7C8B4" stroke-width="8"/>
+  <path d="M314 310H486M314 362H520M314 414H454" stroke="#83B295" stroke-width="16" stroke-linecap="round"/>
+  <path d="M714 310H886M680 362H886M746 414H886" stroke="#83B295" stroke-width="16" stroke-linecap="round"/>
+  <rect x="454" y="438" width="292" height="136" rx="18" fill="#D8EBDD" stroke="#77A888" stroke-width="8"/>
+  <path d="M510 492H690M510 532H646" stroke="#4D8962" stroke-width="14" stroke-linecap="round"/>
+  <path d="M930 590L1007 513L1060 566L983 643L904 664L930 590Z" fill="#E0A65A" stroke="#9B6C32" stroke-width="8"/>
+  <path d="M1007 513L1031 489C1039.84 480.16 1054.16 480.16 1063 489L1081 507C1089.84 515.84 1089.84 530.16 1081 539L1060 566L1007 513Z" fill="#F3C77C" stroke="#9B6C32" stroke-width="8"/>
+  <path d="M905 664L930 590L983 643L905 664Z" fill="#F8E5C5"/>
+</svg>
