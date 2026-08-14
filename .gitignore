@@ -21,3 +21,7 @@ artifacts/
 db/learning_app.sqlite
 db/learning_app.sqlite-shm
 db/learning_app.sqlite-wal
+
+# The knowledge base under docs/ must be tracked. Override the global
+# ~/.gitignore_global `docs` rule for this repo (project gitignore wins).
+!docs/
