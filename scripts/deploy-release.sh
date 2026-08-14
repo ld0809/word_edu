@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Deploy gaozhong_english to the production server.
 #
-# Pattern (mirrors the aitodo project): push to origin, then on the server
-# download a release tarball into /opt/word_edu/releases/<ts>, reuse node_modules
-# when package.json version is unchanged, build server + frontend, point the
+# Pattern (mirrors the aitodo project's release-symlink + pm2 flow, adapted to
+# rsync the working tree from the local machine instead of pulling a GitHub
+# codeload tarball, which is unreliable from CN networks): push to origin, then
+# rsync the local tree into /opt/word_edu/releases/<ts>, reuse node_modules when
+# package.json version is unchanged, build server + frontend, point the
 # `current` symlink at the new release, restart the pm2 app, and probe health.
 #
 # Persistent data (databases, audio, the production .env) lives OUTSIDE the
@@ -101,13 +103,42 @@ if [[ "$SKIP_PUSH" != true ]]; then
 fi
 
 SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
+SSH_OPTS=(-i "$DEPLOY_SSH_KEY" -o StrictHostKeyChecking=accept-new)
 echo "[deploy] target=$SSH_TARGET"
 
-ssh -i "$DEPLOY_SSH_KEY" -o StrictHostKeyChecking=accept-new "$SSH_TARGET" \
-  "sudo -n env APP_ROOT='$APP_ROOT' REPO_URL='$DEPLOY_REPO_URL' BRANCH='$DEPLOY_BRANCH' PM2_APP='$PM2_APP' HEALTH_URL='$HEALTH_URL' HEALTH_RETRIES='$HEALTH_RETRIES' HEALTH_INTERVAL='$HEALTH_INTERVAL' ENV_BACKUP_PATH='$ENV_BACKUP_PATH' bash -s" <<'REMOTE'
+TS="$(date -u +%Y%m%dT%H%M%SZ)"
+NEW_RELEASE="$APP_ROOT/releases/$TS"
+echo "[deploy] new_release=$NEW_RELEASE"
+
+# Transfer the working tree from the local machine to the server via rsync.
+# The local tree is the source of truth that was just pushed; rsync avoids
+# depending on GitHub codeload (unreliable from CN networks). Deps, build
+# output, secrets, operational state and the persistent db/data dirs are
+# excluded - the server builds its own node_modules/dist, and runtime data
+# lives under /opt/word_edu/{db,data} outside the release.
+echo "[deploy] rsync local tree -> $SSH_TARGET:$NEW_RELEASE"
+ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "mkdir -p '$NEW_RELEASE'"
+rsync -az --delete \
+  --include '.env.example' \
+  --exclude '.env' \
+  --exclude '.env.*' \
+  --exclude '.git/' \
+  --exclude 'node_modules/' \
+  --exclude 'dist/' \
+  --exclude 'dist-server/' \
+  --exclude '.omc/' \
+  --exclude 'artifacts/' \
+  --exclude 'db/' \
+  --exclude 'data/' \
+  --exclude '*.tsbuildinfo' \
+  --exclude '.DS_Store' \
+  -e "ssh ${SSH_OPTS[*]}" \
+  "$ROOT_DIR/" "$SSH_TARGET:$NEW_RELEASE/"
+
+ssh "${SSH_OPTS[@]}" "$SSH_TARGET" \
+  "sudo -n env APP_ROOT='$APP_ROOT' TS='$TS' PM2_APP='$PM2_APP' HEALTH_URL='$HEALTH_URL' HEALTH_RETRIES='$HEALTH_RETRIES' HEALTH_INTERVAL='$HEALTH_INTERVAL' ENV_BACKUP_PATH='$ENV_BACKUP_PATH' bash -s" <<'REMOTE'
 set -euo pipefail
 
-command -v git >/dev/null 2>&1
 command -v node >/dev/null 2>&1
 command -v npm >/dev/null 2>&1
 command -v pm2 >/dev/null 2>&1
@@ -115,7 +146,6 @@ command -v curl >/dev/null 2>&1
 
 RELEASES_DIR="$APP_ROOT/releases"
 CURRENT_LINK="$APP_ROOT/current"
-TS="$(date -u +%Y%m%dT%H%M%SZ)"
 NEW_RELEASE="$RELEASES_DIR/$TS"
 PREV_RELEASE=""
 
@@ -123,23 +153,7 @@ if [[ -L "$CURRENT_LINK" ]]; then
   PREV_RELEASE="$(readlink -f "$CURRENT_LINK" || true)"
 fi
 
-echo "[deploy] new_release=$NEW_RELEASE"
 mkdir -p "$RELEASES_DIR"
-
-OWNER_REPO="$(echo "$REPO_URL" | sed -E 's#^git@github.com:##; s#^https://github.com/##; s#\.git$##')"
-if [[ "$OWNER_REPO" == "$REPO_URL" || "$OWNER_REPO" != */* ]]; then
-  echo "[deploy] unsupported repo url for codeload: $REPO_URL" >&2
-  exit 1
-fi
-
-ARCHIVE_URL="https://codeload.github.com/$OWNER_REPO/tar.gz/refs/heads/$BRANCH"
-ARCHIVE_FILE="/tmp/word_edu-$TS.tar.gz"
-echo "[deploy] download archive: $ARCHIVE_URL"
-curl -fL --retry 5 --retry-delay 2 --connect-timeout 20 --max-time 300 "$ARCHIVE_URL" -o "$ARCHIVE_FILE"
-
-mkdir -p "$NEW_RELEASE"
-tar -xzf "$ARCHIVE_FILE" -C "$NEW_RELEASE" --strip-components=1
-rm -f "$ARCHIVE_FILE"
 
 # Place the production .env (single root-level env for this project).
 if [[ -f "$ENV_BACKUP_PATH" ]]; then
