@@ -5,6 +5,19 @@ dist-server/
 *.tsbuildinfo
 .DS_Store
 __pycache__/
+
+# Secrets — never commit. Keep .env.example tracked as the template.
+.env
+.env.*
+!/.env.example
+
+# OMC operational state (sessions, runtime state, project memory). .codex/skills stays tracked.
+.omc/
+
+# E2E / debug artifacts (screenshots, generated audio).
+artifacts/
+
+# Runtime learning database (user data); vocab DB is seed data and stays tracked.
 db/learning_app.sqlite
 db/learning_app.sqlite-shm
 db/learning_app.sqlite-wal
