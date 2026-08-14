@@ -1,4 +1,16 @@
-import { IsIn, IsNumber, IsObject, IsOptional, IsString, MaxLength } from 'class-validator'
+import { Type } from 'class-transformer'
+import {
+  ArrayMaxSize,
+  ArrayMinSize,
+  IsArray,
+  IsIn,
+  IsNumber,
+  IsObject,
+  IsOptional,
+  IsString,
+  MaxLength,
+  ValidateNested,
+} from 'class-validator'
 
 export const WORD_FEEDBACK_ISSUE_TYPES = [
   'image_mismatch',
@@ -29,21 +41,30 @@ export class CreateLearningRecordDto {
   processData?: Record<string, unknown> | null
 }
 
-export class CreateWordFeedbackDto {
-  @IsString()
-  wordId!: string
-
+export class CreateWordFeedbackItemDto {
   @IsIn(WORD_FEEDBACK_ISSUE_TYPES)
   issueType!: WordFeedbackIssueType
 
   @IsOptional()
   @IsString()
-  sessionId?: string | null
+  @MaxLength(500)
+  note?: string | null
+}
+
+export class CreateWordFeedbackDto {
+  @IsString()
+  wordId!: string
 
   @IsOptional()
   @IsString()
-  @MaxLength(500)
-  note?: string | null
+  sessionId?: string | null
+
+  @IsArray()
+  @ArrayMinSize(1)
+  @ArrayMaxSize(WORD_FEEDBACK_ISSUE_TYPES.length)
+  @ValidateNested({ each: true })
+  @Type(() => CreateWordFeedbackItemDto)
+  items!: CreateWordFeedbackItemDto[]
 }
 
 export class ListWordFeedbackQueryDto {

@@ -11,7 +11,14 @@ import type {
   WordFeedbackIssueType,
   WordFeedbackStatus,
 } from './learning.dto.js'
-import { selectLearningItems, type LearningHistory, type UnlearnedWord } from './scheduler.js'
+import {
+  SESSION_NEW_LIMIT,
+  SESSION_REVIEW_LIMIT,
+  SESSION_WORD_LIMIT,
+  selectLearningItems,
+  type LearningHistory,
+  type UnlearnedWord,
+} from './scheduler.js'
 import { createWordImageUrlLoader } from './word-image-manifest.js'
 
 interface LearningSessionRow {
@@ -176,7 +183,9 @@ export class LearningService {
       history,
       unlearned,
       now,
-      limit: 10,
+      limit: SESSION_WORD_LIMIT,
+      maxReviews: SESSION_REVIEW_LIMIT,
+      maxNewWords: SESSION_NEW_LIMIT,
       random: this.options.random,
     })
 
@@ -218,6 +227,16 @@ export class LearningService {
       throwApiError(404, 'WORD_NOT_FOUND', '词库中不存在该单词')
     }
 
+    const uniqueItems = new Map<WordFeedbackIssueType, string | null>()
+    for (const item of input.items) {
+      const note =
+        typeof item.note === 'string' && item.note.trim() !== '' ? item.note.trim() : null
+      uniqueItems.set(item.issueType, note)
+    }
+    if (uniqueItems.size === 0) {
+      throwApiError(422, 'FEEDBACK_ITEMS_REQUIRED', '请至少选择一个问题类型')
+    }
+
     let sessionId: string | null = null
     if (typeof input.sessionId === 'string' && input.sessionId.trim() !== '') {
       const session = this.findSessionForUser(input.sessionId, user.id)
@@ -228,33 +247,43 @@ export class LearningService {
     }
 
     const createdAt = this.options.now().toISOString()
-    const id = randomUUID()
-    this.databases.learning
-      .prepare(
-        `INSERT INTO word_feedback
-          (id, user_id, word_id, lemma, session_id, issue_type, status, note, created_at, resolved_at)
-         VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?, NULL)`,
-      )
-      .run(
-        id,
-        user.id,
-        vocabularyWord.id,
-        vocabularyWord.lemma,
-        sessionId,
-        input.issueType,
-        typeof input.note === 'string' && input.note.trim() !== '' ? input.note.trim() : null,
-        createdAt,
-      )
+    const insert = this.databases.learning.prepare(
+      `INSERT INTO word_feedback
+        (id, user_id, word_id, lemma, session_id, issue_type, status, note, created_at, resolved_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?, NULL)`,
+    )
+    const created = this.databases.learning.transaction(() => {
+      return [...uniqueItems.entries()].map(([issueType, note]) => {
+        const id = randomUUID()
+        insert.run(
+          id,
+          user.id,
+          vocabularyWord.id,
+          vocabularyWord.lemma,
+          sessionId,
+          issueType,
+          note,
+          createdAt,
+        )
+        return {
+          id,
+          wordId: vocabularyWord.id,
+          lemma: vocabularyWord.lemma,
+          issueType,
+          status: 'open' as const,
+          sessionId,
+          note,
+          createdAt,
+        }
+      })
+    })()
 
     return {
-      id,
       wordId: vocabularyWord.id,
       lemma: vocabularyWord.lemma,
-      issueType: input.issueType,
-      status: 'open' as const,
       sessionId,
-      note: typeof input.note === 'string' && input.note.trim() !== '' ? input.note.trim() : null,
       createdAt,
+      items: created,
     }
   }
 
@@ -474,6 +503,13 @@ export class LearningService {
       .all(session.id) as SessionItemRow[]
     const words = new Map(itemRows.map((item) => [item.word_id, this.getVocabularyWord(item.word_id)]))
     const details = this.getVocabularyDetails(itemRows.map((item) => item.word_id))
+    const includeLastLearnedAt = this.options.nodeEnv !== 'production'
+    const lastLearnedAtByWordId = includeLastLearnedAt
+      ? this.getLastLearnedAtByWordIds(
+          session.user_id,
+          itemRows.map((item) => item.word_id),
+        )
+      : new Map<string, string>()
     const items = itemRows.map((item) => {
       const word = words.get(item.word_id)!
       const wordDetails = details.get(item.word_id)!
@@ -496,6 +532,9 @@ export class LearningService {
           audioUrl: word.audio_path ? `/api/audio/${encodeURIComponent(word.id)}` : null,
           imageUrl: word.image_url,
           imageAlt: word.image_alt,
+          ...(includeLastLearnedAt
+            ? { lastLearnedAt: lastLearnedAtByWordId.get(item.word_id) ?? null }
+            : {}),
         },
       }
     })
@@ -507,6 +546,25 @@ export class LearningService {
       newCount: items.filter((item) => item.type === 'new').length,
       items,
     }
+  }
+
+  private getLastLearnedAtByWordIds(userId: string, wordIds: string[]): Map<string, string> {
+    const uniqueWordIds = [...new Set(wordIds)]
+    const result = new Map<string, string>()
+    if (uniqueWordIds.length === 0) return result
+    const placeholders = uniqueWordIds.map(() => '?').join(', ')
+    const rows = this.databases.learning
+      .prepare(
+        `SELECT word_id, MAX(learned_at) AS last_learned_at
+         FROM learning_records
+         WHERE user_id = ? AND word_id IN (${placeholders})
+         GROUP BY word_id`,
+      )
+      .all(userId, ...uniqueWordIds) as Array<{ word_id: string; last_learned_at: string }>
+    for (const row of rows) {
+      result.set(row.word_id, row.last_learned_at)
+    }
+    return result
   }
 
   private getVocabularyWord(wordId: string): VocabularyWordRow {

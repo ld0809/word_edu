@@ -178,9 +178,8 @@ export const api = {
 
   async createWordFeedback(input: {
     wordId: string
-    issueType: WordFeedbackIssueType
     sessionId?: string | null
-    note?: string | null
+    items: Array<{ issueType: WordFeedbackIssueType; note?: string | null }>
   }) {
     return request<CreateWordFeedbackResponse>('/api/learning/feedback', {
       method: 'POST',
@@ -226,7 +225,7 @@ const safeMessages: Record<string, string> = {
   AUTHENTICATION_REQUIRED: '登录状态已失效，请重新登录。',
   SESSION_INVALID: '本次学习已失效，请重新加载。',
   WORD_NOT_FOUND: '词库中不存在该单词。',
-  FEEDBACK_SUBMITTED: '反馈已提交，感谢帮助改进。',
+  FEEDBACK_ITEMS_REQUIRED: '请至少选择一个问题类型。',
 }
 
 export function getSafeErrorMessage(error: unknown, fallback: string) {

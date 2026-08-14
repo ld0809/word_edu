@@ -447,6 +447,13 @@ input:focus-visible,
   margin: 0;
 }
 
+.word-last-learned {
+  margin-left: auto;
+  color: #8a6d3b;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
 .word-focus {
   min-height: 300px;
   display: flex;
@@ -738,6 +745,18 @@ input:focus-visible,
 
 .word-feedback-options {
   width: 100%;
+}
+
+.word-feedback-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.word-feedback-note {
+  margin-left: 24px;
+  width: calc(100% - 24px);
 }
 
 .word-feedback-error {

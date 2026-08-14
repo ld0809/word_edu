@@ -72,6 +72,8 @@ export interface LearningWord {
   audioUrl: string | null
   imageUrl: string
   imageAlt: string
+  /** Present only in non-production API responses for local debugging. */
+  lastLearnedAt?: string | null
 }
 
 export interface LearningSessionItem {
@@ -124,7 +126,7 @@ export interface WordFeedbackSummaryItem {
   latestCreatedAt: string
 }
 
-export interface CreateWordFeedbackResponse {
+export interface CreateWordFeedbackItemResponse {
   id: string
   wordId: string
   lemma: string
@@ -133,6 +135,14 @@ export interface CreateWordFeedbackResponse {
   sessionId: string | null
   note: string | null
   createdAt: string
+}
+
+export interface CreateWordFeedbackResponse {
+  wordId: string
+  lemma: string
+  sessionId: string | null
+  createdAt: string
+  items: CreateWordFeedbackItemResponse[]
 }
 
 export interface ListWordFeedbackResponse {

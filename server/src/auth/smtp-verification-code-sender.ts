@@ -8,16 +8,18 @@ type Environment = Record<string, string | undefined>
 type MailTransport = Pick<Mail, 'sendMail'>
 type TransportFactory = (options: SMTPTransport.Options) => MailTransport
 
+const REQUIRED_KEYS = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_SECURE', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM'] as const
+const DEFAULT_VERIFY_SUBJECT = '高中英语学习验证码'
+
 export function createSmtpVerificationCodeSender(
   environment: Environment,
   transportFactory: TransportFactory = (options) => nodemailer.createTransport(options),
 ): VerificationCodeSender | undefined {
-  const keys = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_SECURE', 'SMTP_USER', 'SMTP_PASSWORD', 'SMTP_FROM'] as const
-  if (keys.every((key) => !environment[key])) {
+  if (REQUIRED_KEYS.every((key) => !environment[key])) {
     return undefined
   }
 
-  const missingKeys = keys.filter((key) => !environment[key])
+  const missingKeys = REQUIRED_KEYS.filter((key) => !environment[key])
   if (missingKeys.length > 0) {
     throw new Error(`Incomplete SMTP configuration: missing ${missingKeys.join(', ')}`)
   }
@@ -28,20 +30,31 @@ export function createSmtpVerificationCodeSender(
   if (!['true', 'false'].includes(environment.SMTP_SECURE!)) {
     throw new Error('SMTP_SECURE must be true or false')
   }
+  const requireTls = environment.SMTP_REQUIRE_TLS
+  if (requireTls !== undefined && !['true', 'false'].includes(requireTls)) {
+    throw new Error('SMTP_REQUIRE_TLS must be true or false')
+  }
 
   const from = environment.SMTP_FROM!
-  const transport = transportFactory({
+  const subject = environment.SMTP_VERIFY_SUBJECT?.trim() || DEFAULT_VERIFY_SUBJECT
+  const transportOptions: SMTPTransport.Options = {
     host: environment.SMTP_HOST!,
     port,
     secure: environment.SMTP_SECURE === 'true',
     auth: { user: environment.SMTP_USER!, pass: environment.SMTP_PASSWORD! },
-  })
+  }
+  // Only set requireTLS when explicitly enabled; keeps the default transport options
+  // shape stable for callers/tests that don't configure it.
+  if (requireTls === 'true') {
+    transportOptions.requireTLS = true
+  }
+  const transport = transportFactory(transportOptions)
 
   return async (email, code) => {
     await transport.sendMail({
       from,
       to: email,
-      subject: '高中英语学习验证码',
+      subject,
       text: `您的验证码是 ${code}，${Math.floor(VERIFICATION_CODE_TTL_SECONDS / 60)} 分钟内有效。`,
     })
   }

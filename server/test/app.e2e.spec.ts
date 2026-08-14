@@ -111,6 +111,7 @@ describe('learning API', () => {
       forms: [],
       imageUrl: '/images/network/word-1.jpg',
       imageAlt: '学习单词 word-1 的插图',
+      lastLearnedAt: null,
     })
     expect(firstSession.body.items[0].word.audioUrl).toContain('/api/audio/')
 
@@ -165,27 +166,48 @@ describe('learning API', () => {
       .post('/api/learning/feedback')
       .send({
         wordId: firstItem.word.id,
-        issueType: 'image_mismatch',
         sessionId: firstSession.body.sessionId,
+        items: [
+          {
+            issueType: 'image_mismatch',
+            note: '图片更像越野跑，不是城市马拉松',
+          },
+          {
+            issueType: 'definition_incomplete',
+            note: '缺少动词义项',
+          },
+        ],
       })
       .expect(201)
     expect(feedback.body).toMatchObject({
       wordId: firstItem.word.id,
       lemma: 'word-1',
-      issueType: 'image_mismatch',
-      status: 'open',
       sessionId: firstSession.body.sessionId,
     })
-    expect(typeof feedback.body.id).toBe('string')
+    expect(feedback.body.items).toHaveLength(2)
+    expect(feedback.body.items).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          issueType: 'image_mismatch',
+          note: '图片更像越野跑，不是城市马拉松',
+          status: 'open',
+        }),
+        expect.objectContaining({
+          issueType: 'definition_incomplete',
+          note: '缺少动词义项',
+          status: 'open',
+        }),
+      ]),
+    )
     expect(typeof feedback.body.createdAt).toBe('string')
 
     const listed = await agent.get('/api/learning/feedback?issueType=image_mismatch').expect(200)
     expect(listed.body.items).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          id: feedback.body.id,
           wordId: firstItem.word.id,
           issueType: 'image_mismatch',
+          note: '图片更像越野跑，不是城市马拉松',
           status: 'open',
         }),
       ]),
@@ -203,7 +225,10 @@ describe('learning API', () => {
 
     const unknownWord = await agent
       .post('/api/learning/feedback')
-      .send({ wordId: 'missing-word', issueType: 'definition_incomplete' })
+      .send({
+        wordId: 'missing-word',
+        items: [{ issueType: 'definition_incomplete' }],
+      })
       .expect(404)
     expect(unknownWord.body.code).toBe('WORD_NOT_FOUND')
 
@@ -569,18 +594,30 @@ describe('learning API', () => {
   it('returns structured senses, Tatoeba provenance, and distinct inflection types', async () => {
     const agent = await registerUser(app, 'details@example.com')
     await agent.patch('/api/users/me/stage').send({ stage: 'high' }).expect(200)
-    const firstSession = await agent.get('/api/learning/session').expect(200)
-    for (const item of firstSession.body.items) {
-      await agent
-        .post('/api/learning/records')
-        .send({ sessionId: firstSession.body.sessionId, wordId: item.word.id })
-        .expect(201)
+
+    let aid:
+      | {
+          word: {
+            definitions: string[]
+            senses: unknown[]
+            examples: unknown[]
+            forms: unknown[]
+          }
+        }
+      | undefined
+    for (let attempt = 0; attempt < 3 && !aid; attempt += 1) {
+      const session = await agent.get('/api/learning/session').expect(200)
+      aid = session.body.items.find((item: { word: { lemma: string } }) => item.word.lemma === 'aid')
+      if (aid) break
+      for (const item of session.body.items) {
+        await agent
+          .post('/api/learning/records')
+          .send({ sessionId: session.body.sessionId, wordId: item.word.id })
+          .expect(201)
+      }
     }
 
-    const nextSession = await agent.get('/api/learning/session').expect(200)
-    const aid = nextSession.body.items.find((item: { word: { lemma: string } }) => item.word.lemma === 'aid')
-
-    expect(aid.word).toMatchObject({
+    expect(aid?.word).toMatchObject({
       definitions: ['n. 援助；帮助；救援物资', 'vi. & vt. （formal）帮助；援助'],
       senses: [
         { id: 263, partOfSpeech: 'n.', definitionZh: '援助；帮助；救援物资' },
@@ -617,12 +654,17 @@ describe('learning API', () => {
     const agent = await registerUser(app, 'exhausted@example.com')
     await agent.patch('/api/users/me/stage').send({ stage: 'high' }).expect(200)
 
-    for (let sessionNumber = 0; sessionNumber < 3; sessionNumber += 1) {
-      const session = await agent.get('/api/learning/session').expect(200)
-      for (const item of session.body.items) {
+    for (let sessionNumber = 0; sessionNumber < 5; sessionNumber += 1) {
+      const sessionResponse = await agent.get('/api/learning/session')
+      if (sessionResponse.status === 404) {
+        expect(sessionResponse.body.code).toBe('NO_WORDS_AVAILABLE')
+        return
+      }
+      expect(sessionResponse.status).toBe(200)
+      for (const item of sessionResponse.body.items) {
         await agent
           .post('/api/learning/records')
-          .send({ sessionId: session.body.sessionId, wordId: item.word.id })
+          .send({ sessionId: sessionResponse.body.sessionId, wordId: item.word.id })
           .expect(201)
       }
     }

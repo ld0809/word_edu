@@ -9,8 +9,14 @@ export default defineConfig({
   root: frontendRoot,
   plugins: [react()],
   server: {
+    // Listen on all interfaces so phones/other devices can open http://<LAN-IP>:5173
+    host: true,
+    port: 5173,
     proxy: {
-      '/api': 'http://localhost:3001',
+      '/api': {
+        target: 'http://127.0.0.1:3001',
+        changeOrigin: true,
+      },
     },
   },
   build: {

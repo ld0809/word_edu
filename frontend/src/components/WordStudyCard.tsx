@@ -47,6 +47,20 @@ function svgFallbackUrl(wordId: string) {
   return `/images/words/${encodeURIComponent(wordId)}.svg`
 }
 
+function formatLastLearnedAt(value: string | null | undefined) {
+  if (!value) return '从未学习'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return value
+  return new Intl.DateTimeFormat('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(date)
+}
+
 export function WordStudyCard({ item }: WordStudyCardProps) {
   const word = item.word
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -54,6 +68,7 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
   const previousWordIdRef = useRef(word.id)
   const [audioError, setAudioError] = useState(false)
   const [imageUrl, setImageUrl] = useState(word.imageUrl)
+  const showLastLearnedAt = import.meta.env.DEV && 'lastLearnedAt' in word
 
   useEffect(() => {
     const audio = audioRef.current
@@ -104,6 +119,11 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
           {item.type === 'review' ? '复习' : '新词'}
         </Tag>
         <span>{word.unit.title}</span>
+        {showLastLearnedAt && (
+          <span className="word-last-learned" title="仅开发环境显示">
+            上次学习：{formatLastLearnedAt(word.lastLearnedAt)}
+          </span>
+        )}
       </div>
 
       <div className="word-focus">
