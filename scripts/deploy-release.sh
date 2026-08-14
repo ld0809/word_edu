@@ -124,12 +124,12 @@ rsync -az --delete \
   --exclude '.env.*' \
   --exclude '.git/' \
   --exclude 'node_modules/' \
-  --exclude 'dist/' \
-  --exclude 'dist-server/' \
+  --exclude '/dist/' \
+  --exclude '/dist-server/' \
   --exclude '.omc/' \
   --exclude 'artifacts/' \
-  --exclude 'db/' \
-  --exclude 'data/' \
+  --exclude '/db/' \
+  --exclude '/data/' \
   --exclude '*.tsbuildinfo' \
   --exclude '.DS_Store' \
   -e "ssh ${SSH_OPTS[*]}" \
