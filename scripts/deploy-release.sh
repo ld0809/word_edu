@@ -12,6 +12,12 @@
 # release directory under /opt/word_edu/{db,data,configs_backup} and is never
 # touched by this script. Use scripts/sync-local-data.sh to refresh vocab DB /
 # audio from the local machine.
+#
+# /data/ is excluded from the rsync below, so the server would resolve the
+# image manifest (data/word-image-manifest.json) to a missing path inside the
+# release. Each release therefore gets a `data` symlink -> $APP_ROOT/data so
+# workspaceRoot-relative reads keep working; AUDIO_ROOT in the production .env
+# already points audio outside the release.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -195,6 +201,11 @@ npm run build:server
 npm run build
 
 ln -sfn "$NEW_RELEASE" "$CURRENT_LINK"
+
+# Bind persistent data into the release so workspaceRoot-relative reads (the
+# image manifest at data/word-image-manifest.json) resolve to the shared
+# /opt/word_edu/data directory; /data/ is excluded from rsync above.
+ln -sfn "$APP_ROOT/data" "$NEW_RELEASE/data"
 
 if pm2 describe "$PM2_APP" >/dev/null 2>&1; then
   pm2 restart "$PM2_APP" --update-env

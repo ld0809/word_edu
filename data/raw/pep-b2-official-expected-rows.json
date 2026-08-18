@@ -1,0 +1,1652 @@
+{
+  "textbook_id": "pep-2019-b2",
+  "source": "independent review of data/raw/pep-b2-official-pages.json vocabulary appendix (pages 113-120)",
+  "reviewed_at": "2026-08-15",
+  "rows": [
+    {
+      "lemma": "absorbed",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "access",
+      "page": 114,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "account",
+      "page": 114,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "ache",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "achievement",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "adapt",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "addition",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "aim",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "alarm",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "alarming",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "album",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "altogether",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "amount",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "ancestor",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Anglo-Saxon",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "announce",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "antelope",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "app",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Appendices  benefit",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Appendices  heritage",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Appendices  rate",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "application",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "approach",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "archaeologist",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "assume",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Aswan",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "attack",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "attempt",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "author",
+      "page": 114,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "authority",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "average",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "award",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "aware",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "bagpipes",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "balance",
+      "page": 114,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "band",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "battery",
+      "page": 114,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "battle",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Battle of Hastings",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "beauty",
+      "page": 114,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "beer",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "being",
+      "page": 114,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "belong",
+      "page": 114,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "binoculars",
+      "page": 115,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "Birmingham",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "blog",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "blogger",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "butter",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "button",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Cairo",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "capable",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "case",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "cash",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "cattle",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cave",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "cemetery",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "charge",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "charity",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "chat",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "chief",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "classical",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "click",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "clue",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "committee",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "comparison",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "composer",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "composition",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "concern",
+      "page": 115,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "concerned",
+      "page": 115,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "conduct",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "conductor",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "conference",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "confirm",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Confucius",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "conquer",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "contrast",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "contribute",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "contribution",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "convenient",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "county",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "courtyard",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "creative",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "creatively",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "creature",
+      "page": 115,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "crowd",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cure",
+      "page": 115,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "currency",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "custom",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cyberbully",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "cypress",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dam",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "database",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "deer",
+      "page": 115,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "define",
+      "page": 115,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "department",
+      "page": 115,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "descendant",
+      "page": 115,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "disappear",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "discount",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "disease",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "distance",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "document",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dolphin",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "donate",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dot",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "download",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dragon",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "due",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "eager",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "effective",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "Egypt",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Egyptian",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "embarrassing",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "emotion",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "enable",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "endanger",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "energy",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "engine",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "ensure",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "entrance",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "equipment",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Eric Whitacre",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "establish",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "evidence",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "exist",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "exit",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "extinct",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "extinction",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "false",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "familiar",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "fascinating",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "feast",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "file",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "forever",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "forgive",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "former",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "function",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "fund",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "fur",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "further",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "gallery",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "generous",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "goods",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "gradual",
+      "page": 116,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "greet",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "guideline",
+      "page": 116,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "habitat",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "harmony",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "heel",
+      "page": 116,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "herd",
+      "page": 116,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "hip-hop",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "historic",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "honey",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "hunt",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "hunter",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "identify",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "identity",
+      "page": 117,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "illegal",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "illegally",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "image",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "immediately",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "impact",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "individual",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "insect",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "inspire",
+      "page": 117,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "intend",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "investigate",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Irish",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "issue",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Jan",
+      "page": 117,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "kangaroo",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "kingdom",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "koala",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "landscape",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Las Vegas",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "lean",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "legal",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "likely",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "limit",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "living",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "location",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Logan",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Los Angeles",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "loss",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Lux Aurumque",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "mansion",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "mass",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "measure",
+      "page": 117,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "metaphor",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "military",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "mirror",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "moreover",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Moscow",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "mount",
+      "page": 117,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Mozart",
+      "page": 117,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "nearby",
+      "page": 117,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "net",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "network",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Nevada",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Northern Ireland",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "nowadays",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "observe",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "ocean",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "onto",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "opinion",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "opportunity",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "ordinary",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "original",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "outline",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "overseas",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "parade",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "paraphrase",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "particular",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "perform",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "performance",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "performer",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "personification",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "phenomenon",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "philosophy",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "piano",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "plain",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "plus",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "poet",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "port",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "position",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "poster",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "preserve",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "press",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "pressure",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "prevent",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "previous",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "prince",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "privacy",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "process",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "professional",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "profit",
+      "page": 118,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "promote",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "proposal",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "protest",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "prove",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "province",
+      "page": 118,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "pub",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "puzzle",
+      "page": 118,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "pyramid",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "quality",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "quote",
+      "page": 118,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "rap",
+      "page": 118,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "rating",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "reaction",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "recover",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "reduce",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "relic",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "relief",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "remind",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "remove",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "repetition",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "republic",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "reserve",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "resident",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "rhetorical",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "roar",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "roll",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Roman",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "romantic",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "roof",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "rude",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "s Cathedral",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "sacred",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "satisfaction",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "scent",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Scotland",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "sensory",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "shark",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "sheet",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "shoot",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "simile",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "skin",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "snack",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "software",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "somehow",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "soul",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "species",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "stage",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "stew",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "stir",
+      "page": 119,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "stream",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "striking",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "stringed",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "stuck",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "studio",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "surf",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "surround",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "talent",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Tanzania",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "target",
+      "page": 119,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "techno",
+      "page": 119,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "temple",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Emerald Isle",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "the Forbidden",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Kremlin",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Nile",
+      "page": 119,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Normans",
+      "page": 119,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "threat",
+      "page": 120,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "threaten",
+      "page": 120,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "throughout",
+      "page": 120,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "thus",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Tibetan",
+      "page": 120,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "tip",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "tough",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "tradition",
+      "page": 120,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "transition",
+      "page": 120,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "treatment",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "troll",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "unemployed",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "unusual",
+      "page": 120,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "update",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "upset",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Van Gogh",
+      "page": 120,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "various",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Viking",
+      "page": 120,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "virtual",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "virtual choir",
+      "page": 120,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Vocabulary  digital",
+      "page": 116,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Vocabulary  theft",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Wales",
+      "page": 120,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "whale",
+      "page": 120,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "Wi-Fi",
+      "page": 120,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "wine",
+      "page": 120,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "within",
+      "page": 120,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "worthwhile",
+      "page": 120,
+      "unit_marker": "1"
+    }
+  ]
+}

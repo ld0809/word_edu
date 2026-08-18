@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">gramme vocabulary scene</title>
+  <desc id="desc">A kitchen scale weighing grams of flour.</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(103 38% 93%)"/>
+  <circle cx="312" cy="310" r="210" fill="hsl(103 38% 78%)" opacity="0.65"/>
+  <circle cx="890" cy="226" r="108" fill="hsl(103 34% 98%)" opacity="0.92"/>
+  <path d="M110 588c174-88 332-88 476 0 166 88 332 88 504 0" fill="none" stroke="hsl(103 38% 78%)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M576 376c76-54 142-50 208 10" fill="none" stroke="hsl(103 42% 44%)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 18"/>
+  <g transform="translate(172 166) scale(12.083333333333334)" fill="none" stroke="hsl(103 28% 20%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></g>
+  <g transform="translate(754 168) scale(7.583333333333333)" fill="none" stroke="hsl(103 42% 44%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></g>
+  <rect x="735" y="392" width="302" height="92" rx="28" fill="hsl(103 34% 98%)" stroke="hsl(103 38% 78%)" stroke-width="6"/>
+  <path d="M786 438h198" stroke="hsl(103 42% 44%)" stroke-width="12" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(103 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WORD IN CONTEXT</text>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(103 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">gramme</text>
+</svg>

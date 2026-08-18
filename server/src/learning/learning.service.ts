@@ -169,9 +169,10 @@ export class LearningService {
         `SELECT w.id AS word_id, w.unit_id, COALESCE(w.display_order, 2147483647) AS display_order
          FROM word_entries w
          JOIN units u ON u.id = w.unit_id
+         WHERE w.textbook_id = ?
          ORDER BY u.ordinal, display_order, w.id`,
       )
-      .all() as VocabularyCandidateRow[]
+      .all(this.options.vocabularyTextbookId) as VocabularyCandidateRow[]
     const unlearned: UnlearnedWord[] = vocabularyRows
       .filter((word) => !learnedWordIds.has(word.word_id))
       .map((word) => ({

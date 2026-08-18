@@ -4,8 +4,8 @@
 
 ## 项目概览
 
-- 这是一个位于 `frontend/` 的 React/Vite 前端 + `server/` 的 NestJS 后端组成的高中英语单词学习 MVP；学习卡优先使用按词条缓存的网络实拍图，检索按 Wikimedia Commons、Bing 图片搜索多候选择优，LoremFlickr 仅作低优先级兜底，全部失败时回退到按词条 ID 生成的 SVG。图片来源、作者、许可和审核状态由 `data/word-image-manifest.json` 记录，其中 30 个代表词使用人工维护的语义检索短语；学习服务会按清单 mtime 热更新图片映射。
-- 后端统一使用 `/api` 前缀；学习数据写入 `db/learning_app.sqlite`，词库以只读方式读取 `db/pep_senior_high_english_book1.sqlite`。
+- 这是一个位于 `frontend/` 的 React/Vite 前端 + `server/` 的 NestJS 后端组成的高中英语单词学习 MVP；学习卡优先使用按词条缓存的网络实拍图，检索按 Wikimedia Commons、Bing 图片搜索多候选择优，LoremFlickr 仅作低优先级兜底，全部失败时回退到按词条 ID 生成的 SVG。图片来源、作者、许可和审核状态由 `data/word-image-manifest.json` 记录，其中全部七册 1875 个代表词（见 `data/semantic-image-samples.json`）使用人工维护的语义检索短语；学习服务会按清单 mtime 热更新图片映射。
+- 后端统一使用 `/api` 前缀；学习数据写入 `db/learning_app.sqlite`，词库以只读方式读取 `db/pep_senior_high_english.sqlite`。
 - 当前产品流程是注册/登录、选择高中阶段、进入最多 10 个词的学习会话，并记录学习结果。
 - 学习卡直接展示释义、例句和词形变化；上一个/下一个导航固定在页面底部。权威组件说明见 [`docs/knowledge/components/learning-word-card.md`](docs/knowledge/components/learning-word-card.md)。
 

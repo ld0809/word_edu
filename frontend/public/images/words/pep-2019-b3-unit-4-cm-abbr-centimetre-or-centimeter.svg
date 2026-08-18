@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">cm vocabulary illustration</title>
+  <desc id="desc">A art themed study illustration for the word cm</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(84 38% 93%)"/>
+  <path d="M88 126h1024M88 634h1024" stroke="hsl(84 38% 78%)" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(84 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">VOCABULARY</text>
+  <g transform="translate(0 8)"><path d="M600 218c-166 0-300 112-300 250 0 102 76 160 164 160h40c32 0 54-28 46-58-12-44 16-74 62-74h56c128 0 232-72 232-178 0-56-110-100-300-100Z" fill="hsl(84 38% 78%)" stroke="hsl(84 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="444" cy="354" r="24" fill="hsl(84 42% 44%)"/><circle cx="536" cy="302" r="24" fill="hsl(84 42% 44%)"/><circle cx="632" cy="306" r="24" fill="hsl(84 42% 44%)"/><circle cx="714" cy="358" r="24" fill="hsl(84 42% 44%)"/><path d="m760 500 118-118 60 60-118 118-88 28 28-88Z" fill="hsl(84 34% 98%)" stroke="hsl(84 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(84 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">cm</text>
+</svg>

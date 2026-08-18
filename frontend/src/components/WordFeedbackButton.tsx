@@ -1,6 +1,6 @@
 import { FlagOutlined } from '@ant-design/icons'
 import { Alert, Button, Checkbox, Input, Modal, Space, message } from 'antd'
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { api, getSafeErrorMessage } from '../api/client'
 import type { WordFeedbackIssueType } from '../api/types'
 
@@ -51,13 +51,15 @@ export function WordFeedbackButton({
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
 
-  useEffect(() => {
+  const [previousWordId, setPreviousWordId] = useState(wordId)
+  if (previousWordId !== wordId) {
+    setPreviousWordId(wordId)
     setOpen(false)
     setSelectedTypes([])
     setNotes(EMPTY_NOTES)
     setError('')
     setSubmitting(false)
-  }, [wordId])
+  }
 
   const canSubmit = useMemo(() => selectedTypes.length > 0 && !submitting, [selectedTypes, submitting])
 

@@ -1,0 +1,645 @@
+{
+  "generated_at": "2026-08-16T02:27:56Z",
+  "mode": "append",
+  "scope": {
+    "textbook_id": "pep-2019-x1",
+    "title": "普通高中教科书 英语 选择性必修第一册",
+    "edition": "2019",
+    "units": [
+      "Unit 1",
+      "Unit 2",
+      "Unit 3",
+      "Unit 4",
+      "Unit 5"
+    ]
+  },
+  "source": {
+    "id": "source-pep-senior-vocab-json",
+    "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+    "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+    "source_file": null,
+    "verification_status": "pending",
+    "license": null,
+    "license_status": "unavailable",
+    "manifest_validation": {
+      "verified": true,
+      "reason": "shared manifest validated on the fresh build"
+    }
+  },
+  "counts": {
+    "source_records_all_books": 2569,
+    "source_records_target_book": 406,
+    "imported_entries": 369,
+    "imported_senses": 438,
+    "base_forms": 369,
+    "skipped_existing": 0,
+    "pronunciations": 0,
+    "rejected_records": 37
+  },
+  "entries_by_unit": {
+    "Unit 1": 81,
+    "Unit 2": 77,
+    "Unit 3": 71,
+    "Unit 4": 72,
+    "Unit 5": 68
+  },
+  "rejections": [
+    {
+      "record_index": 6,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "坚信的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 10,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "研究院;学会;专科院校"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 23,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(公开)感谢"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 27,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "显然"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 32,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "关于科学的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 39,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "环境;状况"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 63,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "机构建筑"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 68,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "怪异的性质"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 77,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 1",
+        "english": "vr.",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "起草;草拟"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 95,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "心不在焉的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 102,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "空调设备"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 105,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "综合的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 107,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "成为一体"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 135,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(人)有空的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 160,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 2",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "了解(某课题或领域的情况)"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 187,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(尤指用钢琴)为...伴凑"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 215,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "难以置信的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 225,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "摇摆;转弯;(使)突然转向"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 233,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(体力或智力上)能胜任"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 235,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "磁极的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 238,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "非常好的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 242,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "娱乐活动:文娱节目"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 244,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "专栏;柱(形物)"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 246,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(居住在斯堪的纳维亚北部的拉普人)"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 289,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 4",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "倾斜;偏向"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 312,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 4",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "正式邀请"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 322,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 4",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "(对食物等) 有不良反应"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 329,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "混合动力车"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 331,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "专心于"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 336,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "危急关头"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 345,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "承担; (权利的)获得"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 352,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "家庭的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 356,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "由...组成(或构成)"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 358,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "引起"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 360,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "压力"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 386,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "有机物的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 389,
+      "record": {
+        "book": "选必修第一册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "广泛的"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    }
+  ],
+  "coverage": {
+    "entries_with_entry_source": {
+      "count": 1543,
+      "total": 1543,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 1779,
+      "total": 1779,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 1544,
+      "total": 1544,
+      "percent": 100.0
+    }
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 1543,
+      "total": 1543,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 1779,
+      "total": 1779,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 1544,
+      "total": 1544,
+      "percent": 100.0
+    }
+  },
+  "coverage_notes": {
+    "pronunciation": "0%; source JSON does not provide pronunciation data",
+    "inflected_forms": "not imported; source JSON does not provide a reliable inflection table"
+  },
+  "gaps": [
+    "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+    "37 source records were rejected and retained in import_rejections rather than fabricated."
+  ]
+}

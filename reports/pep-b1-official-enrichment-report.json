@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-08-09T02:55:54Z",
+  "generated_at": "2026-08-15T03:32:21Z",
+  "textbook_id": "pep-2019-b1",
   "status": "review",
   "source": {
     "id": "source-pep-2019-b1-smartedu-textbook",
@@ -13,8 +14,8 @@
     "entries": 366,
     "official_word_list_rows": 364,
     "official_pronunciations": 309,
-    "generated_form_candidates": 497,
-    "audio_metadata_rows": 31
+    "generated_form_candidates": 1312,
+    "audio_metadata_rows": 0
   },
   "matched_entries": 364,
   "unmatched_entries": [
@@ -42,10 +43,10 @@
     }
   ],
   "audio": {
-    "requested": true,
-    "rows": 31,
-    "missing_entries": 269,
-    "source_id": "source-dictionaryapi-dev"
+    "requested": false,
+    "rows": 0,
+    "missing_entries": 0,
+    "source_id": null
   },
   "notes": [
     "Official PDF IPA is retained as raw_ipa and converted ipa; rows remain pending review.",

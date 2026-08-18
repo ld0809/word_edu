@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">lever vocabulary scene</title>
+  <desc id="desc">A hand pulling a lever on a machine.</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(26 38% 93%)"/>
+  <circle cx="312" cy="310" r="210" fill="hsl(26 38% 78%)" opacity="0.65"/>
+  <circle cx="890" cy="226" r="108" fill="hsl(26 34% 98%)" opacity="0.92"/>
+  <path d="M110 588c174-88 332-88 476 0 166 88 332 88 504 0" fill="none" stroke="hsl(26 38% 78%)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M576 376c76-54 142-50 208 10" fill="none" stroke="hsl(26 42% 44%)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 18"/>
+  <g transform="translate(172 166) scale(12.083333333333334)" fill="none" stroke="hsl(26 28% 20%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></g>
+  <g transform="translate(754 168) scale(7.583333333333333)" fill="none" stroke="hsl(26 42% 44%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></g>
+  <rect x="735" y="392" width="302" height="92" rx="28" fill="hsl(26 34% 98%)" stroke="hsl(26 38% 78%)" stroke-width="6"/>
+  <path d="M786 438h198" stroke="hsl(26 42% 44%)" stroke-width="12" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(26 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WORD IN CONTEXT</text>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(26 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">lever</text>
+</svg>

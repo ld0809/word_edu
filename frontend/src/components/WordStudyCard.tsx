@@ -68,6 +68,7 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
   const previousWordIdRef = useRef(word.id)
   const [audioError, setAudioError] = useState(false)
   const [imageUrl, setImageUrl] = useState(word.imageUrl)
+  const [previousImageState, setPreviousImageState] = useState({ id: word.id, url: word.imageUrl })
   const showLastLearnedAt = import.meta.env.DEV && 'lastLearnedAt' in word
 
   useEffect(() => {
@@ -78,9 +79,10 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
     }
   }, [word.id])
 
-  useEffect(() => {
+  if (previousImageState.id !== word.id || previousImageState.url !== word.imageUrl) {
+    setPreviousImageState({ id: word.id, url: word.imageUrl })
     setImageUrl(word.imageUrl)
-  }, [word.id, word.imageUrl])
+  }
 
   useEffect(() => {
     if (previousWordIdRef.current === word.id) return

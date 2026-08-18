@@ -1,6 +1,7 @@
 {
-  "generated_at": "2026-08-11T14:03:19Z",
-  "database": "db/pep_senior_high_english_book1.sqlite",
+  "generated_at": "2026-08-16T12:51:22Z",
+  "database": "db/pep_senior_high_english.sqlite",
+  "textbook_id": null,
   "status": "pass",
   "checks": {
     "sqlite_integrity": true,
@@ -23,15 +24,15 @@
     "tatoeba_examples_auditable": true
   },
   "counts": {
-    "textbooks": 1,
-    "units": 6,
-    "entries": 366,
-    "senses": 449,
-    "forms": 367,
-    "pronunciations": 309,
-    "audio_enrichments": 397,
-    "rejections": 6,
-    "examples": 315
+    "textbooks": 7,
+    "units": 36,
+    "entries": 2612,
+    "senses": 2950,
+    "forms": 2613,
+    "pronunciations": 2214,
+    "audio_enrichments": 2636,
+    "rejections": 62,
+    "examples": 1978
   },
   "entries_by_unit": {
     "Welcome Unit": 54,
@@ -43,31 +44,32 @@
   },
   "source_coverage": {
     "entries_with_entry_source": {
-      "count": 366,
-      "total": 366,
+      "count": 2612,
+      "total": 2612,
       "percent": 100.0
     },
     "senses_with_source": {
-      "count": 449,
-      "total": 449,
+      "count": 2950,
+      "total": 2950,
       "percent": 100.0
     },
     "forms_with_source": {
-      "count": 367,
-      "total": 367,
+      "count": 2613,
+      "total": 2613,
       "percent": 100.0
     }
   },
   "official": {
-    "rows": 364,
-    "with_ipa": 309,
+    "rows": 2591,
+    "with_ipa": 2214,
     "bad_ipa": 0,
     "marker_counts": {
-      "1": 55,
-      "2": 69,
-      "3": 59,
-      "4": 74,
-      "5": 53,
+      "none": 39,
+      "1": 563,
+      "2": 529,
+      "3": 452,
+      "4": 506,
+      "5": 448,
       "w": 54
     }
   },
@@ -80,9 +82,9 @@
   },
   "edge_tts_audio": {
     "source_present": true,
-    "rows": 366,
-    "entries_with_audio": 366,
-    "expected_entries": 366,
+    "rows": 2612,
+    "entries_with_audio": 2612,
+    "expected_entries": 2612,
     "missing_files": 0,
     "bad_status": 0,
     "source_ids": [
@@ -95,10 +97,10 @@
     "missing_columns": [],
     "source_present": true,
     "source_valid": true,
-    "rows": 315,
-    "entries": 315,
-    "total_entries": 366,
-    "coverage_percent": 86.07,
+    "rows": 1978,
+    "entries": 1978,
+    "total_entries": 2612,
+    "coverage_percent": 75.73,
     "invalid_rows": 0,
     "missing_owner_rows": 0,
     "missing_translation_owner_rows": 0,
@@ -106,7 +108,7 @@
     "orphan_sense_rows": 0,
     "orphan_source_rows": 0,
     "duplicate_rows": 0,
-    "null_sense_rows": 315,
+    "null_sense_rows": 1978,
     "auditable": true
   },
   "failures": [],

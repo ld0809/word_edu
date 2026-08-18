@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">elect vocabulary scene</title>
+  <desc id="desc">A voter casting a ballot in an election.</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(205 38% 93%)"/>
+  <circle cx="312" cy="310" r="210" fill="hsl(205 38% 78%)" opacity="0.65"/>
+  <circle cx="890" cy="226" r="108" fill="hsl(205 34% 98%)" opacity="0.92"/>
+  <path d="M110 588c174-88 332-88 476 0 166 88 332 88 504 0" fill="none" stroke="hsl(205 38% 78%)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M576 376c76-54 142-50 208 10" fill="none" stroke="hsl(205 42% 44%)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 18"/>
+  <g transform="translate(172 166) scale(12.083333333333334)" fill="none" stroke="hsl(205 28% 20%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"></path><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></g>
+  <g transform="translate(754 168) scale(7.583333333333333)" fill="none" stroke="hsl(205 42% 44%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></g>
+  <rect x="735" y="392" width="302" height="92" rx="28" fill="hsl(205 34% 98%)" stroke="hsl(205 38% 78%)" stroke-width="6"/>
+  <path d="M786 438h198" stroke="hsl(205 42% 44%)" stroke-width="12" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(205 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WORD IN CONTEXT</text>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(205 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">elect</text>
+</svg>

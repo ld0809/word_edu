@@ -25,6 +25,13 @@ class OfficialEnrichmentTests(unittest.TestCase):
         self.assertEqual(convert_ipa("\uf022t\uf053"), "/ˈtʃ/")
         self.assertNotRegex(convert_ipa("\uf022neI \uf053 n"), r"[\ue000-\uf8ff]|__")
 
+    def test_x2_legacy_glyphs_decode_to_unicode(self) -> None:
+        #  = dictionary abbreviation hyphen (NAmE ˈvaɪt- → ˈvaɪtəmən)
+        self.assertEqual(convert_ipa(chr(0xF02D)), "/-/")
+        #  = combining tilde for French nasal vowel (Jean /ʒɑ̃ːn/)
+        self.assertEqual(convert_ipa("dʒɑ" + chr(0xF07E) + "ːn"), "/dʒɑ̃ːn/")
+        self.assertNotRegex(convert_ipa("dʒɑ" + chr(0xF07E) + "ːn"), r"[-]|__")
+
     def test_header_does_not_steal_vocabulary_pronunciation(self) -> None:
         item = extract_official("vocabulary", self.pages)
         self.assertIsNotNone(item)

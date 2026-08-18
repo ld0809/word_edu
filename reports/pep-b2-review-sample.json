@@ -1,0 +1,296 @@
+{
+  "textbook": "必修第二册 (pep-2019-b2)",
+  "generated_at": "2026-08-15",
+  "review_purpose": "本地抽样 review 必修第二册词条质量，确认无误后同步生产",
+  "total_entries": 364,
+  "official_matched": 363,
+  "sample": [
+    {
+      "word": "heritage",
+      "unit": "1",
+      "official_ipa": "/ˈherɪtɪdʒ/",
+      "official_pos": "n.",
+      "official_zh": "遗产（指国家或社会长期 形成的历史、传统和特色）",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "遗产（指国家或社会长期形成的历史、传统和特色）"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "Is it true that our genetic heritage is almost the same as that of chimpanzees?",
+        "translation_zh": "我们的遗传基因真的和黑猩猩几乎一样吗？"
+      }
+    },
+    {
+      "word": "archaeologist",
+      "unit": "1",
+      "official_ipa": "/ˌɑːkiˈɒlədʒɪst/",
+      "official_pos": "n.",
+      "official_zh": "考古学家",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "考古学家"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "Tom is an archaeologist leading the excavations near Rome.",
+        "translation_zh": "湯姆是位考古學家，在領導羅馬附近的發掘項目。"
+      }
+    },
+    {
+      "word": "creative",
+      "unit": "1",
+      "official_ipa": "/kriːˈeɪtɪv/",
+      "official_pos": "adj.",
+      "official_zh": "创造性的；有创造力的；有创意的",
+      "senses": [
+        {
+          "part_of_speech": "adj.",
+          "definition_zh": "创造性的；有创造力的；有创意的"
+        }
+      ],
+      "audio": true,
+      "forms_count": 2,
+      "example": {
+        "sentence": "Tom has a lot of creative ideas.",
+        "translation_zh": "汤姆有很多有创意的主意。"
+      }
+    },
+    {
+      "word": "antelope",
+      "unit": "2",
+      "official_ipa": "/ˈæntɪləʊp/",
+      "official_pos": "n.",
+      "official_zh": "羚；羚类动物",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "羚；羚类动物"
+        }
+      ],
+      "audio": true,
+      "forms_count": 2,
+      "example": null
+    },
+    {
+      "word": "extinction",
+      "unit": "2",
+      "official_ipa": "/ɪkˈstɪŋkʃn/",
+      "official_pos": "n.",
+      "official_zh": "灭绝",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "灭绝"
+        }
+      ],
+      "audio": true,
+      "forms_count": 2,
+      "example": {
+        "sentence": "Due to total Russification in Belarus, the Belarusian language is on the brink of extinction.",
+        "translation_zh": "由于白俄罗斯完全地俄罗斯化，白俄罗斯语在绝灭的边缘。"
+      }
+    },
+    {
+      "word": "habitat",
+      "unit": "2",
+      "official_ipa": "/ˈhæbɪtæt/",
+      "official_pos": "n.",
+      "official_zh": "动植物的）生活环境；栖息地",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "（动植物的）生活环境；栖息地"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": null
+    },
+    {
+      "word": "database",
+      "unit": "3",
+      "official_ipa": "/ˈdeɪtəbeɪs/",
+      "official_pos": "n.",
+      "official_zh": "数据库；资料库",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "数据库"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "Just because it's in Tatoeba.org's database, doesn't mean it's a sentence.",
+        "translation_zh": "在Tatoeba.org的数据库里并不意味着它是一个句子。"
+      }
+    },
+    {
+      "word": "convenient",
+      "unit": "3",
+      "official_ipa": "/kənˈviːniənt/",
+      "official_pos": "adj.",
+      "official_zh": "方便的；近便的",
+      "senses": [
+        {
+          "part_of_speech": "adj.",
+          "definition_zh": "方便的；近便的"
+        }
+      ],
+      "audio": true,
+      "forms_count": 2,
+      "example": {
+        "sentence": "It's much more convenient.",
+        "translation_zh": "这方便得多了。"
+      }
+    },
+    {
+      "word": "blog",
+      "unit": "3",
+      "official_ipa": "/blɒg/",
+      "official_pos": "n., vi.",
+      "official_zh": "博客 ；写博客",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "博客"
+        },
+        {
+          "part_of_speech": "vi.",
+          "definition_zh": "写博客"
+        }
+      ],
+      "audio": true,
+      "forms_count": 4,
+      "example": {
+        "sentence": "Do you have a blog?",
+        "translation_zh": "你有博客吗？"
+      }
+    },
+    {
+      "word": "courtyard",
+      "unit": "4",
+      "official_ipa": "/ˈkɔːtjɑːd/",
+      "official_pos": "n.",
+      "official_zh": "庭院；院子",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "庭院；院子"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "In Beijing, hutongs are alleys formed by lines of siheyuans, the traditional courtyard residences.",
+        "translation_zh": "在北京，胡同是由四合院的传统居所排形成。"
+      }
+    },
+    {
+      "word": "kingdom",
+      "unit": "4",
+      "official_ipa": "/ˈkɪŋdəm/",
+      "official_pos": "n.",
+      "official_zh": "王国；领域",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "王国；领域"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "UK is the abbreviation for the United Kingdom.",
+        "translation_zh": "UK是英国的缩写。"
+      }
+    },
+    {
+      "word": "battle",
+      "unit": "4",
+      "official_ipa": "/ˈbætl/",
+      "official_pos": "n., vt.",
+      "official_zh": "战役；搏斗 ；搏斗；奋斗",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "战役；搏斗"
+        },
+        {
+          "part_of_speech": "vi. & vt.",
+          "definition_zh": "搏斗；奋斗"
+        }
+      ],
+      "audio": true,
+      "forms_count": 4,
+      "example": {
+        "sentence": "We won the battle.",
+        "translation_zh": "我们战争胜利了。"
+      }
+    },
+    {
+      "word": "band",
+      "unit": "5",
+      "official_ipa": "/bænd/",
+      "official_pos": "n.",
+      "official_zh": "乐队；带子",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "乐队；带子"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "My school has a band.",
+        "translation_zh": "我的学校里有个乐队。"
+      }
+    },
+    {
+      "word": "composer",
+      "unit": "5",
+      "official_ipa": "/kəmˈpəʊzə(r)/",
+      "official_pos": "n.",
+      "official_zh": "作曲者；作曲家",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "作曲者；作曲家"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "He is a famous composer.",
+        "translation_zh": "他是一位著名的作曲家。"
+      }
+    },
+    {
+      "word": "album",
+      "unit": "5",
+      "official_ipa": "/ˈælbəm/",
+      "official_pos": "n.",
+      "official_zh": "相册；集邮簿；音乐专辑",
+      "senses": [
+        {
+          "part_of_speech": "n.",
+          "definition_zh": "相册；集邮簿；音乐专辑"
+        }
+      ],
+      "audio": true,
+      "forms_count": 1,
+      "example": {
+        "sentence": "He showed me his album.",
+        "translation_zh": "他给我看了他的影集。"
+      }
+    }
+  ]
+}

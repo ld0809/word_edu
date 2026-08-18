@@ -6,6 +6,8 @@ export type VerificationCodeSender = (email: string, code: string) => Promise<vo
 export interface AppOptions {
   learningDbPath: string
   vocabularyDbPath: string
+  /** Which textbook's words the learning session draws from (multi-book DB guard). */
+  vocabularyTextbookId: string
   workspaceRoot: string
   audioRoot: string
   nodeEnv: string
@@ -25,8 +27,9 @@ export function resolveAppOptions(input: AppOptionsInput = {}): AppOptions {
   return {
     learningDbPath: resolve(input.learningDbPath ?? process.env.LEARNING_DB_PATH ?? 'db/learning_app.sqlite'),
     vocabularyDbPath: resolve(
-      input.vocabularyDbPath ?? process.env.VOCABULARY_DB_PATH ?? 'db/pep_senior_high_english_book1.sqlite',
+      input.vocabularyDbPath ?? process.env.VOCABULARY_DB_PATH ?? 'db/pep_senior_high_english.sqlite',
     ),
+    vocabularyTextbookId: input.vocabularyTextbookId ?? process.env.VOCABULARY_TEXTBOOK_ID ?? 'pep-2019-b1',
     workspaceRoot,
     audioRoot: resolve(input.audioRoot ?? process.env.AUDIO_ROOT ?? defaultAudioRoot),
     nodeEnv: input.nodeEnv ?? process.env.NODE_ENV ?? 'development',

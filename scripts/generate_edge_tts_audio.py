@@ -26,7 +26,7 @@ from typing import Callable, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "db/pep_senior_high_english_book1.sqlite"
+DEFAULT_DB = ROOT / "db/pep_senior_high_english.sqlite"
 DEFAULT_OUTPUT_DIR = ROOT / "data/audio"
 DEFAULT_REPORT = ROOT / "reports/pep-b1-edge-tts-audio-report.json"
 DEFAULT_VOICE = "en-US-AvaNeural"

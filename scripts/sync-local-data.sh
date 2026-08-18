@@ -18,7 +18,7 @@ DEPLOY_USER="${DEPLOY_USER:-ubuntu}"
 DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-$HOME/.ssh/aitodo.pem}"
 APP_ROOT="${APP_ROOT:-/opt/word_edu}"
 
-VOCAB_DB="$ROOT_DIR/db/pep_senior_high_english_book1.sqlite"
+VOCAB_DB="$ROOT_DIR/db/pep_senior_high_english.sqlite"
 AUDIO_DIR="$ROOT_DIR/data/audio"
 MANIFEST="$ROOT_DIR/data/word-image-manifest.json"
 
@@ -74,8 +74,39 @@ SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
 echo "[sync] ensuring remote dirs exist under $APP_ROOT"
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "mkdir -p '$APP_ROOT/db' '$APP_ROOT/data/audio' '$APP_ROOT/data'"
 
+# "先备份，再同步" — snapshot the current production vocab DB before rsync
+# overwrites it.  Keep the most recent 6 backups and prune anything older than
+# 30 days.  Skip the backup when the DB file does not exist yet (first sync) or
+# when running a dry run.
+if [[ "$DRY_RUN" != true ]]; then
+  echo "[sync] backing up current production vocab DB"
+  ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "
+    if [[ -f '$APP_ROOT/db/pep_senior_high_english.sqlite' ]]; then
+      BACKUP_NAME=\"pep_senior_high_english.sqlite.bak.\$(date +%Y%m%d%H%M%S)\"
+      cp '$APP_ROOT/db/pep_senior_high_english.sqlite' \"$APP_ROOT/db/\$BACKUP_NAME\"
+      echo \"  created \$BACKUP_NAME\"
+    fi
+    ls -1t '$APP_ROOT/db/'pep_senior_high_english.sqlite.bak.* 2>/dev/null | tail -n +7 | xargs -r rm -f
+    find '$APP_ROOT/db' -name 'pep_senior_high_english.sqlite.bak.*' -mtime +30 -delete
+  "
+fi
+
 echo "[sync] vocab DB"
 rsync "${RSYNC_OPTS[@]}" "$VOCAB_DB" "$SSH_TARGET:$APP_ROOT/db/"
+
+# Post-sync integrity check: confirm the remote vocab DB is byte-identical to
+# the local one (the API reads it read-only; a partial transfer would corrupt
+# learning sessions).  macOS ships `shasum`, Ubuntu ships `sha256sum`.
+if [[ "$DRY_RUN" != true ]]; then
+  echo "[sync] verifying remote vocab DB sha256"
+  LOCAL_HASH=$(shasum -a 256 "$VOCAB_DB" | awk '{print $1}')
+  REMOTE_HASH=$(ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "sha256sum '$APP_ROOT/db/pep_senior_high_english.sqlite' | awk '{print \$1}'")
+  if [[ "$LOCAL_HASH" != "$REMOTE_HASH" ]]; then
+    echo "[sync] FATAL: remote vocab DB sha256 mismatch (local $LOCAL_HASH, remote $REMOTE_HASH)" >&2
+    exit 1
+  fi
+  echo "[sync] DB sha256 verified ($LOCAL_HASH)"
+fi
 
 echo "[sync] audio"
 rsync "${RSYNC_OPTS[@]}" "$AUDIO_DIR/" "$SSH_TARGET:$APP_ROOT/data/audio/"

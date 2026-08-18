@@ -5,7 +5,7 @@
 
 ```text
 浏览器 (frontend/src) -> /api NestJS (server/src) -> learning_app.sqlite
-                                      \-> pep_senior_high_english_book1.sqlite (只读)
+                                      \-> pep_senior_high_english.sqlite (只读)
                                       \-> data/audio (受路径校验的音频文件)
                                       \-> data/word-image-manifest.json -> frontend/public/images/network
 ```
@@ -25,11 +25,12 @@ HTTP 路由按模块暴露：认证 `/api/auth/*`、用户阶段 `/api/users/me/
 - 本地联合启动：`npm run dev:all`。
 - 分别启动：`npm run dev:server` 和 `npm run dev`。
 - 全量构建：`npm run build:all`。
-- 修改默认数据库路径或音频根目录时使用 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 支持的 `LEARNING_DB_PATH`、`VOCABULARY_DB_PATH`、`AUDIO_ROOT`；前端来源由 `FRONTEND_ORIGIN` 控制。
+- 修改默认数据库路径、词库教材范围或音频根目录时使用 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 支持的 `LEARNING_DB_PATH`、`VOCABULARY_DB_PATH`、`VOCABULARY_TEXTBOOK_ID`、`AUDIO_ROOT`；前端来源由 `FRONTEND_ORIGIN` 控制。
 
 ## Constraints
 
 - 词库连接必须存在且保持只读；导入脚本负责写入，API 不得修改词库。
+- 学习会话只从 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`）对应教材取词，多册库中其余教材的词不进入会话；这是保持现状的兼容护栏，选册功能由后续版本放开。
 - 所有跨源浏览器请求都必须保持 CORS credentials 配置和 HTTP-only 会话契约。
 - 音频服务只允许解析到配置的 `audioRoot` 下、支持 `.mp3/.ogg/.wav` 的文件；路径越界、缺失或格式不支持必须失败。
 - 网络图片清单只能引用 `frontend/public/images/network` 内已存在的 `.jpg/.png/.webp` 文件；服务端忽略任何无效路径、空文件或损坏的清单，继续返回 SVG 回退。

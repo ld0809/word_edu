@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-08-16T01:39:32Z",
+  "database": "db/pep_senior_high_english.sqlite",
+  "textbook_id": "pep-2019-b3",
+  "status": "pass",
+  "checks": {
+    "sqlite_integrity": true,
+    "foreign_keys_enabled": true,
+    "foreign_keys": true,
+    "expected_unit_order": true,
+    "unique_lemma_per_unit": true,
+    "entry_unit_textbook_consistency": true,
+    "alphabetical_entry_order": true,
+    "entries_have_senses": true,
+    "sense_fields_non_empty": true,
+    "unique_senses": true,
+    "form_fields_non_empty": true,
+    "upstream_license_unavailable_recorded": true,
+    "official_word_list_present": true,
+    "official_ipa_clean": true,
+    "official_display_order_strict": true,
+    "official_display_order_matches_normalized_lemma": true,
+    "edge_tts_audio_complete": false,
+    "tatoeba_examples_auditable": true
+  },
+  "counts": {
+    "textbooks": 3,
+    "units": 5,
+    "entries": 444,
+    "senses": 461,
+    "forms": 444,
+    "pronunciations": 350,
+    "audio_enrichments": 483,
+    "rejections": 15,
+    "examples": 951
+  },
+  "entries_by_unit": {
+    "Unit 1": 101,
+    "Unit 2": 94,
+    "Unit 3": 80,
+    "Unit 4": 91,
+    "Unit 5": 78
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 1174,
+      "total": 444,
+      "percent": 264.41
+    },
+    "senses_with_source": {
+      "count": 1341,
+      "total": 461,
+      "percent": 290.89
+    },
+    "forms_with_source": {
+      "count": 1175,
+      "total": 444,
+      "percent": 264.64
+    }
+  },
+  "official": {
+    "rows": 439,
+    "with_ipa": 350,
+    "bad_ipa": 0,
+    "marker_counts": {
+      "none": 33,
+      "1": 100,
+      "2": 94,
+      "3": 80,
+      "4": 87,
+      "5": 45
+    }
+  },
+  "official_display_order": {
+    "display_order_column_present": true,
+    "missing_display_order": 0,
+    "duplicate_display_order": 0,
+    "non_increasing_display_order": 0,
+    "lemma_order_violations": 0
+  },
+  "edge_tts_audio": {
+    "source_present": true,
+    "rows": 1174,
+    "entries_with_audio": 1174,
+    "expected_entries": 444,
+    "missing_files": 0,
+    "bad_status": 0,
+    "source_ids": [
+      "source-edge-tts"
+    ],
+    "incomplete_sources": [
+      {
+        "source_id": "source-edge-tts",
+        "entries_with_audio": 1174
+      }
+    ]
+  },
+  "tatoeba_examples": {
+    "table_present": true,
+    "missing_columns": [],
+    "source_present": true,
+    "source_valid": true,
+    "rows": 951,
+    "entries": 951,
+    "total_entries": 1174,
+    "coverage_percent": 81.01,
+    "invalid_rows": 0,
+    "missing_owner_rows": 0,
+    "missing_translation_owner_rows": 0,
+    "orphan_entry_rows": 0,
+    "orphan_sense_rows": 0,
+    "orphan_source_rows": 0,
+    "duplicate_rows": 0,
+    "null_sense_rows": 951,
+    "auditable": true
+  },
+  "failures": [],
+  "notes": [
+    "A passing integrity/coverage check does not turn the internet-collected source into an official textbook source.",
+    "The database intentionally contains pending records and a rejected malformed source row.",
+    "When official enrichment is present, entries added or moved from the browser snapshot do not have meaningful SQLite rowid insertion order; unit/lemma uniqueness and source links remain enforced."
+  ]
+}

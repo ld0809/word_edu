@@ -15,7 +15,11 @@ import { fileURLToPath } from 'node:url'
 import Database from 'better-sqlite3'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const databasePath = resolve(projectRoot, 'db/pep_senior_high_english_book1.sqlite')
+const databaseArgument = process.argv.find((argument) => argument.startsWith('--db='))
+const databasePath = resolve(
+  projectRoot,
+  databaseArgument ? databaseArgument.slice('--db='.length) : 'db/pep_senior_high_english.sqlite',
+)
 const semanticSamplesPath = resolve(projectRoot, 'data/semantic-image-samples.json')
 const manifestPath = resolve(projectRoot, 'data/word-image-manifest.json')
 const imageDirectory = resolve(projectRoot, 'frontend/public/images/network')
@@ -316,7 +320,14 @@ async function readResponseBytes(response) {
       response.arrayBuffer(),
       new Promise((_, reject) => {
         timeout = setTimeout(() => {
-          void response.body?.cancel()
+          // cancel() may reject if the body is already locked/consumed; swallow
+          // the rejection instead of turning it into an unhandled-rejection
+          // crash that kills the whole capture run.
+          try {
+            response.body?.cancel().catch(() => {})
+          } catch {
+            // cancel() threw synchronously; ignore.
+          }
           reject(new Error(`Response body exceeded ${requestTimeoutMs}ms.`))
         }, requestTimeoutMs)
       }),
@@ -604,7 +615,7 @@ function matchesWordFilter(word) {
     if (filter === lemma || filter === id) return true
     // Allow short lemma/slug filters without matching longer sibling ids (advance vs advanced).
     if (filter.includes('-') || filter.includes(' ')) return false
-    return id === `pep-2019-b1-${filter}` || id.endsWith(`-${filter}`)
+    return id.endsWith(`-${filter}`)
   })
 }
 

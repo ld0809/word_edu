@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">costume vocabulary illustration</title>
+  <desc id="desc">A nature themed study illustration for the word costume</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(117 38% 93%)"/>
+  <path d="M88 126h1024M88 634h1024" stroke="hsl(117 38% 78%)" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(117 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">VOCABULARY</text>
+  <g transform="translate(0 8)"><path d="M218 474 390 260l126 150 102-126 174 190H218Z" fill="hsl(117 38% 78%)" stroke="hsl(117 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="878" cy="242" r="52" fill="hsl(117 38% 78%)" stroke="hsl(117 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M278 548c122-72 266-72 410 0M688 548c86-54 166-54 244 0" fill="none" stroke="hsl(117 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(117 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">costume</text>
+</svg>

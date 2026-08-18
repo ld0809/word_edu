@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-08-15T03:32:20Z",
+  "mode": "append",
+  "scope": {
+    "textbook_id": "pep-2019-b2",
+    "title": "普通高中教科书 英语 必修第二册",
+    "edition": "2019",
+    "units": [
+      "Unit 1",
+      "Unit 2",
+      "Unit 3",
+      "Unit 4",
+      "Unit 5"
+    ]
+  },
+  "source": {
+    "id": "source-pep-senior-vocab-json",
+    "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+    "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+    "source_file": null,
+    "verification_status": "pending",
+    "license": null,
+    "license_status": "unavailable",
+    "manifest_validation": {
+      "verified": true,
+      "reason": "shared manifest validated on the fresh build"
+    }
+  },
+  "counts": {
+    "source_records_all_books": 2569,
+    "source_records_target_book": 371,
+    "imported_entries": 364,
+    "imported_senses": 431,
+    "base_forms": 364,
+    "skipped_existing": 0,
+    "pronunciations": 0,
+    "rejected_records": 7
+  },
+  "entries_by_unit": {
+    "Unit 1": 87,
+    "Unit 2": 84,
+    "Unit 3": 61,
+    "Unit 4": 63,
+    "Unit 5": 69
+  },
+  "rejections": [
+    {
+      "record_index": 40,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 1",
+        "english": "donate...to...",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "向……捐赠……"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 28,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 1",
+        "english": "prevent...from..",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "阻止；不准"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 128,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 2",
+        "english": "reserve",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "（动植物）保护区；储藏（量） vt. 预订；预留；保留"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 213,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 3",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "了解……的动态"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 248,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 4",
+        "english": "join...to...",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "把……和……连接或联结起来"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 327,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "（多指剧场中的）舞台"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 336,
+      "record": {
+        "book": "必修第二册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "（不快过后的）宽慰、轻松活解脱"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    }
+  ],
+  "coverage": {
+    "entries_with_entry_source": {
+      "count": 730,
+      "total": 730,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 880,
+      "total": 880,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 731,
+      "total": 731,
+      "percent": 100.0
+    }
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 730,
+      "total": 730,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 880,
+      "total": 880,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 731,
+      "total": 731,
+      "percent": 100.0
+    }
+  },
+  "coverage_notes": {
+    "pronunciation": "0%; source JSON does not provide pronunciation data",
+    "inflected_forms": "not imported; source JSON does not provide a reliable inflection table"
+  },
+  "gaps": [
+    "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+    "7 source records were rejected and retained in import_rejections rather than fabricated."
+  ]
+}

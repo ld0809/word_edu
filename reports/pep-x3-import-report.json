@@ -1,0 +1,165 @@
+{
+  "generated_at": "2026-08-16T03:51:59Z",
+  "mode": "append",
+  "scope": {
+    "textbook_id": "pep-2019-x3",
+    "title": "普通高中教科书 英语 选择性必修第三册",
+    "edition": "2019",
+    "units": [
+      "Unit 1",
+      "Unit 2",
+      "Unit 3",
+      "Unit 4",
+      "Unit 5"
+    ]
+  },
+  "source": {
+    "id": "source-pep-senior-vocab-json",
+    "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+    "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+    "source_file": null,
+    "verification_status": "pending",
+    "license": null,
+    "license_status": "unavailable",
+    "manifest_validation": {
+      "verified": true,
+      "reason": "shared manifest validated on the fresh build"
+    }
+  },
+  "counts": {
+    "source_records_all_books": 2569,
+    "source_records_target_book": 355,
+    "imported_entries": 350,
+    "imported_senses": 399,
+    "base_forms": 350,
+    "skipped_existing": 0,
+    "pronunciations": 0,
+    "rejected_records": 5
+  },
+  "entries_by_unit": {
+    "Unit 1": 85,
+    "Unit 2": 56,
+    "Unit 3": 62,
+    "Unit 4": 71,
+    "Unit 5": 76
+  },
+  "rejections": [
+    {
+      "record_index": 237,
+      "record": {
+        "book": "选必修第三册",
+        "unit": "Unit 4",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "专业团队;一群人"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 214,
+      "record": {
+        "book": "选必修第三册",
+        "unit": "Unit 4",
+        "english": "assign",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "以分派;布置;分配"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 210,
+      "record": {
+        "book": "选必修第三册",
+        "unit": "Unit 4",
+        "english": "qualified",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "明 adj.符合资格;具...的知识(或技能、学历等)"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 335,
+      "record": {
+        "book": "选必修第三册",
+        "unit": "Unit 5",
+        "english": "",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "应用文： 通知，建议信"
+          }
+        ]
+      },
+      "reason": "english is empty; meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    },
+    {
+      "record_index": 306,
+      "record": {
+        "book": "选必修第三册",
+        "unit": "Unit 5",
+        "english": "respectable",
+        "meanings": [
+          {
+            "pos": "",
+            "chinese": "值得尊敬的"
+          }
+        ]
+      },
+      "reason": "meaning 0 has empty pos; meanings has no complete non-empty chinese/pos pair"
+    }
+  ],
+  "coverage": {
+    "entries_with_entry_source": {
+      "count": 2275,
+      "total": 2275,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 2593,
+      "total": 2593,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 2276,
+      "total": 2276,
+      "percent": 100.0
+    }
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 2275,
+      "total": 2275,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 2593,
+      "total": 2593,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 2276,
+      "total": 2276,
+      "percent": 100.0
+    }
+  },
+  "coverage_notes": {
+    "pronunciation": "0%; source JSON does not provide pronunciation data",
+    "inflected_forms": "not imported; source JSON does not provide a reliable inflection table"
+  },
+  "gaps": [
+    "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+    "5 source records were rejected and retained in import_rejections rather than fabricated."
+  ]
+}

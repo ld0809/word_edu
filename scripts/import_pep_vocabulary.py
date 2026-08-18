@@ -22,26 +22,47 @@ from pathlib import Path
 from typing import Any
 
 
+try:
+    from scripts.pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        PEP_BOOKS,
+        get_book_config,
+    )
+except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py)
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    from pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        PEP_BOOKS,
+        get_book_config,
+    )
+
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = ROOT / "data/raw/pep-senior-eng-vocab-vocabulary.json"
-DEFAULT_DB = ROOT / "db/pep_senior_high_english_book1.sqlite"
+DEFAULT_DB = ROOT / DATABASE_PATH
 DEFAULT_REPORT = ROOT / "reports/pep-b1-import-report.json"
 DEFAULT_MANIFEST = ROOT / "data/raw/SOURCE-MANIFEST.json"
 EXISTING_WORDS_PATH = ROOT / "frontend/src/data/words.ts"
 
-TEXTBOOK_ID = "pep-2019-b1"
+# Historical Book 1 defaults, kept for backward compatibility.  The
+# per-book values live in scripts/pep_book_config.py.
+TEXTBOOK_ID = DEFAULT_TEXTBOOK_ID
 SOURCE_ID = "source-pep-senior-vocab-json"
 SOURCE_URL = (
     "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/"
     "de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json"
 )
-UNIT_ORDER = ["Welcome Unit", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5"]
+UNIT_ORDER = list(PEP_BOOKS["pep-2019-b1"]["unit_order"])
 
 SCHEMA_SQL = """
 PRAGMA foreign_keys = ON;
 PRAGMA user_version = 1;
 
-CREATE TABLE textbooks (
+CREATE TABLE IF NOT EXISTS textbooks (
     id TEXT PRIMARY KEY,
     publisher TEXT NOT NULL,
     edition TEXT NOT NULL,
@@ -51,7 +72,7 @@ CREATE TABLE textbooks (
     source_id TEXT NOT NULL REFERENCES sources(id)
 );
 
-CREATE TABLE sources (
+CREATE TABLE IF NOT EXISTS sources (
     id TEXT PRIMARY KEY,
     source_type TEXT NOT NULL,
     provider TEXT NOT NULL,
@@ -65,7 +86,7 @@ CREATE TABLE sources (
     note TEXT NOT NULL DEFAULT ''
 );
 
-CREATE TABLE units (
+CREATE TABLE IF NOT EXISTS units (
     id TEXT PRIMARY KEY,
     textbook_id TEXT NOT NULL REFERENCES textbooks(id) ON DELETE CASCADE,
     code TEXT NOT NULL,
@@ -76,7 +97,7 @@ CREATE TABLE units (
     UNIQUE (textbook_id, ordinal)
 );
 
-CREATE TABLE word_entries (
+CREATE TABLE IF NOT EXISTS word_entries (
     id TEXT PRIMARY KEY,
     textbook_id TEXT NOT NULL REFERENCES textbooks(id) ON DELETE CASCADE,
     unit_id TEXT NOT NULL REFERENCES units(id) ON DELETE CASCADE,
@@ -91,7 +112,7 @@ CREATE TABLE word_entries (
     UNIQUE (unit_id, normalized_lemma)
 );
 
-CREATE TABLE word_senses (
+CREATE TABLE IF NOT EXISTS word_senses (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     part_of_speech TEXT NOT NULL,
@@ -103,7 +124,7 @@ CREATE TABLE word_senses (
     UNIQUE (entry_id, part_of_speech, definition_zh)
 );
 
-CREATE TABLE word_forms (
+CREATE TABLE IF NOT EXISTS word_forms (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     form_type TEXT NOT NULL,
@@ -116,7 +137,7 @@ CREATE TABLE word_forms (
     UNIQUE (entry_id, form_type, normalized_form)
 );
 
-CREATE TABLE pronunciations (
+CREATE TABLE IF NOT EXISTS pronunciations (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     variant TEXT,
@@ -125,7 +146,7 @@ CREATE TABLE pronunciations (
     verification_status TEXT NOT NULL CHECK (verification_status IN ('pending', 'reviewed', 'rejected'))
 );
 
-CREATE TABLE pronunciation_enrichments (
+CREATE TABLE IF NOT EXISTS pronunciation_enrichments (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     source_id TEXT NOT NULL REFERENCES sources(id),
@@ -142,7 +163,7 @@ CREATE TABLE pronunciation_enrichments (
     UNIQUE (entry_id, source_id, phonetic_text, audio_url)
 );
 
-CREATE TABLE form_enrichments (
+CREATE TABLE IF NOT EXISTS form_enrichments (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     source_id TEXT NOT NULL REFERENCES sources(id),
@@ -158,7 +179,7 @@ CREATE TABLE form_enrichments (
     UNIQUE (entry_id, source_id, part_of_speech, form_type, form)
 );
 
-CREATE TABLE word_examples (
+CREATE TABLE IF NOT EXISTS word_examples (
     id INTEGER PRIMARY KEY,
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     sense_id INTEGER REFERENCES word_senses(id) ON DELETE SET NULL,
@@ -177,7 +198,7 @@ CREATE TABLE word_examples (
     UNIQUE (entry_id, sentence_id)
 );
 
-CREATE TABLE entry_sources (
+CREATE TABLE IF NOT EXISTS entry_sources (
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     source_id TEXT NOT NULL REFERENCES sources(id),
     relation TEXT NOT NULL,
@@ -185,7 +206,7 @@ CREATE TABLE entry_sources (
     CHECK (length(trim(relation)) > 0)
 );
 
-CREATE TABLE import_rejections (
+CREATE TABLE IF NOT EXISTS import_rejections (
     id INTEGER PRIMARY KEY,
     source_id TEXT NOT NULL REFERENCES sources(id),
     record_index INTEGER NOT NULL,
@@ -193,18 +214,21 @@ CREATE TABLE import_rejections (
     reason TEXT NOT NULL
 );
 
-CREATE INDEX idx_word_entries_unit_sort ON word_entries(unit_id, normalized_lemma);
-CREATE INDEX idx_word_senses_entry ON word_senses(entry_id);
-CREATE INDEX idx_word_forms_entry ON word_forms(entry_id);
-CREATE INDEX idx_pronunciation_enrichments_entry ON pronunciation_enrichments(entry_id);
-CREATE INDEX idx_form_enrichments_entry ON form_enrichments(entry_id);
-CREATE INDEX idx_word_examples_entry ON word_examples(entry_id);
-CREATE INDEX idx_word_examples_sense ON word_examples(sense_id);
+CREATE INDEX IF NOT EXISTS idx_word_entries_unit_sort ON word_entries(unit_id, normalized_lemma);
+CREATE INDEX IF NOT EXISTS idx_word_senses_entry ON word_senses(entry_id);
+CREATE INDEX IF NOT EXISTS idx_word_forms_entry ON word_forms(entry_id);
+CREATE INDEX IF NOT EXISTS idx_pronunciation_enrichments_entry ON pronunciation_enrichments(entry_id);
+CREATE INDEX IF NOT EXISTS idx_form_enrichments_entry ON form_enrichments(entry_id);
+CREATE INDEX IF NOT EXISTS idx_word_examples_entry ON word_examples(entry_id);
+CREATE INDEX IF NOT EXISTS idx_word_examples_sense ON word_examples(sense_id);
 """
 
 
 def normalize(value: str) -> str:
     value = unicodedata.normalize("NFKC", value)
+    # Unify curly quotes so entries match the official-appendix normalization
+    # used by enrich_pep_official.py (half- vs full-width apostrophes).
+    value = value.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"\s+", " ", value.strip()).casefold()
 
 
@@ -270,7 +294,12 @@ def load_manifest(manifest_path: Path) -> dict[str, Any]:
     return manifest
 
 
-def validate_manifest(input_path: Path, manifest_path: Path, allow_unverified_input: bool) -> dict[str, Any]:
+def validate_manifest(
+    input_path: Path,
+    manifest_path: Path,
+    allow_unverified_input: bool,
+    textbook_id: str = TEXTBOOK_ID,
+) -> dict[str, Any]:
     manifest = load_manifest(manifest_path)
     source = next((item for item in manifest["sources"] if item.get("id") == SOURCE_ID), None)
     if not isinstance(source, dict):
@@ -299,9 +328,17 @@ def validate_manifest(input_path: Path, manifest_path: Path, allow_unverified_in
         )
     if source.get("url") != SOURCE_URL:
         raise ValueError(f"manifest source URL mismatch: expected {SOURCE_URL}, got {source.get('url')}")
-    expected_scope = "PEP 2019 ordinary senior high school English, compulsory book 1"
-    if manifest.get("scope") != expected_scope:
-        raise ValueError(f"manifest scope mismatch: expected {expected_scope!r}, got {manifest.get('scope')!r}")
+    config = get_book_config(textbook_id)
+    expected_scope = config["textbook_scope"]
+    manifest_scope = manifest.get("scope")
+    # A single-book scope must match exactly; the all-books scope is accepted
+    # as a covering superset so the importer works with either manifest shape.
+    scope_ok = manifest_scope == expected_scope or (
+        isinstance(manifest_scope, str)
+        and ("all seven textbooks" in manifest_scope or manifest_scope.startswith(expected_scope.split(" book ")[0] + " "))
+    )
+    if not scope_ok:
+        raise ValueError(f"manifest scope mismatch: expected {expected_scope!r}, got {manifest_scope!r}")
     if source.get("license") is not None or source.get("license_status") != "unavailable":
         raise ValueError("manifest must explicitly record the upstream source license as unavailable")
     return {"verified": True, "manifest": manifest, "source": source, "reason": "manifest path/hash/scope/URL verified"}
@@ -313,7 +350,19 @@ def build_database(
     report_path: Path,
     manifest_path: Path = DEFAULT_MANIFEST,
     allow_unverified_input: bool = False,
+    textbook_id: str = TEXTBOOK_ID,
+    mode: str = "fresh",
 ) -> dict[str, Any]:
+    """Build (fresh) or append to the multi-book vocabulary database.
+
+    ``mode="fresh"`` builds a brand-new database from the target book and
+    atomically replaces the output file.  A safety valve refuses to clobber a
+    database that already contains rows from another textbook; pass
+    ``mode="append"`` to add a book to an existing database instead.
+    """
+    config = get_book_config(textbook_id)
+    book_selector_value = config["book_selector"]
+    unit_order_value = list(config["unit_order"])
     input_path = Path(input_path).resolve()
     db_path = Path(db_path).resolve()
     report_path = Path(report_path).resolve()
@@ -322,20 +371,85 @@ def build_database(
         raise ValueError("input and SQLite output must be different files")
     if report_path == db_path:
         raise ValueError("SQLite output and report output must be different files")
-    manifest_validation = validate_manifest(input_path, manifest_path.resolve(), allow_unverified_input)
+    manifest_validation = validate_manifest(
+        input_path, manifest_path.resolve(), allow_unverified_input, textbook_id=textbook_id
+    )
     raw = json.loads(input_path.read_text(encoding="utf-8"))
     if not isinstance(raw, list):
         raise ValueError("source JSON must contain an array")
 
-    selected = [record for record in raw if record.get("book") == "必修第一册"]
+    selected = [record for record in raw if record.get("book") == book_selector_value]
     input_hash = source_hash(input_path)
     unit_titles = sorted(
         {str(record.get("unit", "")) for record in selected if record.get("unit")},
-        key=lambda title: UNIT_ORDER.index(title) if title in UNIT_ORDER else len(UNIT_ORDER),
+        key=lambda title: unit_order_value.index(title) if title in unit_order_value else len(unit_order_value),
     )
-    unknown_units = [title for title in unit_titles if title not in UNIT_ORDER]
-    ordered_units = [title for title in UNIT_ORDER if title in unit_titles] + unknown_units
+    unknown_units = [title for title in unit_titles if title not in unit_order_value]
+    ordered_units = [title for title in unit_order_value if title in unit_titles] + unknown_units
 
+    if mode == "fresh":
+        return _build_fresh(
+            input_path=input_path,
+            db_path=db_path,
+            report_path=report_path,
+            manifest_validation=manifest_validation,
+            selected=selected,
+            raw=raw,
+            input_hash=input_hash,
+            ordered_units=ordered_units,
+            textbook_id=textbook_id,
+            config=config,
+        )
+    if mode == "append":
+        return _build_append(
+            db_path=db_path,
+            report_path=report_path,
+            selected=selected,
+            raw=raw,
+            input_hash=input_hash,
+            ordered_units=ordered_units,
+            textbook_id=textbook_id,
+            config=config,
+        )
+    raise ValueError(f"unknown mode {mode!r}; expected 'fresh' or 'append'")
+
+def _fresh_safety_check(db_path: Path, textbook_id: str) -> None:
+    """Refuse to clobber any existing database in fresh mode.
+
+    Fresh mode atomically replaces the output file, so it must only ever run
+    against a brand-new path.  If the database already exists with any rows,
+    the user must choose ``--mode append`` to add a book without destroying
+    the others.  This prevents a mistaken fresh rebuild from wiping other
+    textbooks (the exact accident a single multi-book file makes possible).
+    """
+    if not db_path.exists():
+        return
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        row = conn.execute("SELECT COUNT(*) FROM textbooks").fetchone()
+        total = row[0] if row else 0
+    finally:
+        conn.close()
+    if total:
+        raise ValueError(
+            f"fresh mode refuses to overwrite {db_path}, which already contains "
+            f"{total} textbook(s); pass --mode append to add {textbook_id!r} instead"
+        )
+
+
+def _build_fresh(
+    input_path: Path,
+    db_path: Path,
+    report_path: Path,
+    manifest_validation: dict[str, Any],
+    selected: list[dict[str, Any]],
+    raw: list[dict[str, Any]],
+    input_hash: str,
+    ordered_units: list[str],
+    textbook_id: str,
+    config: dict[str, Any],
+) -> dict[str, Any]:
+    _fresh_safety_check(db_path, textbook_id)
     db_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_fd, temporary_name = tempfile.mkstemp(prefix=f".{db_path.name}.", suffix=".tmp", dir=db_path.parent)
@@ -360,7 +474,7 @@ def build_database(
             raise RuntimeError("SQLite foreign_keys pragma could not be enabled")
         conn.executescript(SCHEMA_SQL)
         conn.execute(
-            "INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR IGNORE INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 SOURCE_ID,
                 "repository-data",
@@ -376,7 +490,7 @@ def build_database(
             ),
         )
         conn.execute(
-            "INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR IGNORE INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 "source-pep-senior-vocab-readme",
                 "provenance-note",
@@ -392,7 +506,7 @@ def build_database(
             ),
         )
         conn.execute(
-            "INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR IGNORE INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 "source-existing-words-ts",
                 "existing-app-data",
@@ -408,13 +522,13 @@ def build_database(
             ),
         )
         conn.execute(
-            "INSERT INTO textbooks VALUES (?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR IGNORE INTO textbooks VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
-                TEXTBOOK_ID,
+                textbook_id,
                 "人民教育出版社",
                 "2019",
-                "普通高中教科书 英语 必修第一册",
-                "PEP 2019 ordinary senior high school English, compulsory book 1 (Welcome Unit and Units 1-5)",
+                config["title"],
+                config["textbook_scope"],
                 "pending",
                 SOURCE_ID,
             ),
@@ -422,16 +536,17 @@ def build_database(
         units: dict[str, str] = {}
         for ordinal, title in enumerate(ordered_units, 1):
             code = unit_code(title)
-            uid = f"{TEXTBOOK_ID}-{code}"
+            uid = f"{textbook_id}-{code}"
             units[title] = uid
             conn.execute(
-                "INSERT INTO units VALUES (?, ?, ?, ?, ?)",
-                (uid, TEXTBOOK_ID, code, title, ordinal),
+                "INSERT OR IGNORE INTO units VALUES (?, ?, ?, ?, ?)",
+                (uid, textbook_id, code, title, ordinal),
             )
 
         imported = 0
         senses = 0
         forms = 0
+        skipped_existing = 0
         rejections: list[dict[str, Any]] = []
         records = sorted(
             enumerate(selected),
@@ -450,7 +565,7 @@ def build_database(
             if not normalized:
                 reasons.append("english is empty")
             if unit_title not in units:
-                reasons.append("unit is missing or outside Book 1")
+                reasons.append("unit is missing or outside the target book")
             meanings = record.get("meanings")
             if not isinstance(meanings, list) or not meanings:
                 reasons.append("meanings is empty")
@@ -486,10 +601,13 @@ def build_database(
 
             entry_id = f"{units[unit_title]}-{slug(lemma)}"
             try:
-                conn.execute(
-                    "INSERT INTO word_entries VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                    (entry_id, TEXTBOOK_ID, units[unit_title], lemma.strip(), normalized, "pending", None, SOURCE_ID),
+                cursor = conn.execute(
+                    "INSERT OR IGNORE INTO word_entries(id, textbook_id, unit_id, lemma, normalized_lemma, data_status, reviewed_at, source_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (entry_id, textbook_id, units[unit_title], lemma.strip(), normalized, "pending", None, SOURCE_ID),
                 )
+                if cursor.rowcount == 0:
+                    skipped_existing += 1
+                    continue
             except sqlite3.IntegrityError as error:
                 rejection = {
                     "record_index": source_index,
@@ -504,23 +622,23 @@ def build_database(
                 continue
 
             conn.execute(
-                "INSERT INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, ?, ?, ?, ?, ?)",
+                "INSERT OR IGNORE INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, ?, ?, ?, ?, ?)",
                 (entry_id, "lemma", lemma.strip(), normalized, SOURCE_ID, "pending"),
             )
             conn.execute(
-                "INSERT INTO entry_sources VALUES (?, ?, ?)",
+                "INSERT OR IGNORE INTO entry_sources VALUES (?, ?, ?)",
                 (entry_id, SOURCE_ID, "textbook-word-list"),
             )
             if normalized == "challenge" and EXISTING_WORDS_PATH.exists():
                 conn.execute(
-                    "INSERT INTO entry_sources VALUES (?, ?, ?)",
+                    "INSERT OR IGNORE INTO entry_sources VALUES (?, ?, ?)",
                     (entry_id, "source-existing-words-ts", "existing-sample-cross-check"),
                 )
             imported += 1
             forms += 1
             for part_of_speech, definition in valid_meanings:
                 conn.execute(
-                    "INSERT INTO word_senses(entry_id, part_of_speech, definition_zh, source_id, verification_status) VALUES (?, ?, ?, ?, ?)",
+                    "INSERT OR IGNORE INTO word_senses(entry_id, part_of_speech, definition_zh, source_id, verification_status) VALUES (?, ?, ?, ?, ?)",
                     (entry_id, part_of_speech, definition, SOURCE_ID, "pending"),
                 )
                 senses += 1
@@ -529,9 +647,10 @@ def build_database(
         coverage_metrics = source_coverage(conn)
         report = {
             "generated_at": utc_now(),
+            "mode": "fresh",
             "scope": {
-                "textbook_id": TEXTBOOK_ID,
-                "title": "普通高中教科书 英语 必修第一册",
+                "textbook_id": textbook_id,
+                "title": config["title"],
                 "edition": "2019",
                 "units": ordered_units,
             },
@@ -547,10 +666,11 @@ def build_database(
             },
             "counts": {
                 "source_records_all_books": len(raw),
-                "source_records_book_1": len(selected),
+                "source_records_target_book": len(selected),
                 "imported_entries": imported,
                 "imported_senses": senses,
                 "base_forms": forms,
+                "skipped_existing": skipped_existing,
                 "pronunciations": 0,
                 "rejected_records": len(rejections),
             },
@@ -609,12 +729,220 @@ def build_database(
             temporary_report.unlink()
 
 
+def _build_append(
+    db_path: Path,
+    report_path: Path,
+    selected: list[dict[str, Any]],
+    raw: list[dict[str, Any]],
+    input_hash: str,
+    ordered_units: list[str],
+    textbook_id: str,
+    config: dict[str, Any],
+) -> dict[str, Any]:
+    if not db_path.exists():
+        raise ValueError(
+            f"append mode requires an existing database at {db_path}; run fresh mode first"
+        )
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.executescript(SCHEMA_SQL)
+
+    existing_textbook = conn.execute(
+        "SELECT 1 FROM textbooks WHERE id = ? LIMIT 1", (textbook_id,)
+    ).fetchone()
+    if not existing_textbook:
+        conn.execute(
+            "INSERT OR IGNORE INTO textbooks VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (
+                textbook_id,
+                "人民教育出版社",
+                "2019",
+                config["title"],
+                config["textbook_scope"],
+                "pending",
+                SOURCE_ID,
+            ),
+        )
+    units: dict[str, str] = {}
+    for ordinal, title in enumerate(ordered_units, 1):
+        code = unit_code(title)
+        uid = f"{textbook_id}-{code}"
+        units[title] = uid
+        conn.execute(
+            "INSERT OR IGNORE INTO units VALUES (?, ?, ?, ?, ?)",
+            (uid, textbook_id, code, title, ordinal),
+        )
+
+    imported = 0
+    senses = 0
+    forms = 0
+    skipped_existing = 0
+    rejections: list[dict[str, Any]] = []
+    records = sorted(
+        enumerate(selected),
+        key=lambda item: (
+            ordered_units.index(item[1].get("unit", "")) if item[1].get("unit", "") in ordered_units else len(ordered_units),
+            normalize(str(item[1].get("english", ""))),
+            item[0],
+        ),
+    )
+    for source_index, record in records:
+        raw_english = record.get("english")
+        lemma = raw_english if isinstance(raw_english, str) else ""
+        normalized = normalize(lemma)
+        unit_title = record.get("unit")
+        reasons: list[str] = []
+        if not normalized:
+            reasons.append("english is empty")
+        if unit_title not in units:
+            reasons.append("unit is missing or outside the target book")
+        meanings = record.get("meanings")
+        if not isinstance(meanings, list) or not meanings:
+            reasons.append("meanings is empty")
+            valid_meanings = []
+        else:
+            valid_meanings = []
+            for meaning_index, meaning in enumerate(meanings):
+                if not isinstance(meaning, dict):
+                    reasons.append(f"meaning {meaning_index} is not an object")
+                    continue
+                definition = str(meaning.get("chinese", "")).strip()
+                part_of_speech = str(meaning.get("pos", "")).strip()
+                if not definition:
+                    reasons.append(f"meaning {meaning_index} has empty chinese")
+                if not part_of_speech:
+                    reasons.append(f"meaning {meaning_index} has empty pos")
+                if definition and part_of_speech:
+                    valid_meanings.append((part_of_speech, definition))
+            if not valid_meanings:
+                reasons.append("meanings has no complete non-empty chinese/pos pair")
+        if reasons:
+            rejection = {
+                "record_index": source_index,
+                "record": record,
+                "reason": "; ".join(reasons),
+            }
+            rejections.append(rejection)
+            conn.execute(
+                "INSERT INTO import_rejections(source_id, record_index, raw_record_json, reason) VALUES (?, ?, ?, ?)",
+                (SOURCE_ID, source_index, json.dumps(record, ensure_ascii=False, sort_keys=True), "; ".join(reasons)),
+            )
+            continue
+
+        entry_id = f"{units[unit_title]}-{slug(lemma)}"
+        try:
+            cursor = conn.execute(
+                "INSERT OR IGNORE INTO word_entries(id, textbook_id, unit_id, lemma, normalized_lemma, data_status, reviewed_at, source_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (entry_id, textbook_id, units[unit_title], lemma.strip(), normalized, "pending", None, SOURCE_ID),
+            )
+            if cursor.rowcount == 0:
+                skipped_existing += 1
+                continue
+        except sqlite3.IntegrityError as error:
+            rejection = {
+                "record_index": source_index,
+                "record": record,
+                "reason": f"database uniqueness error: {error}",
+            }
+            rejections.append(rejection)
+            conn.execute(
+                "INSERT INTO import_rejections(source_id, record_index, raw_record_json, reason) VALUES (?, ?, ?, ?)",
+                (SOURCE_ID, source_index, json.dumps(record, ensure_ascii=False, sort_keys=True), rejection["reason"]),
+            )
+            continue
+
+        conn.execute(
+            "INSERT OR IGNORE INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, ?, ?, ?, ?, ?)",
+            (entry_id, "lemma", lemma.strip(), normalized, SOURCE_ID, "pending"),
+        )
+        conn.execute(
+            "INSERT OR IGNORE INTO entry_sources VALUES (?, ?, ?)",
+            (entry_id, SOURCE_ID, "textbook-word-list"),
+        )
+        imported += 1
+        forms += 1
+        for part_of_speech, definition in valid_meanings:
+            conn.execute(
+                "INSERT OR IGNORE INTO word_senses(entry_id, part_of_speech, definition_zh, source_id, verification_status) VALUES (?, ?, ?, ?, ?)",
+                (entry_id, part_of_speech, definition, SOURCE_ID, "pending"),
+            )
+            senses += 1
+
+    conn.commit()
+    coverage_metrics = source_coverage(conn)
+    report = {
+        "generated_at": utc_now(),
+        "mode": "append",
+        "scope": {
+            "textbook_id": textbook_id,
+            "title": config["title"],
+            "edition": "2019",
+            "units": ordered_units,
+        },
+        "source": {
+            "id": SOURCE_ID,
+            "url": SOURCE_URL,
+            "sha256": input_hash,
+            "source_file": None,
+            "verification_status": "pending",
+            "license": None,
+            "license_status": "unavailable",
+            "manifest_validation": {"verified": True, "reason": "shared manifest validated on the fresh build"},
+        },
+        "counts": {
+            "source_records_all_books": len(raw),
+            "source_records_target_book": len(selected),
+            "imported_entries": imported,
+            "imported_senses": senses,
+            "base_forms": forms,
+            "skipped_existing": skipped_existing,
+            "pronunciations": 0,
+            "rejected_records": len(rejections),
+        },
+        "entries_by_unit": {
+            title: conn.execute(
+                "SELECT COUNT(*) FROM word_entries WHERE unit_id = ?", (units[title],)
+            ).fetchone()[0]
+            for title in ordered_units
+        },
+        "rejections": rejections,
+        "coverage": coverage_metrics,
+        "source_coverage": coverage_metrics,
+        "coverage_notes": {
+            "pronunciation": "0%; source JSON does not provide pronunciation data",
+            "inflected_forms": "not imported; source JSON does not provide a reliable inflection table",
+        },
+        "gaps": [
+            "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+            f"{len(rejections)} source records were rejected and retained in import_rejections rather than fabricated.",
+        ],
+    }
+    conn.close()
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--textbook-id",
+        default=TEXTBOOK_ID,
+        help="Target textbook id, e.g. pep-2019-b1, pep-2019-b2 (default: pep-2019-b1).",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=["fresh", "append"],
+        default="fresh",
+        help="fresh rebuilds the DB atomically; append adds this book to an existing DB (default: fresh).",
+    )
     parser.add_argument(
         "--allow-unverified-input",
         action="store_true",
@@ -627,10 +955,13 @@ def main() -> None:
         args.report,
         manifest_path=args.manifest,
         allow_unverified_input=args.allow_unverified_input,
+        textbook_id=args.textbook_id,
+        mode=args.mode,
     )
     counts = report["counts"]
     print(
-        f"Imported {counts['imported_entries']} entries / {counts['source_records_book_1']} source records; "
+        f"Imported {counts['imported_entries']} entries / {counts['source_records_target_book']} source records "
+        f"({report['mode']}); skipped-existing {counts['skipped_existing']}; "
         f"rejected {counts['rejected_records']}. DB: {args.db}"
     )
 

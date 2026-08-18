@@ -1,0 +1,236 @@
+[
+  {
+    "word": "onto",
+    "wordId": "pep-2019-b2-unit-5-onto",
+    "book": "b2",
+    "order": 33,
+    "ipa": "/ˈɒntə/",
+    "senses": "prep. （朝）向",
+    "forms": {
+      "lemma": "onto"
+    },
+    "audio": "data/audio/pep-2019-b2/en-US-AvaNeural/pep-2019-b2-unit-5-onto.mp3",
+    "example": "I'll hold onto this."
+  },
+  {
+    "word": "overseas",
+    "wordId": "pep-2019-b2-unit-1-overseas",
+    "book": "b2",
+    "order": 58,
+    "ipa": "/ˌəʊvə(r)ˈsiːz/",
+    "senses": "adj. 海外的；adv. 在海外",
+    "forms": {
+      "lemma": "overseas"
+    },
+    "audio": "data/audio/pep-2019-b2/en-US-AvaNeural/pep-2019-b2-unit-1-overseas.mp3",
+    "example": "Do you plan to go overseas?"
+  },
+  {
+    "word": "comparison",
+    "wordId": "pep-2019-b2-unit-1-comparison",
+    "book": "b2",
+    "order": 13,
+    "ipa": "/kəmˈpærɪsn/",
+    "senses": "n. 比较；相比",
+    "forms": {
+      "lemma": "comparison"
+    },
+    "audio": "data/audio/pep-2019-b2/en-US-AvaNeural/pep-2019-b2-unit-1-comparison.mp3",
+    "example": "In comparison to him, I am still older."
+  },
+  {
+    "word": "dinosaur",
+    "wordId": "pep-2019-b3-unit-5-dinosaur",
+    "book": "b3",
+    "order": 14,
+    "ipa": "/ˈdaɪnəsɔː(r)/",
+    "senses": "n. 恐龙",
+    "forms": {
+      "lemma": "dinosaur"
+    },
+    "audio": "data/audio/pep-2019-b3/en-US-AvaNeural/pep-2019-b3-unit-5-dinosaur.mp3",
+    "example": "Coming face to face with a dinosaur was a funny experience."
+  },
+  {
+    "word": "lap",
+    "wordId": "pep-2019-b3-unit-2-lap",
+    "book": "b3",
+    "order": 42,
+    "ipa": "/læp/",
+    "senses": "n. （坐着时的）大腿部；（跑道等的）一圈",
+    "forms": {
+      "lemma": "lap"
+    },
+    "audio": "data/audio/pep-2019-b3/en-US-AvaNeural/pep-2019-b3-unit-2-lap.mp3",
+    "example": null
+  },
+  {
+    "word": "faraway",
+    "wordId": "pep-2019-b3-unit-2-faraway",
+    "book": "b3",
+    "order": 27,
+    "ipa": "/ˈfɑːrəweɪ/",
+    "senses": "adj. 遥远的",
+    "forms": {
+      "lemma": "faraway"
+    },
+    "audio": "data/audio/pep-2019-b3/en-US-AvaNeural/pep-2019-b3-unit-2-faraway.mp3",
+    "example": "A good neighbour is better than a faraway friend."
+  },
+  {
+    "word": "hence",
+    "wordId": "pep-2019-x1-unit-2-hence",
+    "book": "x1",
+    "order": 33,
+    "ipa": "/hens/",
+    "senses": "adv. 因此;由此",
+    "forms": {
+      "lemma": "hence"
+    },
+    "audio": "data/audio/pep-2019-x1/en-US-AvaNeural/pep-2019-x1-unit-2-hence.mp3",
+    "example": "Hence, we have to take care of ourselves."
+  },
+  {
+    "word": "scientific",
+    "wordId": "pep-2019-x1-unit-1-scientific",
+    "book": "x1",
+    "order": 72,
+    "ipa": "/ˌsaɪənˈtɪfɪk/",
+    "senses": "adj. 科学(上)的;",
+    "forms": {
+      "lemma": "scientific"
+    },
+    "audio": "data/audio/pep-2019-x1/en-US-AvaNeural/pep-2019-x1-unit-1-scientific.mp3",
+    "example": "His methods are not scientific."
+  },
+  {
+    "word": "Nobel Prize",
+    "wordId": "pep-2019-x1-unit-1-nobel-prize",
+    "book": "x1",
+    "order": 53,
+    "ipa": "/nəʊˌbel ˈpraɪz/",
+    "senses": "专有名词 诺贝尔奖",
+    "forms": {
+      "lemma": "Nobel Prize"
+    },
+    "audio": "data/audio/pep-2019-x1/en-US-AvaNeural/pep-2019-x1-unit-1-nobel-prize.mp3",
+    "example": "He won the Nobel Prize for Literature."
+  },
+  {
+    "word": "obstruction",
+    "wordId": "pep-2019-x2-unit-5-obstruction",
+    "book": "x2",
+    "order": 44,
+    "ipa": "/əbˈstrʌkʃn/",
+    "senses": "n. 阻碍",
+    "forms": {
+      "lemma": "obstruction"
+    },
+    "audio": "data/audio/pep-2019-x2/en-US-AvaNeural/pep-2019-x2-unit-5-obstruction.mp3",
+    "example": "The accusations are shocking: money laundering, tax evasion and obstruction of justice."
+  },
+  {
+    "word": "Nova Scotia",
+    "wordId": "pep-2019-x2-unit-4-nova-scotia",
+    "book": "x2",
+    "order": 50,
+    "ipa": "/ˌnəʊvə ˈskəʊʃə/",
+    "senses": "专有名词 新斯科舍省（加拿大）",
+    "forms": {
+      "lemma": "Nova Scotia"
+    },
+    "audio": "data/audio/pep-2019-x2/en-US-AvaNeural/pep-2019-x2-unit-4-nova-scotia.mp3",
+    "example": null
+  },
+  {
+    "word": "mechanical",
+    "wordId": "pep-2019-x2-unit-1-mechanical",
+    "book": "x2",
+    "order": 45,
+    "ipa": "/məˈkænɪkl/",
+    "senses": "adj. 机械的",
+    "forms": {
+      "lemma": "mechanical"
+    },
+    "audio": "data/audio/pep-2019-x2/en-US-AvaNeural/pep-2019-x2-unit-1-mechanical.mp3",
+    "example": "I got a piece of lead for my mechanical pencil from her."
+  },
+  {
+    "word": "dewdrop",
+    "wordId": "pep-2019-x3-unit-5-dewdrop",
+    "book": "x3",
+    "order": 26,
+    "ipa": "/ˈdjuːdrɒp/",
+    "senses": "n. 露珠;水珠",
+    "forms": {
+      "lemma": "dewdrop"
+    },
+    "audio": "data/audio/pep-2019-x3/en-US-AvaNeural/pep-2019-x3-unit-5-dewdrop.mp3",
+    "example": null
+  },
+  {
+    "word": "bitter",
+    "wordId": "pep-2019-x3-unit-4-bitter",
+    "book": "x3",
+    "order": 13,
+    "ipa": "/ˈbɪtə(r)/",
+    "senses": "adj. 严寒的;激烈而不愉快的;味苦的",
+    "forms": {
+      "lemma": "bitter"
+    },
+    "audio": "data/audio/pep-2019-x3/en-US-AvaNeural/pep-2019-x3-unit-4-bitter.mp3",
+    "example": "This beer is bitter."
+  },
+  {
+    "word": "Clearing After Snow on a Mountain Pass",
+    "wordId": "pep-2019-x3-unit-1-clearing-after-snow-on-a-mountain-pass",
+    "book": "x3",
+    "order": 18,
+    "ipa": null,
+    "senses": "专有名词 《函关雪霁图》(明代画家唐突画作)",
+    "forms": {
+      "lemma": "Clearing After Snow on a Mountain Pass"
+    },
+    "audio": "data/audio/pep-2019-x3/en-US-AvaNeural/pep-2019-x3-unit-1-clearing-after-snow-on-a-mountain-pass.mp3",
+    "example": null
+  },
+  {
+    "word": "explode",
+    "wordId": "pep-2019-x4-unit-1-explode",
+    "book": "x4",
+    "order": 16,
+    "ipa": "/ɪkˈspləʊd/",
+    "senses": "vi. & vt. 爆炸;爆破",
+    "forms": {
+      "lemma": "explode"
+    },
+    "audio": "data/audio/pep-2019-x4/en-US-AvaNeural/pep-2019-x4-unit-1-explode.mp3",
+    "example": "I thought my head would explode."
+  },
+  {
+    "word": "overstatement",
+    "wordId": "pep-2019-x4-unit-1-overstatement",
+    "book": "x4",
+    "order": 48,
+    "ipa": "/ˈəʊvəsteɪtmənt/",
+    "senses": "n. 夸大:奇张",
+    "forms": {
+      "lemma": "overstatement"
+    },
+    "audio": "data/audio/pep-2019-x4/en-US-AvaNeural/pep-2019-x4-unit-1-overstatement.mp3",
+    "example": null
+  },
+  {
+    "word": "kayaking",
+    "wordId": "pep-2019-x4-unit-2-kayaking",
+    "book": "x4",
+    "order": 40,
+    "ipa": "/ˈkaɪækɪŋ/",
+    "senses": "n. 划皮艇",
+    "forms": {
+      "lemma": "kayaking"
+    },
+    "audio": "data/audio/pep-2019-x4/en-US-AvaNeural/pep-2019-x4-unit-2-kayaking.mp3",
+    "example": null
+  }
+]

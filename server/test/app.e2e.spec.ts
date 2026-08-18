@@ -710,6 +710,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
     CREATE TABLE units (id TEXT PRIMARY KEY, code TEXT NOT NULL, title TEXT NOT NULL, ordinal INTEGER NOT NULL);
     CREATE TABLE word_entries (
       id TEXT PRIMARY KEY,
+      textbook_id TEXT NOT NULL,
       unit_id TEXT NOT NULL,
       lemma TEXT NOT NULL,
       display_order INTEGER
@@ -766,7 +767,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
 
   const audioDirectory = join(workspaceRoot, 'data/audio')
   mkdirSync(audioDirectory, { recursive: true })
-  const insertWord = database.prepare('INSERT INTO word_entries VALUES (?, ?, ?, ?)')
+  const insertWord = database.prepare('INSERT INTO word_entries VALUES (?, ?, ?, ?, ?)')
   const insertSense = database.prepare('INSERT INTO word_senses VALUES (?, ?, ?, ?)')
   const insertPronunciation = database.prepare('INSERT INTO pronunciations VALUES (?, ?, ?, ?)')
   const insertAudio = database.prepare('INSERT INTO pronunciation_enrichments VALUES (?, ?, ?, ?, ?)')
@@ -774,12 +775,12 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
     const id = `word-${index}`
     const audioPath = `data/audio/${id}.mp3`
     writeFileSync(join(workspaceRoot, audioPath), Buffer.from('ID3fixture'))
-    insertWord.run(id, 'unit-a', id, index)
+    insertWord.run(id, 'pep-2019-b1', 'unit-a', id, index)
     insertSense.run(index, id, 'n.', `含义 ${index}`)
     insertPronunciation.run(index, id, 'US', `/${id}/`)
     insertAudio.run(index, id, null, audioPath, 'downloaded_pending')
   }
-  insertWord.run('aid-entry', 'unit-a', 'aid', 13)
+  insertWord.run('aid-entry', 'pep-2019-b1', 'unit-a', 'aid', 13)
   insertSense.run(263, 'aid-entry', 'n.', '援助；帮助；救援物资')
   insertSense.run(264, 'aid-entry', 'vi. & vt.', '（formal）帮助；援助')
   insertPronunciation.run(263, 'aid-entry', 'US', '/eɪd/')
@@ -813,7 +814,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
   insertForm.run(4, 'aid-entry', 'third_person_singular', 'aids', 'pending')
   writeFileSync(join(workspaceRoot, 'outside.mp3'), Buffer.from('ID3outside'))
   symlinkSync('../../outside.mp3', join(audioDirectory, 'escape.mp3'))
-  insertWord.run('escape-word', 'unit-b', 'escape', 1)
+  insertWord.run('escape-word', 'pep-2019-b1', 'unit-b', 'escape', 1)
   insertSense.run(100, 'escape-word', 'v.', '逃离')
   insertPronunciation.run(100, 'escape-word', 'US', '/escape/')
   insertAudio.run(100, 'escape-word', null, 'data/audio/escape.mp3', 'downloaded_pending')

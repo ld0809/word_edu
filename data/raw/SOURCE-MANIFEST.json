@@ -1,5 +1,5 @@
 {
-  "scope": "PEP 2019 ordinary senior high school English, compulsory book 1",
+  "scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4 (all seven textbooks)",
   "retrieved_at": "2026-08-09",
   "sources": [
     {
@@ -11,7 +11,7 @@
       "commit": "de495b596bd270fde5cd8d131aaa954f7cf1592a",
       "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
       "source_file": "data/raw/pep-senior-eng-vocab-vocabulary.json",
-      "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+      "sha256": "e38b666453252d1dcff5119766af90a2805c831a8c3f9d758ac9f672ce71d821",
       "license": null,
       "license_status": "unavailable",
       "license_evidence": "GitHub API license=null and repository tree at the pinned commit contains no LICENSE file.",
@@ -56,6 +56,114 @@
       "note": "Pages 119-138 were captured from the user's already logged-in Edge session; vocabulary appendix pages 125-131 contain the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
     },
     {
+      "id": "source-pep-2019-b2-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 必修第二册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=144425f4-87a0-4a3a-82b7-ea7be112856c&catalogType=tchMaterial&subCatalog=dzjc",
+      "asset_url": "https://r2-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/144425f4-87a0-4a3a-82b7-ea7be112856c.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%BA%8C%E5%86%8C_1756191751090.pdf",
+      "source_file": "data/raw/pep-b2-official-pages.json",
+      "sha256": "9486ea9dfca1070b9044cbddecfeeabec94a63e835b102e6e8c18c6bdc19e9fa",
+      "page_range": [
+        113,
+        120
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 113-120 were captured from the user's logged-in browser session; vocabulary appendix pages contain the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-pep-2019-b3-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 必修第三册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=bf54b36f-4c75-4c91-8b9c-53ce15e4f903&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "asset_url": "https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/bf54b36f-4c75-4c91-8b9c-53ce15e4f903.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%89%E5%86%8C_1756191752621.pdf",
+      "source_file": "data/raw/pep-b3-official-pages.json",
+      "sha256": "03358f65a95a69fe38e5fc51d83702177a8d6a60db46f5f3b1f454e2eef2ac56",
+      "page_range": [
+        115,
+        123
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 115-123 were captured from the user’s logged-in browser session; vocabulary appendix pages contain the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-pep-2019-x1-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 选择性必修第一册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=ec1adf40-7bf0-48a4-9902-89162f59277d&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "asset_url": "https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/ec1adf40-7bf0-48a4-9902-89162f59277d.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%80%E5%86%8C_1756191751842.pdf",
+      "source_file": "data/raw/pep-x1-official-pages.json",
+      "sha256": "965d8ebcf6dd24445ce696926624ddf78c49716fa697e41040181a5f7fac74f1",
+      "page_range": [
+        119,
+        125
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 119-125 were captured from the user’s logged-in browser session; this is the pure A-Z vocabulary index and contains the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-pep-2019-x2-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 选择性必修第二册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=0d537335-d02c-4774-85e2-7554c86fea7e&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "asset_url": "https://r2-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/0d537335-d02c-4774-85e2-7554c86fea7e.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%BA%8C%E5%86%8C_1756191753453.pdf",
+      "source_file": "data/raw/pep-x2-official-pages.json",
+      "sha256": "b1fe65a2e35756561d72c6d2113a6d106213199cdd0af09169152b1e7a1d570b",
+      "page_range": [
+        122,
+        128
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 122-128 were captured from the user’s logged-in browser session; this is the pure A-Z vocabulary index and contains the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-pep-2019-x3-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 选择性必修第三册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=671e59b0-608f-49c6-8f23-e076decf27e2&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "asset_url": "https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/671e59b0-608f-49c6-8f23-e076decf27e2.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%89%E5%86%8C_1756191754199.pdf",
+      "source_file": "data/raw/pep-x3-official-pages.json",
+      "sha256": "199aae4dcd3635354ac38d923e8d4c6e452e3e33cf1a2bd86642be4403ba57be",
+      "page_range": [
+        119,
+        125
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 119-125 were captured from the user's logged-in browser session; this is the pure A-Z vocabulary index and contains the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-pep-2019-x4-smartedu-textbook",
+      "kind": "official-textbook-browser-snapshot",
+      "provider": "国家中小学智慧教育平台 / 人民教育出版社",
+      "title": "普通高中教科书 英语 选择性必修第四册附录词汇表",
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=5f0829b2-fc05-479b-a51e-47f871598eba&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "asset_url": "https://r1-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/5f0829b2-fc05-479b-a51e-47f871598eba.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E9%80%89%E6%8B%A9%E6%80%A7%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E5%9B%9B%E5%86%8C_1756191754953.pdf",
+      "source_file": "data/raw/pep-x4-official-pages.json",
+      "sha256": "64e77eac96252e712e48e8f7b7a3d8e78a4584a33f5cb7c450a6538ae9c0aa88",
+      "page_range": [
+        118,
+        123
+      ],
+      "license": null,
+      "license_status": "unknown",
+      "verification_status": "pending",
+      "note": "Pages 118-123 were captured from the user's logged-in browser session; this is the pure A-Z vocabulary index and contains the official IPA, part of speech, Chinese meaning, and unit markers. Platform redistribution terms were not stated; retain the snapshot for local study use and keep records pending. No credentials, cookies, or tokens were stored."
+    },
+    {
       "id": "source-dictionaryapi-dev",
       "kind": "dictionary-api",
       "provider": "dictionaryapi.dev",
@@ -83,8 +191,8 @@
       "provider": "Tatoeba",
       "title": "Tatoeba English sentences with direct Mandarin translations",
       "url": "https://api.tatoeba.org/v1/sentences",
-      "source_file": "data/raw/pep-b1-tatoeba-examples.json",
-      "sha256": "2204ed82f7986f59979f84ec6de998eed5123047313fb6420e37fb939c92ef1b",
+      "source_file": "data/raw/pep-tatoeba-examples.json",
+      "sha256": "023a4c10fb7cfcbace296fbd29275e639412926c04c6690a64a99a6d8ccb2a10",
       "license": "Mixed per-sentence Creative Commons licenses",
       "license_status": "provided",
       "verification_status": "pending",

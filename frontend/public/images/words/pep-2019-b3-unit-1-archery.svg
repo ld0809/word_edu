@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">archery vocabulary illustration</title>
+  <desc id="desc">A sport themed study illustration for the word archery</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(69 38% 93%)"/>
+  <path d="M88 126h1024M88 634h1024" stroke="hsl(69 38% 78%)" stroke-width="4" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(69 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">VOCABULARY</text>
+  <g transform="translate(0 8)"><circle cx="600" cy="390" r="168" fill="hsl(69 38% 78%)" stroke="hsl(69 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="m600 222 48 112-48 56-48-56 48-112ZM432 390h120l48 56-72 84-96-88M768 390H648l-48 56 72 84 96-88" fill="none" stroke="hsl(69 28% 20%)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M600 526v80M542 606h116" fill="none" stroke="hsl(69 42% 44%)" stroke-width="22" stroke-linecap="round"/></g>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(69 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">archery</text>
+</svg>

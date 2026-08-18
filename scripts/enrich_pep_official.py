@@ -23,19 +23,38 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        get_book_config,
+    )
+except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py)
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    from pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        get_book_config,
+    )
+
+
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "db/pep_senior_high_english_book1.sqlite"
+DEFAULT_DB = ROOT / DATABASE_PATH
 DEFAULT_SNAPSHOT = ROOT / "data/raw/pep-b1-official-pages.json"
 DEFAULT_REPORT = ROOT / "reports/pep-b1-official-enrichment-report.json"
 MANIFEST_PATH = ROOT / "data/raw/SOURCE-MANIFEST.json"
 
-TEXTBOOK_ID = "pep-2019-b1"
-OFFICIAL_SOURCE_ID = "source-pep-2019-b1-smartedu-textbook"
+# Historical Book 1 defaults, kept for backward compatibility.  Per-book
+# values (URLs, snapshot, page range, aliases) live in scripts/pep_book_config.py.
+TEXTBOOK_ID = DEFAULT_TEXTBOOK_ID
+OFFICIAL_SOURCE_ID = get_book_config("pep-2019-b1")["official_source_id"]
 LEMMA_SOURCE_ID = "source-lemminflect-0.2.3"
 DICTIONARY_SOURCE_ID = "source-dictionaryapi-dev"
 
-OFFICIAL_SOURCE_URL = "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=8e62f140-1990-411e-8831-59a69bb53c1d&catalogType=tchMaterial&subCatalog=dzjc&page=19"
-OFFICIAL_ASSET_URL = "https://r3-ndr-private.ykt.cbern.com.cn/edu_product/esp/assets/8e62f140-1990-411e-8831-59a69bb53c1d.pkg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E6%95%99%E7%A7%91%E4%B9%A6%20%E8%8B%B1%E8%AF%AD%20%E5%BF%85%E4%BF%AE%20%E7%AC%AC%E4%B8%80%E5%86%8C_1756191750259.pdf"
+OFFICIAL_SOURCE_URL = get_book_config("pep-2019-b1")["official_source_url"]
+OFFICIAL_ASSET_URL = get_book_config("pep-2019-b1")["official_asset_url"]
 
 # PEP's PDF embeds a legacy IPA font.  These code points are stable in the
 # extracted text and correspond to the textbook's traditional IPA glyphs.
@@ -53,7 +72,45 @@ LEGACY_IPA = {
     "\uf056": "ʌ",
     "\uf05a": "ʒ",
     "\uf07b": "æ",
+    # Book 2+ additions reverse-engineered from known-word IPA alignment.
+    "\uf049": "ɪ",
+    "\uf04e": "ŋ",
+    "\uf04f": "ɔ",
+    "\uf03a": "ː",
+    "\uf03b": ";",
+    # Book 3 additions: the b3 PDF mixes ASCII transcription glyphs with the
+    # legacy font.  \uf020 is a word-space, \uf06a is the /j/ glide, \uf075 is /u/.
+    "\uf020": " ",
+    "\uf06a": "j",
+    "\uf075": "u",
+    # \u9009\u5fc5\u4e8c (x2) additions reverse-engineered from known-word IPA alignment.
+    "\uf02d": "-",  # dictionary abbreviation hyphen: "NAmE \u02c8va\u026at-" = \u02c8va\u026at\u0259m\u026an
+    "\uf07e": "\u0303",  # combining tilde (French nasal vowel): Jean /\u0292\u0251\u0303\u02d0n/
+    # Italic latin letters (the appendix italicizes some entries).
+    "\uf061": "a",
+    "\uf062": "b",
+    "\uf064": "d",
+    "\uf065": "e",
+    "\uf066": "f",
+    "\uf067": "g",
+    "\uf068": "h",
+    "\uf069": "i",
+    "\uf06b": "k",
+    "\uf06c": "l",
+    "\uf06d": "m",
+    "\uf06e": "n",
+    "\uf070": "p",
+    "\uf072": "r",
+    "\uf073": "s",
+    "\uf074": "t",
+    "\uf076": "v",
+    "\uf077": "w",
+    "\uf07a": "z",
+    "\uf028": "(",
+    "\uf029": ")",
 }
+# Wraps an italic IPA token; not an IPA symbol, stripped in convert_ipa().
+ITALIC_MARKER = "\uf02f"
 
 
 def utc_now() -> str:
@@ -62,16 +119,26 @@ def utc_now() -> str:
 
 def normalize(value: str) -> str:
     value = value.replace("（", "(").replace("）", ")").replace("…", "...")
+    # Unify curly quotes/apostrophes so half-width (source JSON) and full-width
+    # (official appendix) spellings compare equal.
+    value = value.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     return re.sub(r"\s+", " ", value.strip()).casefold()
 
 
-def canonical_lemma(lemma: str) -> str:
+def canonical_lemma(lemma: str, textbook_id: str = TEXTBOOK_ID) -> str:
     value = lemma.replace("（", "(").replace("）", ")").replace("…", "...")
-    # The source JSON stores inflection notes in the lemma for a few entries;
-    # parenthesized phrase content such as "date back (to ...)" is meaningful.
-    if re.search(r"^(?:quit|sweep|stadium)\s*\(", value, re.IGNORECASE):
+    # Unify curly quotes so source-JSON lemmas (half-width) match the official
+    # appendix (full-width) spellings.
+    value = value.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    config = get_book_config(textbook_id)
+    # The source JSON stores inflection notes in the lemma for a few Book 1
+    # entries; parenthesized phrase content such as "date back (to ...)" or
+    # "break away (from sb/sth)" is meaningful and must be preserved.  The
+    # strip rule is per-book because parentheses mean different things there.
+    strip_pattern = config.get("strip_paren_prefix")
+    if strip_pattern and re.search(strip_pattern, value, re.IGNORECASE):
         value = value.split("(", 1)[0].rstrip()
-    if value.casefold().startswith("sign up("):
+    if config.get("sign_up_normalize") and value.casefold().startswith("sign up("):
         value = "sign up (for sth)"
     return value.strip()
 
@@ -99,6 +166,8 @@ OFFICIAL_EXTRA_LEMMAS = [
 def convert_ipa(raw: str) -> str:
     """Convert PEP's legacy IPA notation to readable Unicode IPA."""
     value = collapse(raw)
+    # Strip the italic-marker that wraps some appendix IPA tokens.
+    value = value.replace(ITALIC_MARKER, "")
     for old, new in LEGACY_IPA.items():
         value = value.replace(old, new)
     # Protect the editorial token before applying the old-font character rules.
@@ -108,6 +177,10 @@ def convert_ipa(raw: str) -> str:
     value = value.replace("O:", "ɔː")
     value = value.replace("I", "ɪ").replace("O", "ɔ").replace("N", "ŋ")
     value = value.replace("\x01", "NAmE")
+    # Book 3 PDF ASCII transcription glyphs (mirror of the legacy font).
+    value = value.replace("@", "ə").replace("{", "æ")
+    value = value.replace("S", "ʃ").replace("Q", "ɒ")
+    value = value.replace("3", "ɜ").replace("T", "θ").replace("%", "ˌ")
     value = re.sub(r"([ɑɜɒɔ])\s*:", r"\1ː", value)
     # PDF line wrapping can put spaces around a single IPA glyph (nation,
     # push-up, and similar entries).  Remove only those internal breaks while
@@ -118,98 +191,171 @@ def convert_ipa(raw: str) -> str:
     return f"/{value}/"
 
 
-def source_rows(snapshot: dict[str, Any]) -> list[dict[str, Any]]:
+def clean_appendix_text(text: str) -> str:
+    """Strip PDF layout artifacts from an appendix page before lemma matching.
+
+    The textbook PDF runs a header ("Appendices"), a footer (folio number and
+    sometimes "Vocabulary"), and a page-119 footnote ("Vocabulary词汇表注...")
+    into the extracted text stream.  In the selective-compulsory books the
+    header and the single-letter alphabetical section markers are glued to the
+    entry that follows ("AppendicesAabnormal", "Bbacterium", "Hhence",
+    "J△ Jewish"), which would break extract_official()'s word-boundary
+    matching.  This mirrors the clean_page() logic in the expected-rows oracle
+    builders so enrichment matches the same lemma set.
+    """
+    text = collapse(text)
+    # Footnote about bold/white/triangle symbols.  Remove just the sentence,
+    # wherever it appears: the pdfjs extraction interleaves the two columns of
+    # the A-Z page, so a greedy ".*$" here would eat the second column's words
+    # (above all ... advisor ... aerospace all fall on that trailing column).
+    text = re.sub(
+        r"(?:Vocabulary)?词汇表注：黑体部分为课标词和短语；白体部分为非课标词；带△符号的词汇为专有名词。",
+        "",
+        text,
+    )
+    # Running heads and folios: "...(2)113Vocabulary" / "...(5)118" / "Appendices...".
+    text = re.sub(r"[0-9]+Vocabulary$", "", text)
+    text = re.sub(r"[0-9]+$", "", text)
+    text = re.sub(r"^Appendices", "", text)
+    text = text.replace("词汇表", "")
+    # Glued alphabetical section markers: "Aabnormal" -> "abnormal" and
+    # "J△ Jewish" -> "△ Jewish".  The strip is conservative: it only removes
+    # a leading uppercase letter when it duplicates the next letter's case
+    # (or precedes the proper-noun triangle), so ordinary capitalized words
+    # and proper nouns ("Albania", "△ Arctic") are preserved.
+    def strip_marker(m: re.Match[str]) -> str:
+        letter, nxt = m.group(1), m.group(2)
+        if nxt == "△" or letter.lower() == nxt.lower():
+            return nxt
+        return m.group(0)
+
+    return re.sub(r"(?<![A-Za-z])([A-Z])([a-z△])", strip_marker, text)
+
+
+def source_rows(snapshot: dict[str, Any], textbook_id: str = TEXTBOOK_ID) -> list[dict[str, Any]]:
+    page_range = get_book_config(textbook_id)["appendix_page_range"]
+    if not page_range:
+        raise ValueError(f"textbook {textbook_id} has no configured appendix page range")
+    low, high = page_range
     rows: list[dict[str, Any]] = []
     for page in snapshot.get("pages", []):
         page_number = int(page.get("page", 0))
-        if 125 <= page_number <= 131:
-            rows.append({"page": page_number, "text": collapse(str(page.get("text", "")))})
+        if low <= page_number <= high:
+            text = clean_appendix_text(str(page.get("text", "")))
+            # Unify curly quotes so source-lemma matching is stable across the
+            # half-width (internet source) and full-width (PDF appendix) forms.
+            text = text.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+            rows.append({"page": page_number, "text": text})
     if not rows:
-        raise ValueError("official snapshot has no vocabulary pages 125-131")
+        raise ValueError(f"official snapshot has no vocabulary pages {low}-{high}")
     return rows
 
 
-def validate_snapshot(snapshot_path: Path) -> None:
+def validate_snapshot(snapshot_path: Path, textbook_id: str = TEXTBOOK_ID) -> None:
+    config = get_book_config(textbook_id)
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    source = next((item for item in manifest.get("sources", []) if item.get("id") == OFFICIAL_SOURCE_ID), None)
-    expected = source.get("sha256") if isinstance(source, dict) else None
+    source = next(
+        (item for item in manifest.get("sources", []) if item.get("id") == config["official_source_id"]),
+        None,
+    )
+    if not isinstance(source, dict):
+        raise ValueError(f"manifest has no source entry for {config['official_source_id']}")
+    expected = source.get("sha256")
     actual = hashlib.sha256(snapshot_path.read_bytes()).hexdigest()
     if expected and expected != actual:
         raise ValueError(f"official snapshot SHA-256 mismatch: expected {expected}, got {actual}")
+    # Bind the snapshot's provenance fields to the manifest entry, as the
+    # skill requires: a hash alone is not enough.
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    for field in ("source_url", "asset_url", "page_range"):
+        snapshot_value = snapshot.get(field)
+        manifest_value = source.get(field)
+        if manifest_value is not None and snapshot_value is not None and manifest_value != snapshot_value:
+            raise ValueError(
+                f"official snapshot {field} mismatch: manifest has {manifest_value!r}, snapshot has {snapshot_value!r}"
+            )
 
 
-def lemma_variants(lemma: str) -> list[str]:
-    value = canonical_lemma(lemma)
+def lemma_variants(lemma: str, textbook_id: str = TEXTBOOK_ID) -> list[str]:
+    value = canonical_lemma(lemma, textbook_id)
     variants = [value]
-    if normalize(value) == "bc":
-        variants.insert(0, "BCE")
-    if normalize(value) == "sign up（for sth.）":
-        variants.insert(0, "sign up (for sth)")
-    if normalize(value) == "date back (to...)":
-        variants.insert(0, "date back (to ...)")
-    if normalize(value) == "no matter where,who, what, etc":
-        variants.insert(0, "no matter where, who, what, etc." )
+    for source_form, aliases in get_book_config(textbook_id)["lemma_variants_aliases"].items():
+        if normalize(value) == normalize(source_form):
+            variants.insert(0, aliases[0])
+            variants.extend(aliases[1:])
     return list(dict.fromkeys(variants))
 
 
-def extract_official(lemma: str, pages: list[dict[str, Any]]) -> dict[str, Any] | None:
+def extract_official(
+    lemma: str, pages: list[dict[str, Any]], textbook_id: str = TEXTBOOK_ID
+) -> dict[str, Any] | None:
     """Find an entry's nearest IPA token without crossing a Chinese definition."""
-    for variant in lemma_variants(lemma):
-        pattern = re.compile(rf"(?<![A-Za-z]){re.escape(variant)}(?![A-Za-z])", re.IGNORECASE)
+    for variant in lemma_variants(lemma, textbook_id):
+        patterns = [re.compile(rf"(?<![A-Za-z]){re.escape(variant)}(?![A-Za-z])", re.IGNORECASE)]
+        # The PEP appendix often breaks a multi-word lemma across an IPA token
+        # (e.g. "Aswan /ˈæswɑːn/ Dam").  When the exact phrase does not match,
+        # allow an IPA token to sit between the words so these official
+        # entries are still captured instead of being reported unmatched.
+        if " " in variant:
+            parts = variant.split()
+            gap = r"\s*(?:/[^/]{1,120}/)?\s*"
+            relaxed = gap.join(re.escape(p) for p in parts)
+            patterns.append(re.compile(rf"(?<![A-Za-z]){relaxed}(?![A-Za-z])", re.IGNORECASE))
         fallback: dict[str, Any] | None = None
         for page in pages:
             text = page["text"]
-            for match in pattern.finditer(text):
-                tail = text[match.end() : match.end() + 220]
-                marker_match = re.search(r"\((\d+|w)\)", tail)
-                marker = marker_match.group(1) if marker_match else None
-                if fallback is None:
-                    if re.match(r"(?:词汇表|Vocabulary)\b", tail, re.IGNORECASE):
-                        continue
-                    fallback_before_marker = tail[: marker_match.start()] if marker_match else tail[:180]
-                    fallback_pos = sorted(set(re.findall(r"\b(?:n\.|vt\.|vi\.|adj\.|adv\.|prep\.|num\.|abbr\.)", fallback_before_marker)))
-                    fallback_chinese = "；".join(re.findall(r"[\u3400-\u9fff][\u3400-\u9fff；，、（）“”‘’·\- ]*", fallback_before_marker))
-                    fallback = {
-                        "lemma": variant,
-                        "normalized_lemma": normalize(variant),
-                        "page": page["page"],
-                        "ipa_raw": None,
-                        "ipa": None,
-                        "part_of_speech": ", ".join(fallback_pos),
-                        "definition_zh": fallback_chinese.strip("； "),
-                        "unit_marker": marker,
-                    }
-                for ipa_match in re.finditer(r"/([^/]{1,120})/", tail):
-                    prefix = tail[: ipa_match.start()]
-                    if re.search(r"[\u3400-\u9fff]", prefix):
-                        continue
-                    prefix_text = prefix.strip()
-                    if prefix_text and not prefix_text.endswith(")") and re.search(r"[A-Za-z]{3,}", prefix_text):
-                        # A preceding English headword (for example the
-                        # "brochure" before the vocabulary entry) is not an
-                        # annotation belonging to this lemma.
-                        continue
-                    raw_ipa = ipa_match.group(1).strip()
-                    if not raw_ipa or raw_ipa.startswith("="):
-                        continue
-                    after = tail[ipa_match.end() :]
-                    marker_match = re.search(r"\((\d+|w)\)", after)
+            for pattern in patterns:
+                for match in pattern.finditer(text):
+                    tail = text[match.end() : match.end() + 220]
+                    marker_match = re.search(r"\((\d+|w)\)", tail)
                     marker = marker_match.group(1) if marker_match else None
-                    before_marker = after[: marker_match.start()] if marker_match else after[:180]
-                    pos = sorted(
-                        set(re.findall(r"\b(?:n\.|vt\.|vi\.|adj\.|adv\.|prep\.|num\.|abbr\.)", before_marker))
-                    )
-                    chinese = "；".join(re.findall(r"[\u3400-\u9fff][\u3400-\u9fff；，、（）“”‘’·\- ]*", before_marker))
-                    return {
-                        "lemma": variant,
-                        "normalized_lemma": normalize(variant),
-                        "page": page["page"],
-                        "ipa_raw": f"/{raw_ipa}/",
-                        "ipa": convert_ipa(raw_ipa),
-                        "part_of_speech": ", ".join(pos),
-                        "definition_zh": chinese.strip("； "),
-                        "unit_marker": marker,
-                    }
+                    if fallback is None:
+                        if re.match(r"(?:词汇表|Vocabulary)\b", tail, re.IGNORECASE):
+                            continue
+                        fallback_before_marker = tail[: marker_match.start()] if marker_match else tail[:180]
+                        fallback_pos = sorted(set(re.findall(r"\b(?:n\.|vt\.|vi\.|adj\.|adv\.|prep\.|num\.|abbr\.)", fallback_before_marker)))
+                        fallback_chinese = "；".join(re.findall(r"[\u3400-\u9fff][\u3400-\u9fff；，、（）“”‘’·\- ]*", fallback_before_marker))
+                        fallback = {
+                            "lemma": variant,
+                            "normalized_lemma": normalize(variant),
+                            "page": page["page"],
+                            "ipa_raw": None,
+                            "ipa": None,
+                            "part_of_speech": ", ".join(fallback_pos),
+                            "definition_zh": fallback_chinese.strip("； "),
+                            "unit_marker": marker,
+                        }
+                    for ipa_match in re.finditer(r"/([^/]{1,120})/", tail):
+                        prefix = tail[: ipa_match.start()]
+                        if re.search(r"[\u3400-\u9fff]", prefix):
+                            continue
+                        prefix_text = prefix.strip()
+                        if prefix_text and not prefix_text.endswith(")") and re.search(r"[A-Za-z]{3,}", prefix_text):
+                            # A preceding English headword (for example the
+                            # "brochure" before the vocabulary entry) is not an
+                            # annotation belonging to this lemma.
+                            continue
+                        raw_ipa = ipa_match.group(1).strip()
+                        if not raw_ipa or raw_ipa.startswith("="):
+                            continue
+                        after = tail[ipa_match.end() :]
+                        marker_match = re.search(r"\((\d+|w)\)", after)
+                        marker = marker_match.group(1) if marker_match else None
+                        before_marker = after[: marker_match.start()] if marker_match else after[:180]
+                        pos = sorted(
+                            set(re.findall(r"\b(?:n\.|vt\.|vi\.|adj\.|adv\.|prep\.|num\.|abbr\.)", before_marker))
+                        )
+                        chinese = "；".join(re.findall(r"[\u3400-\u9fff][\u3400-\u9fff；，、（）“”‘’·\- ]*", before_marker))
+                        return {
+                            "lemma": variant,
+                            "normalized_lemma": normalize(variant),
+                            "page": page["page"],
+                            "ipa_raw": f"/{raw_ipa}/",
+                            "ipa": convert_ipa(raw_ipa),
+                            "part_of_speech": ", ".join(pos),
+                            "definition_zh": chinese.strip("； "),
+                            "unit_marker": marker,
+                        }
         if fallback is not None:
             return fallback
     return None
@@ -287,28 +433,16 @@ def ensure_source(conn: sqlite3.Connection, source_id: str, source_type: str, pr
     )
 
 
-def entry_id_for(conn: sqlite3.Connection, normalized_lemma: str) -> str | None:
+def entry_id_for(conn: sqlite3.Connection, normalized_lemma: str, textbook_id: str = TEXTBOOK_ID) -> str | None:
     row = conn.execute(
         "SELECT id FROM word_entries WHERE textbook_id = ? AND normalized_lemma = ? ORDER BY id LIMIT 1",
-        (TEXTBOOK_ID, normalized_lemma),
+        (textbook_id, normalized_lemma),
     ).fetchone()
     return row[0] if row else None
 
 
-def canonicalize_existing_aliases(conn: sqlite3.Connection) -> None:
-    aliases = {
-        "date back (to...)": "date back (to ...)",
-        "a.m": "a.m.",
-        "p.m": "p.m.",
-        "compare ... with/to": "compare ... with/to ...",
-        "prefer ... to": "prefer ... to ...",
-        "no matter where,who, what, etc.": "no matter where, who, what, etc.",
-        "pretend to do sth.": "pretend to do sth",
-        "quit (quit,quit)": "quit",
-        "sign up（for sth.）": "sign up (for sth)",
-        "stadium (pl. stadiums or stadia)": "stadium",
-        "sweep (swept,swept)": "sweep",
-    }
+def canonicalize_existing_aliases(conn: sqlite3.Connection, textbook_id: str = TEXTBOOK_ID) -> None:
+    aliases = get_book_config(textbook_id)["canonicalize_aliases"]
     for old, new in aliases.items():
         row = conn.execute("SELECT id FROM word_entries WHERE lemma = ?", (old,)).fetchone()
         if not row:
@@ -320,73 +454,77 @@ def canonicalize_existing_aliases(conn: sqlite3.Connection) -> None:
             conn.execute("INSERT INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, 'lemma', ?, ?, ?, ?)", (row[0], new, normalize(new), form_row[0], form_row[1]))
 
 
-def upsert_official_entry(conn: sqlite3.Connection, item: dict[str, Any]) -> str | None:
+def upsert_official_entry(conn: sqlite3.Connection, item: dict[str, Any], textbook_id: str = TEXTBOOK_ID) -> str | None:
+    config = get_book_config(textbook_id)
+    official_source_id = config["official_source_id"]
     normalized = normalize(item["lemma"])
-    entry_id = entry_id_for(conn, normalized)
+    entry_id = entry_id_for(conn, normalized, textbook_id)
     if not entry_id:
         marker = item.get("unit_marker")
         unit_code = "welcome" if marker == "w" else f"unit-{marker}" if marker else None
-        unit_row = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = ?", (TEXTBOOK_ID, unit_code)).fetchone() if unit_code else None
+        unit_row = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = ?", (textbook_id, unit_code)).fetchone() if unit_code else None
         if not unit_row:
             return None
         entry_id = f"{unit_row[0]}-{slug(item['lemma'])}"
         conn.execute(
             "INSERT OR IGNORE INTO word_entries(id, textbook_id, unit_id, lemma, normalized_lemma, data_status, reviewed_at, source_id) VALUES (?, ?, ?, ?, ?, 'pending', NULL, ?)",
-            (entry_id, TEXTBOOK_ID, unit_row[0], item["lemma"], normalized, OFFICIAL_SOURCE_ID),
+            (entry_id, textbook_id, unit_row[0], item["lemma"], normalized, official_source_id),
         )
         conn.execute(
             "INSERT OR IGNORE INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, 'lemma', ?, ?, ?, 'pending')",
-            (entry_id, item["lemma"], normalized, OFFICIAL_SOURCE_ID),
+            (entry_id, item["lemma"], normalized, official_source_id),
         )
         part_of_speech = item.get("part_of_speech") or ("专有名词" if item["lemma"][:1].isupper() else "短语")
         definition = item.get("definition_zh") or "官方词表条目"
         conn.execute(
             "INSERT OR IGNORE INTO word_senses(entry_id, part_of_speech, definition_zh, source_id, verification_status) VALUES (?, ?, ?, ?, 'pending')",
-            (entry_id, part_of_speech, definition, OFFICIAL_SOURCE_ID),
+            (entry_id, part_of_speech, definition, official_source_id),
         )
     return entry_id
 
 
-def sync_entry_unit(conn: sqlite3.Connection, entry_id: str | None, marker: str | None) -> None:
+def sync_entry_unit(conn: sqlite3.Connection, entry_id: str | None, marker: str | None, textbook_id: str = TEXTBOOK_ID) -> None:
     if not entry_id or not marker:
         return
     code = "welcome" if marker == "w" else f"unit-{marker}"
-    row = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = ?", (TEXTBOOK_ID, code)).fetchone()
+    row = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = ?", (textbook_id, code)).fetchone()
     if row:
         conn.execute("UPDATE word_entries SET unit_id = ? WHERE id = ?", (row[0], entry_id))
 
 
-def reorder_entries(conn: sqlite3.Connection) -> None:
-    for unit_id, in conn.execute("SELECT id FROM units WHERE textbook_id = ?", (TEXTBOOK_ID,)):
+def reorder_entries(conn: sqlite3.Connection, textbook_id: str = TEXTBOOK_ID) -> None:
+    for unit_id, in conn.execute("SELECT id FROM units WHERE textbook_id = ?", (textbook_id,)):
         rows = conn.execute("SELECT id FROM word_entries WHERE unit_id = ? ORDER BY normalized_lemma, id", (unit_id,)).fetchall()
         for order, (entry_id,) in enumerate(rows, 1):
             conn.execute("UPDATE word_entries SET display_order = ? WHERE id = ?", (order, entry_id))
 
 
-def add_bce_entry(conn: sqlite3.Connection, official: dict[str, Any]) -> str | None:
+def add_bce_entry(conn: sqlite3.Connection, official: dict[str, Any], textbook_id: str = TEXTBOOK_ID) -> str | None:
     """Add BCE when the internet-collected source used the non-textbook BC label."""
-    existing = entry_id_for(conn, "bce")
+    config = get_book_config(textbook_id)
+    official_source_id = config["official_source_id"]
+    existing = entry_id_for(conn, "bce", textbook_id)
     if existing:
         return existing
-    unit_id = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = 'unit-2'", (TEXTBOOK_ID,)).fetchone()
+    unit_id = conn.execute("SELECT id FROM units WHERE textbook_id = ? AND code = 'unit-2'", (textbook_id,)).fetchone()
     if not unit_id:
         return None
     entry_id = f"{unit_id[0]}-bce"
     conn.execute(
         "INSERT INTO word_entries(id, textbook_id, unit_id, lemma, normalized_lemma, data_status, reviewed_at, source_id) VALUES (?, ?, ?, ?, ?, 'pending', NULL, ?)",
-        (entry_id, TEXTBOOK_ID, unit_id[0], "BCE", "bce", OFFICIAL_SOURCE_ID),
+        (entry_id, textbook_id, unit_id[0], "BCE", "bce", official_source_id),
     )
     conn.execute(
         "INSERT INTO word_forms(entry_id, form_type, form, normalized_form, source_id, verification_status) VALUES (?, 'lemma', 'BCE', 'bce', ?, 'pending')",
-        (entry_id, OFFICIAL_SOURCE_ID),
+        (entry_id, official_source_id),
     )
     conn.execute(
         "INSERT INTO word_senses(entry_id, part_of_speech, definition_zh, source_id, verification_status) VALUES (?, 'abbr.', '公元前', ?, 'pending')",
-        (entry_id, OFFICIAL_SOURCE_ID),
+        (entry_id, official_source_id),
     )
     conn.execute(
         "INSERT INTO entry_sources(entry_id, source_id, relation) VALUES (?, ?, 'official-vocabulary')",
-        (entry_id, OFFICIAL_SOURCE_ID),
+        (entry_id, official_source_id),
     )
     return entry_id
 
@@ -449,65 +587,78 @@ def fetch_audio(word: str) -> list[dict[str, str]]:
     return results
 
 
-def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_audio: bool = False) -> dict[str, Any]:
+def enrich_database(
+    db_path: Path,
+    snapshot_path: Path,
+    report_path: Path,
+    with_audio: bool = False,
+    textbook_id: str = TEXTBOOK_ID,
+) -> dict[str, Any]:
+    config = get_book_config(textbook_id)
+    official_source_id = config["official_source_id"]
+    official_source_url = config["official_source_url"]
+    official_asset_url = config["official_asset_url"]
+    extra_lemmas = config["extra_lemmas"]
+    bce_alias_enabled = config["bce_alias"]
     snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
-    validate_snapshot(snapshot_path)
-    pages = source_rows(snapshot)
+    validate_snapshot(snapshot_path, textbook_id)
+    pages = source_rows(snapshot, textbook_id)
     conn = sqlite3.connect(db_path)
     conn.execute("PRAGMA foreign_keys = ON")
     ensure_schema(conn)
-    ensure_source(conn, OFFICIAL_SOURCE_ID, "official-textbook", "国家中小学智慧教育平台 / 人民教育出版社", "普通高中教科书 英语 必修第一册附录词汇表", OFFICIAL_SOURCE_URL, None, "unknown", f"Official appendix captured from the logged-in browser session. PDF asset: {OFFICIAL_ASSET_URL}. Platform redistribution terms were not stated; retain for local study use and keep pending.")
+    ensure_source(conn, official_source_id, "official-textbook", "国家中小学智慧教育平台 / 人民教育出版社", f"{config['title']}附录词汇表", official_source_url, None, "unknown", f"Official appendix captured from the logged-in browser session. PDF asset: {official_asset_url}. Platform redistribution terms were not stated; retain for local study use and keep pending.")
     ensure_source(conn, LEMMA_SOURCE_ID, "generated-data", "lemminflect", "lemminflect 0.2.3 inflection candidates", "https://github.com/bjascob/lemminflect", "MIT", "provided", "Generated candidates only; each form remains pending textbook verification.")
     if with_audio:
         ensure_source(conn, DICTIONARY_SOURCE_ID, "dictionary-api", "dictionaryapi.dev", "Free Dictionary API pronunciation metadata", "https://dictionaryapi.dev/", None, "unknown", "Audio URLs are external links from the free API. The API response does not provide a per-file license; no audio is redistributed in this repository.")
 
-    canonicalize_existing_aliases(conn)
-    conn.execute("DELETE FROM official_word_list WHERE source_id = ?", (OFFICIAL_SOURCE_ID,))
-    conn.execute("DELETE FROM pronunciations WHERE source_id = ?", (OFFICIAL_SOURCE_ID,))
-    entries = [row[0] for row in conn.execute("SELECT lemma FROM word_entries WHERE textbook_id = ?", (TEXTBOOK_ID,))]
+    canonicalize_existing_aliases(conn, textbook_id)
+    conn.execute("DELETE FROM official_word_list WHERE source_id = ?", (official_source_id,))
+    conn.execute("DELETE FROM pronunciations WHERE source_id = ?", (official_source_id,))
+    entries = [row[0] for row in conn.execute("SELECT lemma FROM word_entries WHERE textbook_id = ?", (textbook_id,))]
     extracted: dict[str, dict[str, Any]] = {}
     pronunciation_keys: set[tuple[str, str]] = set()
-    for lemma in entries + ["BCE"]:
-        item = extract_official(lemma, pages)
+    for lemma in entries + (["BCE"] if bce_alias_enabled else []):
+        item = extract_official(lemma, pages, textbook_id)
         if not item:
             continue
-        extracted[normalize(canonical_lemma(lemma))] = item
-        entry_id = entry_id_for(conn, normalize(canonical_lemma(lemma)))
-        if normalize(canonical_lemma(lemma)) == "bc":
-            entry_id = add_bce_entry(conn, item)
-        sync_entry_unit(conn, entry_id, item.get("unit_marker"))
+        extracted[normalize(canonical_lemma(lemma, textbook_id))] = item
+        entry_id = entry_id_for(conn, normalize(canonical_lemma(lemma, textbook_id)), textbook_id)
+        if bce_alias_enabled and normalize(canonical_lemma(lemma, textbook_id)) == "bc":
+            entry_id = add_bce_entry(conn, item, textbook_id)
+        sync_entry_unit(conn, entry_id, item.get("unit_marker"), textbook_id)
         conn.execute(
             "INSERT OR IGNORE INTO official_word_list(textbook_id, lemma, normalized_lemma, ipa_raw, ipa, part_of_speech, definition_zh, unit_marker, pdf_page, source_id, verification_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
-            (TEXTBOOK_ID, item["lemma"], normalize(item["lemma"]), item["ipa_raw"], item["ipa"], item["part_of_speech"], item["definition_zh"], item["unit_marker"], item["page"], OFFICIAL_SOURCE_ID),
+            (textbook_id, item["lemma"], normalize(item["lemma"]), item["ipa_raw"], item["ipa"], item["part_of_speech"], item["definition_zh"], item["unit_marker"], item["page"], official_source_id),
         )
         if entry_id:
-            conn.execute("INSERT OR IGNORE INTO entry_sources(entry_id, source_id, relation) VALUES (?, ?, 'official-vocabulary')", (entry_id, OFFICIAL_SOURCE_ID))
+            conn.execute("INSERT OR IGNORE INTO entry_sources(entry_id, source_id, relation) VALUES (?, ?, 'official-vocabulary')", (entry_id, official_source_id))
             pronunciation_key = (entry_id, item["ipa"] or "")
             if item["ipa"] and pronunciation_key not in pronunciation_keys:
                 conn.execute(
                     "INSERT INTO pronunciations(entry_id, variant, ipa, source_id, verification_status) VALUES (?, NULL, ?, ?, 'pending')",
-                    (entry_id, item["ipa"], OFFICIAL_SOURCE_ID),
+                    (entry_id, item["ipa"], official_source_id),
                 )
                 pronunciation_keys.add(pronunciation_key)
 
     # The internet-collected source omitted proper names and several phrases
     # that are present in the official appendix.  Add those canonical entries
-    # from the same page/marker/IPA extraction used above.
-    for lemma in OFFICIAL_EXTRA_LEMMAS:
-        item = extract_official(lemma, pages)
+    # from the same page/marker/IPA extraction used above.  Each book has its
+    # own extra-lemma list because proper nouns differ per textbook.
+    for lemma in extra_lemmas:
+        item = extract_official(lemma, pages, textbook_id)
         if not item:
             continue
-        entry_id = upsert_official_entry(conn, item)
-        sync_entry_unit(conn, entry_id, item.get("unit_marker"))
+        entry_id = upsert_official_entry(conn, item, textbook_id)
+        sync_entry_unit(conn, entry_id, item.get("unit_marker"), textbook_id)
         conn.execute(
             "INSERT OR IGNORE INTO official_word_list(textbook_id, lemma, normalized_lemma, ipa_raw, ipa, part_of_speech, definition_zh, unit_marker, pdf_page, source_id, verification_status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')",
-            (TEXTBOOK_ID, item["lemma"], normalize(item["lemma"]), item["ipa_raw"], item["ipa"], item["part_of_speech"], item["definition_zh"], item["unit_marker"], item["page"], OFFICIAL_SOURCE_ID),
+            (textbook_id, item["lemma"], normalize(item["lemma"]), item["ipa_raw"], item["ipa"], item["part_of_speech"], item["definition_zh"], item["unit_marker"], item["page"], official_source_id),
         )
         if entry_id:
-            conn.execute("INSERT OR IGNORE INTO entry_sources(entry_id, source_id, relation) VALUES (?, ?, 'official-vocabulary')", (entry_id, OFFICIAL_SOURCE_ID))
+            conn.execute("INSERT OR IGNORE INTO entry_sources(entry_id, source_id, relation) VALUES (?, ?, 'official-vocabulary')", (entry_id, official_source_id))
             pronunciation_key = (entry_id, item["ipa"] or "")
             if item["ipa"] and pronunciation_key not in pronunciation_keys:
-                conn.execute("INSERT INTO pronunciations(entry_id, variant, ipa, source_id, verification_status) VALUES (?, NULL, ?, ?, 'pending')", (entry_id, item["ipa"], OFFICIAL_SOURCE_ID))
+                conn.execute("INSERT INTO pronunciations(entry_id, variant, ipa, source_id, verification_status) VALUES (?, NULL, ?, ?, 'pending')", (entry_id, item["ipa"], official_source_id))
                 pronunciation_keys.add(pronunciation_key)
 
     forms_generated = enrich_forms(conn)
@@ -515,7 +666,7 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
     audio_missing = 0
     if with_audio:
         conn.execute("DELETE FROM pronunciation_enrichments WHERE source_id = ?", (DICTIONARY_SOURCE_ID,))
-        audio_entries = [row for row in conn.execute("SELECT id, lemma FROM word_entries WHERE textbook_id = ?", (TEXTBOOK_ID,)) if re.fullmatch(r"[A-Za-z]+", row[1] or "")]
+        audio_entries = [row for row in conn.execute("SELECT id, lemma FROM word_entries WHERE textbook_id = ?", (textbook_id,)) if re.fullmatch(r"[A-Za-z]+", row[1] or "")]
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as executor:
             audio_results = executor.map(lambda row: (row, fetch_audio(row[1])), audio_entries)
             for (entry_id, lemma), found in audio_results:
@@ -529,12 +680,12 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
                     )
                     audio_rows += 1
 
-    reorder_entries(conn)
+    reorder_entries(conn, textbook_id)
     conn.commit()
     counts = {
-        "entries": conn.execute("SELECT COUNT(*) FROM word_entries WHERE textbook_id = ?", (TEXTBOOK_ID,)).fetchone()[0],
-        "official_word_list_rows": conn.execute("SELECT COUNT(*) FROM official_word_list WHERE source_id = ?", (OFFICIAL_SOURCE_ID,)).fetchone()[0],
-        "official_pronunciations": conn.execute("SELECT COUNT(*) FROM pronunciations WHERE source_id = ?", (OFFICIAL_SOURCE_ID,)).fetchone()[0],
+        "entries": conn.execute("SELECT COUNT(*) FROM word_entries WHERE textbook_id = ?", (textbook_id,)).fetchone()[0],
+        "official_word_list_rows": conn.execute("SELECT COUNT(*) FROM official_word_list WHERE source_id = ?", (official_source_id,)).fetchone()[0],
+        "official_pronunciations": conn.execute("SELECT COUNT(*) FROM pronunciations WHERE source_id = ?", (official_source_id,)).fetchone()[0],
         "generated_form_candidates": conn.execute("SELECT COUNT(*) FROM form_enrichments WHERE source_id = ?", (LEMMA_SOURCE_ID,)).fetchone()[0],
         "audio_metadata_rows": conn.execute("SELECT COUNT(*) FROM pronunciation_enrichments WHERE source_id = ?", (DICTIONARY_SOURCE_ID,)).fetchone()[0] if with_audio else 0,
     }
@@ -545,7 +696,7 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
         JOIN entry_sources es ON es.entry_id = e.id
         WHERE e.textbook_id = ? AND es.source_id = ? AND es.relation = 'official-vocabulary'
         """,
-        (TEXTBOOK_ID, OFFICIAL_SOURCE_ID),
+        (textbook_id, official_source_id),
     ).fetchone()[0]
     legacy_source_extras = []
     for row in conn.execute(
@@ -559,7 +710,7 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
         GROUP BY e.id, e.lemma, e.normalized_lemma
         ORDER BY e.normalized_lemma
         """,
-        (OFFICIAL_SOURCE_ID, TEXTBOOK_ID),
+        (official_source_id, textbook_id),
     ):
         lemma, source_ids = row
         if normalize(lemma) == "bc":
@@ -576,8 +727,9 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
     unmatched = [item["lemma"] for item in legacy_source_extras]
     report = {
         "generated_at": utc_now(),
+        "textbook_id": textbook_id,
         "status": "pass" if counts["official_word_list_rows"] >= len(extracted) and not unmatched else "review",
-        "source": {"id": OFFICIAL_SOURCE_ID, "url": OFFICIAL_SOURCE_URL, "asset_url": OFFICIAL_ASSET_URL, "snapshot": str(snapshot_path.resolve().relative_to(ROOT)), "verification_status": "pending", "license_status": "unknown"},
+        "source": {"id": official_source_id, "url": official_source_url, "asset_url": official_asset_url, "snapshot": str(snapshot_path.resolve().relative_to(ROOT)), "verification_status": "pending", "license_status": "unknown"},
         "counts": counts,
         "matched_entries": matched_entry_count,
         "unmatched_entries": unmatched,
@@ -595,11 +747,23 @@ def enrich_database(db_path: Path, snapshot_path: Path, report_path: Path, with_
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
-    parser.add_argument("--snapshot", type=Path, default=DEFAULT_SNAPSHOT)
+    parser.add_argument("--snapshot", type=Path, default=None, help="official appendix snapshot JSON (defaults to the textbook's configured snapshot path)")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument(
+        "--textbook-id",
+        default=TEXTBOOK_ID,
+        help="Target textbook id, e.g. pep-2019-b1, pep-2019-b2 (default: pep-2019-b1).",
+    )
     parser.add_argument("--audio", action="store_true", help="query dictionaryapi.dev for external audio metadata")
     args = parser.parse_args()
-    print(json.dumps(enrich_database(args.db, args.snapshot, args.report, with_audio=args.audio), ensure_ascii=False, indent=2))
+    snapshot = args.snapshot or Path(get_book_config(args.textbook_id)["snapshot"])
+    print(
+        json.dumps(
+            enrich_database(args.db, snapshot, args.report, with_audio=args.audio, textbook_id=args.textbook_id),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

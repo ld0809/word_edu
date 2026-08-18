@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">knit vocabulary scene</title>
+  <desc id="desc">Hands knitting with wool needles.</desc>
+  <rect width="1200" height="760" rx="42" fill="hsl(230 38% 93%)"/>
+  <circle cx="312" cy="310" r="210" fill="hsl(230 38% 78%)" opacity="0.65"/>
+  <circle cx="890" cy="226" r="108" fill="hsl(230 34% 98%)" opacity="0.92"/>
+  <path d="M110 588c174-88 332-88 476 0 166 88 332 88 504 0" fill="none" stroke="hsl(230 38% 78%)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M576 376c76-54 142-50 208 10" fill="none" stroke="hsl(230 42% 44%)" stroke-width="10" stroke-linecap="round" stroke-dasharray="14 18"/>
+  <g transform="translate(172 166) scale(12.083333333333334)" fill="none" stroke="hsl(230 28% 20%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></g>
+  <g transform="translate(754 168) scale(7.583333333333333)" fill="none" stroke="hsl(230 42% 44%)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></g>
+  <rect x="735" y="392" width="302" height="92" rx="28" fill="hsl(230 34% 98%)" stroke="hsl(230 38% 78%)" stroke-width="6"/>
+  <path d="M786 438h198" stroke="hsl(230 42% 44%)" stroke-width="12" stroke-linecap="round"/>
+  <text x="92" y="102" fill="hsl(230 42% 44%)" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="5">WORD IN CONTEXT</text>
+  <text x="600" y="704" text-anchor="middle" fill="hsl(230 28% 20%)" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="700">knit</text>
+</svg>

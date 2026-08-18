@@ -12,23 +12,44 @@ from pathlib import Path
 from typing import Any
 
 
+try:
+    from scripts.pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        get_book_config,
+    )
+except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py)
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    from pep_book_config import (
+        DATABASE_PATH,
+        DEFAULT_TEXTBOOK_ID,
+        get_book_config,
+    )
+
+
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "db/pep_senior_high_english_book1.sqlite"
+DEFAULT_DB = ROOT / DATABASE_PATH
 DEFAULT_REPORT = ROOT / "reports/pep-b1-db-check.json"
-EXPECTED_UNITS = ["Welcome Unit", "Unit 1", "Unit 2", "Unit 3", "Unit 4", "Unit 5"]
+EXPECTED_UNITS = list(get_book_config(DEFAULT_TEXTBOOK_ID)["unit_order"])
 
 
 def now() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def check_official_display_order(conn: sqlite3.Connection) -> dict[str, Any]:
+def check_official_display_order(
+    conn: sqlite3.Connection, textbook_id: str | None = None
+) -> dict[str, Any]:
     """Validate the deterministic display order assigned after official enrichment.
 
     Official enrichment may add rows after the initial importer, so SQLite rowid
     is not a valid ordering signal.  ``display_order`` is the persisted order;
     this check requires it to be complete, unique/strictly increasing per unit,
-    and alphabetically ordered by normalized lemma.
+    and alphabetically ordered by normalized lemma.  Pass a ``textbook_id`` to
+    scope the check to one book (multi-book databases); ``None`` checks all
+    rows (kept for tests that lack the textbook_id column).
     """
     entry_columns = {row[1] for row in conn.execute("PRAGMA table_info(word_entries)")}
     if "display_order" not in entry_columns:
@@ -39,45 +60,59 @@ def check_official_display_order(conn: sqlite3.Connection) -> dict[str, Any]:
             "non_increasing_display_order": 0,
             "lemma_order_violations": 0,
         }
+    has_textbook_column = "textbook_id" in entry_columns
+    scope_filter = ""
+    scope_params: tuple = ()
+    if textbook_id is not None and has_textbook_column:
+        scope_filter = " WHERE e.textbook_id = ?"
+        scope_params = (textbook_id,)
+    missing_where = scope_filter if scope_filter else " WHERE 1 = 1"
 
     missing = conn.execute(
-        "SELECT COUNT(*) FROM word_entries WHERE display_order IS NULL"
+        "SELECT COUNT(*) FROM word_entries e" + missing_where + " AND display_order IS NULL",
+        scope_params,
     ).fetchone()[0]
     duplicate = conn.execute(
-        """
+        f"""
         SELECT COUNT(*) FROM (
           SELECT unit_id, display_order
-          FROM word_entries
+          FROM word_entries e
+          {scope_filter or ''}
           GROUP BY unit_id, display_order
           HAVING COUNT(*) > 1
         )
-        """
+        """,
+        scope_params,
     ).fetchone()[0]
     non_increasing = conn.execute(
-        """
+        f"""
         WITH ranked AS (
           SELECT e.unit_id, e.display_order,
                  LAG(e.display_order) OVER (
                    PARTITION BY e.unit_id ORDER BY e.display_order, e.id
                  ) AS previous_order
           FROM word_entries e
+          {scope_filter or ''}
         )
         SELECT COUNT(*) FROM ranked
         WHERE previous_order IS NOT NULL AND display_order <= previous_order
-        """
+        """,
+        scope_params,
     ).fetchone()[0]
     lemma_violations = conn.execute(
-        """
+        f"""
         WITH ranked AS (
           SELECT e.unit_id, e.normalized_lemma,
                  LAG(e.normalized_lemma) OVER (
                    PARTITION BY e.unit_id ORDER BY e.display_order, e.id
                  ) AS previous_lemma
           FROM word_entries e
+          {scope_filter or ''}
         )
         SELECT COUNT(*) FROM ranked
         WHERE previous_lemma IS NOT NULL AND normalized_lemma <= previous_lemma
-        """
+        """,
+        scope_params,
     ).fetchone()[0]
     return {
         "display_order_column_present": True,
@@ -88,7 +123,7 @@ def check_official_display_order(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
-def check_edge_tts_audio(conn: sqlite3.Connection) -> dict[str, Any]:
+def check_edge_tts_audio(conn: sqlite3.Connection, textbook_id: str | None = None) -> dict[str, Any]:
     """Check local Edge-TTS files when the generated-audio source is present."""
     source_ids = [
         row[0]
@@ -110,7 +145,14 @@ def check_edge_tts_audio(conn: sqlite3.Connection) -> dict[str, Any]:
     if not source_present:
         return result
 
-    result["expected_entries"] = conn.execute("SELECT COUNT(*) FROM word_entries").fetchone()[0]
+    scope_filter = ""
+    scope_params: tuple = ()
+    if textbook_id is not None:
+        scope_filter = " WHERE textbook_id = ?"
+        scope_params = (textbook_id,)
+    result["expected_entries"] = conn.execute(
+        "SELECT COUNT(*) FROM word_entries" + scope_filter, scope_params
+    ).fetchone()[0]
     placeholders = ",".join("?" for _ in source_ids)
     rows = conn.execute(
         f"SELECT source_id, entry_id, audio_path, status FROM pronunciation_enrichments WHERE source_id IN ({placeholders})",
@@ -245,7 +287,7 @@ def check_tatoeba_examples(conn: sqlite3.Connection) -> dict[str, Any]:
     return result
 
 
-def run_checks(db_path: Path, report_path: Path) -> dict[str, Any]:
+def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None) -> dict[str, Any]:
     # Accept the relative paths used by the project workflow and normalize them
     # before opening SQLite or writing the project-relative report field.
     db_path = Path(db_path).resolve()
@@ -265,9 +307,35 @@ def run_checks(db_path: Path, report_path: Path) -> dict[str, Any]:
         if foreign_keys:
             failures.append(f"foreign_key_check returned {len(foreign_keys)} rows")
 
-        units = [row[0] for row in conn.execute("SELECT title FROM units ORDER BY ordinal")]
-        if units != EXPECTED_UNITS:
-            failures.append(f"unexpected unit order: {units}")
+        # Unit order: in single-book mode check just that book's units; in
+        # full-database mode check every textbook against its configured order
+        # so "all books' Unit 1" never interleaves.
+        unit_order_ok = True
+        if textbook_id is not None:
+            expected_units = list(get_book_config(textbook_id)["unit_order"])
+            units = [
+                row[0]
+                for row in conn.execute(
+                    "SELECT title FROM units WHERE textbook_id = ? ORDER BY ordinal", (textbook_id,)
+                )
+            ]
+            if units != expected_units:
+                failures.append(f"unexpected unit order for {textbook_id}: {units}")
+                unit_order_ok = False
+        else:
+            units = [row[0] for row in conn.execute("SELECT title FROM units ORDER BY ordinal")]
+            for row in conn.execute("SELECT id, title FROM textbooks ORDER BY id"):
+                book_id, book_title = row
+                expected = list(get_book_config(book_id)["unit_order"])
+                book_units = [
+                    r[0]
+                    for r in conn.execute(
+                        "SELECT title FROM units WHERE textbook_id = ? ORDER BY ordinal", (book_id,)
+                    )
+                ]
+                if book_units != expected:
+                    failures.append(f"unexpected unit order for {book_id} ({book_title}): {book_units}")
+                    unit_order_ok = False
 
         duplicate_entries = conn.execute(
             "SELECT unit_id, normalized_lemma, COUNT(*) AS n FROM word_entries GROUP BY unit_id, normalized_lemma HAVING n > 1"
@@ -288,14 +356,14 @@ def run_checks(db_path: Path, report_path: Path) -> dict[str, Any]:
         official_table_present = conn.execute(
             "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'official_word_list'"
         ).fetchone() is not None
-        official_order = check_official_display_order(conn) if official_table_present else {
+        official_order = check_official_display_order(conn, textbook_id) if official_table_present else {
             "display_order_column_present": False,
             "missing_display_order": 0,
             "duplicate_display_order": 0,
             "non_increasing_display_order": 0,
             "lemma_order_violations": 0,
         }
-        edge_tts_audio = check_edge_tts_audio(conn)
+        edge_tts_audio = check_edge_tts_audio(conn, textbook_id)
         tatoeba_examples = check_tatoeba_examples(conn)
         official_order_failures = [
             key for key in (
@@ -398,41 +466,94 @@ def run_checks(db_path: Path, report_path: Path) -> dict[str, Any]:
 
         official_counts = {"rows": 0, "with_ipa": 0, "bad_ipa": 0, "marker_counts": {}}
         if official_table_present:
-            official_counts["rows"] = conn.execute("SELECT COUNT(*) FROM official_word_list").fetchone()[0]
-            official_counts["with_ipa"] = conn.execute("SELECT COUNT(*) FROM official_word_list WHERE ipa IS NOT NULL AND trim(ipa) <> ''").fetchone()[0]
-            official_ipa_values = [row[0] or "" for row in conn.execute("SELECT ipa FROM official_word_list WHERE ipa IS NOT NULL")]
+            official_scope = ""
+            official_params: tuple = ()
+            if textbook_id is not None:
+                official_scope = " WHERE source_id = ?"
+                official_params = (get_book_config(textbook_id)["official_source_id"],)
+            with_ipa_scope = (" WHERE source_id = ? AND ipa IS NOT NULL AND trim(ipa) <> ''"
+                              if textbook_id is not None else " WHERE ipa IS NOT NULL AND trim(ipa) <> ''")
+            official_counts["rows"] = conn.execute(
+                "SELECT COUNT(*) FROM official_word_list" + official_scope, official_params
+            ).fetchone()[0]
+            official_counts["with_ipa"] = conn.execute(
+                "SELECT COUNT(*) FROM official_word_list" + with_ipa_scope, official_params
+            ).fetchone()[0]
+            official_ipa_values = [
+                row[0] or "" for row in conn.execute(
+                    "SELECT ipa FROM official_word_list" + official_scope, official_params
+                )
+            ]
             official_counts["bad_ipa"] = sum(
                 "__" in ipa or any(0xE000 <= ord(char) <= 0xF8FF for char in ipa)
                 for ipa in official_ipa_values
             )
             official_counts["marker_counts"] = {
                 row[0] or "none": row[1]
-                for row in conn.execute("SELECT unit_marker, COUNT(*) FROM official_word_list GROUP BY unit_marker ORDER BY unit_marker")
+                for row in conn.execute(
+                    "SELECT unit_marker, COUNT(*) FROM official_word_list" + official_scope + " GROUP BY unit_marker ORDER BY unit_marker",
+                    official_params,
+                )
             }
             if official_counts["bad_ipa"]:
                 failures.append(f"official IPA contains legacy/private markers: {official_counts['bad_ipa']}")
 
+        scope_filter = ""
+        scope_params: tuple = ()
+        if textbook_id is not None:
+            scope_filter = " WHERE textbook_id = ?"
+            scope_params = (textbook_id,)
         counts = {
             "textbooks": conn.execute("SELECT COUNT(*) FROM textbooks").fetchone()[0],
-            "units": conn.execute("SELECT COUNT(*) FROM units").fetchone()[0],
-            "entries": conn.execute("SELECT COUNT(*) FROM word_entries").fetchone()[0],
-            "senses": conn.execute("SELECT COUNT(*) FROM word_senses").fetchone()[0],
-            "forms": conn.execute("SELECT COUNT(*) FROM word_forms").fetchone()[0],
-            "pronunciations": conn.execute("SELECT COUNT(*) FROM pronunciations").fetchone()[0],
-            "audio_enrichments": conn.execute("SELECT COUNT(*) FROM pronunciation_enrichments").fetchone()[0],
+            "units": conn.execute("SELECT COUNT(*) FROM units" + scope_filter, scope_params).fetchone()[0],
+            "entries": conn.execute("SELECT COUNT(*) FROM word_entries" + scope_filter, scope_params).fetchone()[0],
+            "senses": conn.execute(
+                "SELECT COUNT(*) FROM word_senses WHERE entry_id IN (SELECT id FROM word_entries" + scope_filter + ")"
+                if textbook_id is not None else "SELECT COUNT(*) FROM word_senses",
+                scope_params,
+            ).fetchone()[0],
+            "forms": conn.execute(
+                "SELECT COUNT(*) FROM word_forms WHERE entry_id IN (SELECT id FROM word_entries" + scope_filter + ")"
+                if textbook_id is not None else "SELECT COUNT(*) FROM word_forms",
+                scope_params,
+            ).fetchone()[0],
+            "pronunciations": conn.execute(
+                "SELECT COUNT(*) FROM pronunciations WHERE entry_id IN (SELECT id FROM word_entries" + scope_filter + ")"
+                if textbook_id is not None else "SELECT COUNT(*) FROM pronunciations",
+                scope_params,
+            ).fetchone()[0],
+            "audio_enrichments": conn.execute(
+                "SELECT COUNT(*) FROM pronunciation_enrichments WHERE entry_id IN (SELECT id FROM word_entries" + scope_filter + ")"
+                if textbook_id is not None else "SELECT COUNT(*) FROM pronunciation_enrichments",
+                scope_params,
+            ).fetchone()[0],
             "rejections": conn.execute("SELECT COUNT(*) FROM import_rejections").fetchone()[0],
             "examples": tatoeba_examples["rows"],
         }
-        entries_by_unit = {
-            row["title"]: row["count"]
-            for row in conn.execute(
-                """
-                SELECT u.title, COUNT(e.id) AS count
-                FROM units u LEFT JOIN word_entries e ON e.unit_id = u.id
-                GROUP BY u.id ORDER BY u.ordinal
-                """
-            )
-        }
+        if textbook_id is not None:
+            entries_by_unit = {
+                row["title"]: row["count"]
+                for row in conn.execute(
+                    """
+                    SELECT u.title, COUNT(e.id) AS count
+                    FROM units u LEFT JOIN word_entries e ON e.unit_id = u.id AND e.textbook_id = ?
+                    WHERE u.textbook_id = ?
+                    GROUP BY u.id ORDER BY u.ordinal
+                    """,
+                    (textbook_id, textbook_id),
+                )
+            }
+        else:
+            entries_by_unit = {
+                row["title"]: row["count"]
+                for row in conn.execute(
+                    """
+                    SELECT u.title, COUNT(e.id) AS count
+                    FROM units u LEFT JOIN word_entries e ON e.unit_id = u.id
+                    GROUP BY u.id ORDER BY u.ordinal
+                    """
+                )
+            }
         source_coverage = {
             "entries_with_entry_source": {
                 "count": entry_source_count,
@@ -453,12 +574,13 @@ def run_checks(db_path: Path, report_path: Path) -> dict[str, Any]:
         report = {
             "generated_at": now(),
             "database": str(db_path.relative_to(ROOT)),
+            "textbook_id": textbook_id,
             "status": "pass" if not failures else "fail",
             "checks": {
                 "sqlite_integrity": integrity == "ok",
                 "foreign_keys_enabled": foreign_keys_enabled,
                 "foreign_keys": not foreign_keys,
-                "expected_unit_order": units == EXPECTED_UNITS,
+                "expected_unit_order": unit_order_ok,
                 "unique_lemma_per_unit": not duplicate_entries,
                 "entry_unit_textbook_consistency": textbook_unit_mismatches == 0,
                 "alphabetical_entry_order": (
@@ -517,8 +639,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument(
+        "--textbook-id",
+        default=None,
+        help="Scope checks to one textbook id (e.g. pep-2019-b2); omit to check the whole database.",
+    )
     args = parser.parse_args()
-    report = run_checks(args.db, args.report)
+    report = run_checks(args.db, args.report, textbook_id=args.textbook_id)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

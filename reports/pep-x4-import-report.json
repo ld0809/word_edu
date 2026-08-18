@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-08-16T03:58:29Z",
+  "mode": "append",
+  "scope": {
+    "textbook_id": "pep-2019-x4",
+    "title": "普通高中教科书 英语 选择性必修第四册",
+    "edition": "2019",
+    "units": [
+      "Unit 1",
+      "Unit 2",
+      "Unit 3",
+      "Unit 4",
+      "Unit 5"
+    ]
+  },
+  "source": {
+    "id": "source-pep-senior-vocab-json",
+    "url": "https://raw.githubusercontent.com/lfcypo/pep-senior-eng-vocab-json/de495b596bd270fde5cd8d131aaa954f7cf1592a/vocabulary.json",
+    "sha256": "be343b2d9f62468bfa0da2f94d92d3c1786af6586b3e5f9b4b635a7df0a0f58b",
+    "source_file": null,
+    "verification_status": "pending",
+    "license": null,
+    "license_status": "unavailable",
+    "manifest_validation": {
+      "verified": true,
+      "reason": "shared manifest validated on the fresh build"
+    }
+  },
+  "counts": {
+    "source_records_all_books": 2569,
+    "source_records_target_book": 328,
+    "imported_entries": 328,
+    "imported_senses": 348,
+    "base_forms": 328,
+    "skipped_existing": 0,
+    "pronunciations": 0,
+    "rejected_records": 0
+  },
+  "entries_by_unit": {
+    "Unit 1": 70,
+    "Unit 2": 75,
+    "Unit 3": 49,
+    "Unit 4": 66,
+    "Unit 5": 68
+  },
+  "rejections": [],
+  "coverage": {
+    "entries_with_entry_source": {
+      "count": 2609,
+      "total": 2609,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 2947,
+      "total": 2947,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 2610,
+      "total": 2610,
+      "percent": 100.0
+    }
+  },
+  "source_coverage": {
+    "entries_with_entry_source": {
+      "count": 2609,
+      "total": 2609,
+      "percent": 100.0
+    },
+    "senses_with_source": {
+      "count": 2947,
+      "total": 2947,
+      "percent": 100.0
+    },
+    "forms_with_source": {
+      "count": 2610,
+      "total": 2610,
+      "percent": 100.0
+    }
+  },
+  "coverage_notes": {
+    "pronunciation": "0%; source JSON does not provide pronunciation data",
+    "inflected_forms": "not imported; source JSON does not provide a reliable inflection table"
+  },
+  "gaps": [
+    "All imported textbook, sense, and form records remain pending until checked against the printed 2019 textbook.",
+    "0 source records were rejected and retained in import_rejections rather than fabricated."
+  ]
+}

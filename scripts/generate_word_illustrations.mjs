@@ -7,7 +7,11 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import * as lucideIcons from 'lucide-react'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const databasePath = resolve(projectRoot, 'db/pep_senior_high_english_book1.sqlite')
+const databaseArgument = process.argv.find((argument) => argument.startsWith('--db='))
+const databasePath = resolve(
+  projectRoot,
+  databaseArgument ? databaseArgument.slice('--db='.length) : 'db/pep_senior_high_english.sqlite',
+)
 const outputDirectory = resolve(projectRoot, 'frontend/public/images/words')
 const semanticSamplesPath = resolve(projectRoot, 'data/semantic-image-samples.json')
 const checkOnly = process.argv.includes('--check')

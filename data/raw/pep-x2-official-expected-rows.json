@@ -1,0 +1,1887 @@
+{
+  "textbook_id": "pep-2019-x2",
+  "source": "independent review of data/raw/pep-x2-official-pages.json vocabulary appendix (pages 122-128)",
+  "reviewed_at": "2026-08-16",
+  "rows": [
+    {
+      "lemma": "association",
+      "page": 122,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "astonish",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "astronomer",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "astronomy",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "attend to",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "aviation",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "awesome",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "bacon",
+      "page": 122,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "bath",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "bathtub",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "bay",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "bean curd",
+      "page": 122,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "behave",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "belt",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "besides",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "blame",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "bleed",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "bleeding",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "blister",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "bold",
+      "page": 122,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "boom",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "border",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "bound",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "above all",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "abstract",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "accent",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "acid",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "adaptation",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "advertisement",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "advisor",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "aerospace",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "airline",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Aisha",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "alongside",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "ambition",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "ambitious",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "ambulance",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "angle",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "ankle",
+      "page": 122,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "anticipate",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "antique",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "anyhow",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "applicant",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "arise",
+      "page": 122,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "as far as I am concerned",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "as far as I know",
+      "page": 122,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "assistant",
+      "page": 122,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "brand",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "break out",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "breath",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "take sb’s breath away",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "budget",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "bun",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "bunch",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "a bunch of",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Butchart Gardens",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cabbage",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "cafeteria",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "calorie",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Cambridge",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "canteen",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "carpet",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "cast",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "category",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "cell",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "chef",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "chew",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "chilli",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "choke",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "cholera",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "cite",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "cobblestone",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "coherent",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "collapse",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "come down with",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "comfort",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "competence",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "competent",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "complex",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "concept",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "concrete",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "consist",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "consist of",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "consistent",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "consume",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "contradictory",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "contrary",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "contrary to",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cooperate",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "cost an arm and a leg",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "CPR",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "craft",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "cuisine",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "culture shock",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "curtain",
+      "page": 123,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "dairy",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "decrease",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "defend",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dehydration",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "delay",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "deny",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "departure",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "depress",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "depressed",
+      "page": 123,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "desperate",
+      "page": 123,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "dessert",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "diarrhoea",
+      "page": 123,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "dim sum",
+      "page": 123,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "diner",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "dough",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "dramatic",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "drill",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "drown",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "duration",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "dusk",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "ease",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "edition",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "Edmonton",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "elderly",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "electric",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "electric shock",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "elegant",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "engage",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "engage in",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "enrol",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "envoy",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "epidemiology",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "exceptional",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "expectation",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "expense",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "expose",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "exposure",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "fabric",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "face up/down",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "fault",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "feel at home",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "fellow",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "fibre",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "fig",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "finding",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "firm",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "fist",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "foggy",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "framework",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "theoretical framework",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Fred Hoyle",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "freeze",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "freezing",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "freezing cold",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "frost",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "frustrated",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "fundamental",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "furthermore",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "gain",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "garlic",
+      "page": 124,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "generally speaking",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "germ",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "gifted",
+      "page": 124,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "goat",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "grab",
+      "page": 124,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "grasp",
+      "page": 124,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "grizzly bear",
+      "page": 124,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "haggis",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Halifax",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "ham",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "handle",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "harbour",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Heimlich manoeuvre",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "help sb to one’s feet",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "highlight",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "homesickness",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "household",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "ideal",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "idiom",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "in charge of",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "in summary",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "infect",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "infection",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "ingredient",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "initial",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "initiative",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "insight",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "interrupt",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "intervention",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "involve",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "get involved in",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "Jasper",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Jean",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Jean-Philippe",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "jet",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "junk",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "junk food",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "justify",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Kazak",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Lake Huron",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Lake Louise",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "lamb",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "lamb kebab",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "layer",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "leadership",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "leaflet",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "link",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "literally",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "logical",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "loose",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "madam",
+      "page": 125,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "mall",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "manual",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "massive",
+      "page": 125,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "mature",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "mechanic",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "mechanical",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "membership",
+      "page": 125,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "messenger",
+      "page": 125,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "microscope",
+      "page": 125,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "millimetre",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "minimum",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "minor",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "missile",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "mist",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "misty",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "moderation",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "modest",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Montreal",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "mosquito",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "motion",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "motivate",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "motivated",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "motivation",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "mouth-to-mouth rescue breathing",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "multiple",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "needle",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "IV needle",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "nerve",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Niagara Falls",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "non-Newtonian fluid",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Nova Scotia",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "obstruction",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "olive",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "once and for all",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "onion",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Ontario",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "operator",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "optimistic",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "organ",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "out of shape",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "outcome",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "outlook",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "outstanding",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "overall",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "overwhelming",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "owe",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "owe sth to sb",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "panic",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "paramedic",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "participate",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "participate in",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "participation",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "patriotic",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "peak",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "pearl",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "pepper",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "peppercorn",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "perspective",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "photographer",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "plasma",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "pleasant",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "pork",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "red braised pork",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "pour",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "practical",
+      "page": 126,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "prairie",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "presentation",
+      "page": 126,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "prior",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "prior to",
+      "page": 126,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "proceed",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "proceed to sth",
+      "page": 126,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "proof",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "protein",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "pump",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "water pump",
+      "page": 126,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "pure",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "qualify",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "qualification",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "quantity",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "quarry",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Quebec City",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Queen Victoria",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "radiation",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "rainbow",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "raw",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "ray",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "reasonable",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "recall",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "recipe",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "regardless",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "regardless of",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "Rome",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "sausage",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "scenery",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "scream",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "sense of touch",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "setting",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "severe",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "shadow",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "shift",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "shore",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "side with",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "sincerely",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "slap",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "sleep in",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "slice",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "slice ... off",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "slip",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "solid",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "somewhat",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "speak up",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "spectacular",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "sprain",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "St Andrews",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "St Lawrence River",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "stable",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "statistic",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "steady",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "steak",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "steel",
+      "page": 127,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Stephen Hawking",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "strengthen",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "stuff",
+      "page": 127,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "subscribe",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "subscribe to",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "substantial",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "suburb",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "surrounding",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "surroundings",
+      "page": 127,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "suspect",
+      "page": 127,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "swallow",
+      "page": 127,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "swell",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "swollen",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Taylor",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "technique",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "temper",
+      "page": 128,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "thanks to",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Belt and Road Initiative",
+      "page": 128,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "the big bang theory",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "the Jet Propulsion Laboratory",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "thinking",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "throat",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "thunder",
+      "page": 128,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "tight",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "tightly",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "toast",
+      "page": 128,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "Toronto",
+      "page": 128,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "toxin",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "trace",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "transform",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "tremendous",
+      "page": 128,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "trick",
+      "page": 128,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "tutor",
+      "page": 128,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "underneath",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "urgent",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "vaccine",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "Vancouver",
+      "page": 128,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "vegetarian",
+      "page": 128,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "victim",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "vinegar",
+      "page": 128,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "virus",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "vital sign",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "vitamin",
+      "page": 128,
+      "unit_marker": "3"
+    },
+    {
+      "lemma": "vivid",
+      "page": 128,
+      "unit_marker": "1"
+    },
+    {
+      "lemma": "ward",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "welfare",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "Winnipeg",
+      "page": 128,
+      "unit_marker": "4"
+    },
+    {
+      "lemma": "wrap",
+      "page": 128,
+      "unit_marker": "5"
+    },
+    {
+      "lemma": "zone",
+      "page": 128,
+      "unit_marker": "2"
+    },
+    {
+      "lemma": "comfort zone",
+      "page": 128,
+      "unit_marker": "2"
+    }
+  ]
+}

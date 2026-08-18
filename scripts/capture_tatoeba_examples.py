@@ -20,7 +20,7 @@ from typing import Any, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB = ROOT / "db/pep_senior_high_english_book1.sqlite"
+DEFAULT_DB = ROOT / "db/pep_senior_high_english.sqlite"
 DEFAULT_SNAPSHOT = ROOT / "data/raw/pep-b1-tatoeba-examples.json"
 DEFAULT_MANIFEST = ROOT / "data/raw/SOURCE-MANIFEST.json"
 DEFAULT_REPORT = ROOT / "reports/pep-b1-tatoeba-examples-report.json"

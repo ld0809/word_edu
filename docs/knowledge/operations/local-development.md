@@ -4,14 +4,14 @@
 ## Architecture
 
 - 前端开发服务器默认监听所有网卡（`host: true`）的 `5173`，本机可用 `http://localhost:5173`，局域网可用 `http://<本机IP>:5173`；NestJS API 默认 `http://0.0.0.0:3001`。联合命令由 [`package.json`](../../../package.json) 的 `dev:all` 提供，前端脚本以 `frontend/` 为项目根。
-- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english_book1.sqlite`、音频根目录 `data/audio`；完整模板见 [`.env.example`](../../../.env.example)。
+- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english.sqlite`、学习会话取词教材 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`）、音频根目录 `data/audio`；完整模板见 [`.env.example`](../../../.env.example)。
 - 测试分为 `frontend/` 中的 Vitest 前端、`server/` 中的 NestJS/Vitest 服务端和 Python `unittest` 数据管线。
 
 ## API
 
 开发环境前端应访问 `/api` 相对路径，Vite 代理到本机 `127.0.0.1:3001`；因此用局域网 IP 打开前端时，API 仍走同源代理，不依赖浏览器直连 3001。开发环境 CORS 默认允许 localhost 与私有网段来源（如 `http://172.28.1.188:5173`）；生产必须把 `FRONTEND_ORIGIN` 设为精确浏览器源。健康验证可从 `GET /api/auth/me` 开始，它在无 Cookie 时应返回认证错误而不是泄露内部信息。
 
-环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量，以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
+环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量（`VOCABULARY_DB_PATH`、`LEARNING_DB_PATH`、`AUDIO_ROOT`）与学习会话教材范围变量 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`，多册库下选册前保持现状），以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
 
 ## Usage
 
@@ -44,7 +44,7 @@ npm run db:check
 
 - 不要提交 `db/learning_app.sqlite-wal`、`db/learning_app.sqlite-shm`、验证码、Cookie、令牌或本机浏览器状态；开发数据库属于运行时状态。
 - 生产启动必须提供验证码发送器和安全 Cookie 环境；开发环境的 `developmentCode` 只用于本地测试。
-- 修改 `LEARNING_DB_PATH`、`VOCABULARY_DB_PATH` 或 `AUDIO_ROOT` 后必须确认路径权限、存在性和音频路径越界校验仍通过。
+- 修改 `LEARNING_DB_PATH`、`VOCABULARY_DB_PATH`、`VOCABULARY_TEXTBOOK_ID` 或 `AUDIO_ROOT` 后必须确认路径权限、存在性和音频路径越界校验仍通过。
 - 发布或合并前，应以 `npm run db:check` 的报告为数据门禁，并确认所有知识条目链接存在；不要把 pending 数据当作已审核内容。
 - 不得只复制网络图片文件而遗漏 `data/word-image-manifest.json`；删除或替换缓存时，必须保留更新后的来源、作者、许可和 `pending_review` 审核状态。
 
@@ -54,29 +54,29 @@ npm run db:check
 
 目录拓扑（`/opt/word_edu`，ubuntu 拥有，pm2 以 root 读写）：
 
-- `releases/<时间戳>/`：每次发布的代码与构建产物（`dist/`、`dist-server/`），由 [`scripts/deploy-release.sh`](../../../scripts/deploy-release.sh) 从本地 rsync 工作树后构建。
+- `releases/<时间戳>/`：每次发布的代码与构建产物（`dist/`、`dist-server/`），由 [`scripts/deploy-release.sh`](../../../scripts/deploy-release.sh) 从本地 rsync 工作树后构建。每个 release 内建 `data` → `$APP_ROOT/data` 软链，使工作树根相对的数据读取（如图片清单 `data/word-image-manifest.json`）能解析到 release 外的持久目录。
 - `current` → 某个 release 的软链。
 - `configs_backup/.env`：生产环境变量（持久，不在 git，权限 600）。
-- `db/`：持久数据库，release 外，跨发布保留——词库 `pep_senior_high_english_book1.sqlite`（只读种子，由本地同步）、学习库 `learning_app.sqlite`（运行时，首次启动自动建表）。
-- `data/audio/`、`data/word-image-manifest.json`：持久音频与图片清单，release 外。
+- `db/`：持久数据库，release 外，跨发布保留——词库 `pep_senior_high_english.sqlite`（只读种子，由本地同步）、学习库 `learning_app.sqlite`（运行时，首次启动自动建表）。
+- `data/audio/`、`data/word-image-manifest.json`：持久音频与图片清单，release 外。音频由生产 `.env` 的 `AUDIO_ROOT` 直接指向 `/opt/word_edu/data/audio`；图片清单无 env 覆盖，靠各 release 的 `data` 软链（见上）解析。
 - `logs/`。
 
 进程与入口：pm2 应用名 `word-edu-backend`，以 root 运行 `dist-server/main.js`，监听 `127.0.0.1:3001`（仅本机，对外由 nginx 反代）。构建命令为 `npm run build:server`（→ `dist-server/`）+ `npm run build`（→ `dist/`）。
 
 nginx：`/etc/nginx/sites-enabled/word_edu`，`server_name word.vipke888.com`，`root /opt/word_edu/current/dist`，`location /api/` 反代 `http://127.0.0.1:3001`，`location /` 走 `try_files $uri /index.html`；443 SSL 由 Let's Encrypt 签发（证书 `/etc/letsencrypt/live/word.vipke888.com/`，自动续期），80 段 301 跳转 https。健康探针为 `GET /api/auth/me`，未登录应返回 401（`AUTHENTICATION_REQUIRED`）。
 
-生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。
+生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。`VOCABULARY_TEXTBOOK_ID` 不配置时默认 `pep-2019-b1`，保持现有学习会话行为；将来放开选册时再改。
 
 部署与同步脚本（均在 `scripts/`）：
 
 ```bash
 npm run build:all              # 本地验证可构建
-./scripts/deploy-release.sh    # push + 本地 rsync 工作树到新 release + 按 package.json 版本复用 node_modules（无上一版则服务器 npm ci 构建原生模块）+ 构建 + 切 current 软链 + pm2 restart + 健康探针，失败自动回滚上一版
+./scripts/deploy-release.sh    # push + 本地 rsync 工作树到新 release + 按 package.json 版本复用 node_modules（无上一版则服务器 npm ci 构建原生模块）+ 构建 + 切 current 软链 + 建 release 内 data 软链 + pm2 restart + 健康探针，失败自动回滚上一版
 ./scripts/restart-production.sh # 仅 pm2 restart + 健康探针
-./scripts/sync-local-data.sh    # rsync 本地词库 DB + data/audio + word-image-manifest.json 到 /opt/word_edu/{db,data}；词库数据后续从本地同步，学习库为运行时数据绝不同步
+./scripts/sync-local-data.sh    # rsync 本地词库 DB + data/audio + word-image-manifest.json 到 /opt/word_edu/{db,data}；同步前会在生产 /opt/word_edu/db/ 生成时间戳备份并保留最近 N 份，同步后校验远程词库 sha256 与本地一致，学习库为运行时数据绝不同步
 ```
 
-`node_modules` 复用策略：首部署在服务器 `npm ci` 安装（构建 better-sqlite3 等 linux 原生模块）；后续若 `package.json` 版本不变，部署脚本从上一 release 复用 `node_modules`，跳过安装。代码经本地 rsync 传输（GitHub codeload 从国内服务器不可靠，故不走 tarball 下载）。`.env`、`.omc/`、`artifacts/` 已 gitignore 且从历史清除；`node_modules/`、`dist/`、`dist-server/`、`db/`、`data/` 不随 rsync 传输。
+`node_modules` 复用策略：首部署在服务器 `npm ci` 安装（构建 better-sqlite3 等 linux 原生模块）；后续若 `package.json` 版本不变，部署脚本从上一 release 复用 `node_modules`，跳过安装。代码经本地 rsync 传输（GitHub codeload 从国内服务器不可靠，故不走 tarball 下载）。`.env`、`.omc/`、`artifacts/` 已 gitignore 且从历史清除；`node_modules/`、`dist/`、`dist-server/`、`db/`、`data/` 不随 rsync 传输（release 内 `data` 由部署脚本建软链，见上）。
 
 ## Sources
 
