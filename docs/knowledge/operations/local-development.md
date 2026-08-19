@@ -75,11 +75,14 @@ nginx：`/etc/nginx/sites-enabled/word_edu`，`server_name word.vipke888.com`，
 ```bash
 npm run build:all              # 本地验证可构建
 ./scripts/deploy-release.sh    # push + 本地 rsync 工作树到新 release + 按 package.json 版本复用 node_modules（无上一版则服务器 npm ci 构建原生模块）+ 构建 + 切 current 软链 + 建 release 内 data 软链 + pm2 restart + 健康探针，失败自动回滚上一版
+./scripts/rollback-release.sh  # 手动回滚：切 current 软链到上一 release（或 --target 指定）+ pm2 restart + 健康探针，探针失败自动切回原 current；--dry-run 只解析目标不切换。只动 release 软链，不碰 db/data 持久数据
 ./scripts/restart-production.sh # 仅 pm2 restart + 健康探针
 ./scripts/sync-local-data.sh    # rsync 本地词库 DB + data/audio + word-image-manifest.json 到 /opt/word_edu/{db,data}；同步前会在生产 /opt/word_edu/db/ 生成时间戳备份并保留最近 N 份，同步后校验远程词库 sha256 与本地一致，学习库为运行时数据绝不同步
 ```
 
 `node_modules` 复用策略：首部署在服务器 `npm ci` 安装（构建 better-sqlite3 等 linux 原生模块）；后续若 `package.json` 版本不变，部署脚本从上一 release 复用 `node_modules`，跳过安装。代码经本地 rsync 传输（GitHub codeload 从国内服务器不可靠，故不走 tarball 下载）。`.env`、`.omc/`、`artifacts/` 已 gitignore 且从历史清除；`node_modules/`、`dist/`、`dist-server/`、`db/`、`data/` 不随 rsync 传输（release 内 `data` 由部署脚本建软链，见上）。
+
+回滚语义：`deploy-release.sh` 在健康探针失败时自动回滚到上一 release；`rollback-release.sh` 提供手动回滚（默认上一 release，或 `--target <release目录名/绝对路径>` 指定任意历史 release）。代码回滚不涉及 `db/`（词库在 release 外持久，新表对旧代码是前向兼容的——服务端对缺失的记忆辅助表返回 `null`）；若需回退词库数据本身，用 `sync-local-data.sh` 重传本地 DB（其内置时间戳备份可找回线上旧 DB）。
 
 ## Sources
 
