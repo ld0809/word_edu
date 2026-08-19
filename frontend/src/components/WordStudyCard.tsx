@@ -129,12 +129,14 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
       </div>
 
       <div className="word-focus">
-        <img
-          className="word-image"
-          src={imageUrl}
-          alt={word.imageAlt}
-          onError={handleImageError}
-        />
+        <div className="word-image-frame">
+          <img
+            className="word-image"
+            src={imageUrl}
+            alt={word.imageAlt}
+            onError={handleImageError}
+          />
+        </div>
         <h1 id="current-word" ref={wordHeadingRef} lang="en" tabIndex={-1}>
           {word.lemma}
         </h1>

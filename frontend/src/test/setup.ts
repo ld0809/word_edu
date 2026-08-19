@@ -18,6 +18,20 @@ if (typeof window !== 'undefined') {
     })),
   })
 
+  // antd Dropdown/trigger 依赖 ResizeObserver 做定位，jsdom 未提供
+  if (typeof window.ResizeObserver === 'undefined') {
+    class ResizeObserverStub {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(window, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: ResizeObserverStub,
+    })
+  }
+
   Object.defineProperty(HTMLMediaElement.prototype, 'pause', {
     configurable: true,
     value: vi.fn(),

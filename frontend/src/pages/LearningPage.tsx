@@ -4,7 +4,7 @@ import {
   ReloadOutlined,
   RightOutlined,
 } from '@ant-design/icons'
-import { Alert, Button, Progress, Result, Spin, Tag } from 'antd'
+import { Alert, Avatar, Button, Dropdown, Progress, Result, Spin, Tag } from 'antd'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ApiError, api, getSafeErrorMessage } from '../api/client'
 import type { LearningSession } from '../api/types'
@@ -160,18 +160,42 @@ export function LearningPage() {
         <div className="learn-header-inner">
           <AppLogo />
           <div className="account-actions">
-            <span className="account-email" title={auth.user?.email}>
-              {auth.user?.email}
-            </span>
-            <Button
-              type="text"
-              icon={<LogoutOutlined />}
-              onClick={handleLogout}
-              loading={loggingOut}
-              aria-label="退出账号"
+            <Dropdown
+              trigger={['click']}
+              menu={{
+                items: [
+                  {
+                    key: 'email',
+                    label: auth.user?.email ?? '',
+                    disabled: true,
+                    className: 'account-menu-email',
+                  },
+                  { type: 'divider' },
+                  {
+                    key: 'logout',
+                    label: '退出账号',
+                    icon: <LogoutOutlined />,
+                    danger: true,
+                    onClick: handleLogout,
+                  },
+                ],
+              }}
             >
-              退出
-            </Button>
+              <Button
+                type="text"
+                className="account-menu-trigger"
+                loading={loggingOut}
+                aria-label="账号菜单"
+              >
+                <Avatar
+                  size={26}
+                  aria-hidden="true"
+                  style={{ backgroundColor: '#237a57', fontSize: 13 }}
+                >
+                  {auth.user?.email?.trim().charAt(0).toUpperCase() ?? '知'}
+                </Avatar>
+              </Button>
+            </Dropdown>
           </div>
         </div>
       </header>
@@ -270,6 +294,11 @@ export function LearningPage() {
                 railColor="#e6ebe8"
                 aria-label={`学习进度 ${currentIndex + 1} / ${session.items.length}`}
               />
+              {session.items.length - currentIndex - 1 > 0 && (
+                <p className="session-hint">
+                  今天还剩 {session.items.length - currentIndex - 1} 个单词
+                </p>
+              )}
             </section>
 
             <p className="sr-only" role="status" aria-live="polite">

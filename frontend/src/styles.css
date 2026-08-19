@@ -340,13 +340,8 @@ input:focus-visible,
   gap: 8px;
 }
 
-.account-email {
-  max-width: 240px;
-  overflow: hidden;
-  color: #66716b;
-  font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.account-menu-trigger {
+  padding-inline: 6px;
 }
 
 .account-actions .ant-btn {
@@ -421,6 +416,13 @@ input:focus-visible,
   margin: 0;
 }
 
+.session-hint {
+  margin: 8px 0 0;
+  color: #5d6962;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .study-card {
   min-height: 430px;
   display: flex;
@@ -464,15 +466,36 @@ input:focus-visible,
   text-align: center;
 }
 
-.word-image {
+.word-image-frame {
+  position: relative;
+  isolation: isolate;
   width: min(100%, 216px);
   aspect-ratio: 16 / 10;
-  display: block;
   margin: 0 auto 20px;
+  overflow: hidden;
   border: 1px solid #d8e2dc;
   border-radius: 6px;
   background: #edf5f0;
+}
+
+/* 统一多来源网络图的色调：叠加低透明度品牌绿柔光并降饱和，
+   弱化照片之间白平衡/风格差异，使其融入整体版面 */
+.word-image-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #237a57;
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+.word-image {
+  width: 100%;
+  height: 100%;
+  display: block;
   object-fit: cover;
+  filter: saturate(0.88) brightness(1.01);
 }
 
 .word-focus h1 {
@@ -583,7 +606,7 @@ input:focus-visible,
 }
 
 .sense-copy > span {
-  color: #176b4a;
+  color: #56675e;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 14px;
   font-style: italic;
@@ -790,6 +813,27 @@ input:focus-visible,
   min-height: 48px;
 }
 
+/* 主操作从实心品牌色降为同色系浅填充，弱化 CTA 感，让词卡内容成为视觉主角 */
+.study-navigation .ant-btn-primary {
+  background: #e7f1eb !important;
+  border-color: #cfe0d5 !important;
+  color: #176b4a !important;
+  box-shadow: none !important;
+}
+
+.study-navigation .ant-btn-primary:not(:disabled):not(.ant-btn-disabled):hover,
+.study-navigation .ant-btn-primary:not(:disabled):not(.ant-btn-disabled):focus-visible {
+  background: #dbeadf !important;
+  border-color: #bcd3c3 !important;
+  color: #135f42 !important;
+}
+
+.study-navigation .ant-btn-primary:not(:disabled):not(.ant-btn-disabled):active {
+  background: #d0e2d6 !important;
+  border-color: #a8c6b2 !important;
+  color: #135f42 !important;
+}
+
 @media (max-width: 680px) {
   .auth-page {
     display: block;
@@ -868,7 +912,10 @@ input:focus-visible,
     width: calc(100% - 28px);
   }
 
-  .account-email,
+  .account-menu-trigger {
+    padding-inline: 2px;
+  }
+
   .app-logo-copy small {
     display: none;
   }
@@ -890,7 +937,7 @@ input:focus-visible,
     padding-inline: 18px;
   }
 
-  .word-image {
+  .word-image-frame {
     width: min(100%, 188px);
     margin-bottom: 16px;
   }
