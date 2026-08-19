@@ -457,47 +457,17 @@ input:focus-visible,
 }
 
 .word-focus {
-  min-height: 300px;
+  min-height: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 34px 24px 26px;
+  padding: 30px 24px 24px;
   text-align: center;
 }
 
-.word-image-frame {
-  position: relative;
-  isolation: isolate;
-  width: min(100%, 216px);
-  aspect-ratio: 16 / 10;
-  margin: 0 auto 20px;
-  overflow: hidden;
-  border: 1px solid #d8e2dc;
-  border-radius: 6px;
-  background: #edf5f0;
-}
-
-/* 统一多来源网络图的色调：叠加低透明度品牌绿柔光并降饱和，
-   弱化照片之间白平衡/风格差异，使其融入整体版面 */
-.word-image-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: #237a57;
-  mix-blend-mode: soft-light;
-  opacity: 0.35;
-}
-
-.word-image {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  filter: saturate(0.88) brightness(1.01);
-}
-
+/* 词卡不再展示网络插图：学习卡聚焦词头、音标与构词线索（图片管线保留，
+   将来如需恢复插图，在 .word-focus 顶部加回 .word-image-frame 容器即可） */
 .word-focus h1 {
   max-width: 100%;
   margin: 0;
@@ -653,6 +623,14 @@ input:focus-visible,
   color: #5d6962;
 }
 
+.example-word-mark {
+  background: #e0efe5;
+  color: #135f42;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 650;
+}
+
 .example-list cite {
   display: block;
   margin-top: 5px;
@@ -687,6 +665,112 @@ input:focus-visible,
 .pending-note {
   color: #7b6441;
   font-size: 12px;
+}
+
+.morphology-segmentation {
+  margin: 0 0 12px;
+  color: #20372c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.morphology-glosses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, max-content));
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.morphology-glosses li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.morphology-part {
+  color: #176b4a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.morphology-gloss {
+  color: #5d6962;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.morphology-meaning {
+  margin: 12px 0 0;
+  color: #34433b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.mnemonic-text {
+  margin: 0;
+  color: #34433b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 构词拆解/助记作为详情区首块时不叠加顶部边框 */
+.word-details > .detail-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.self-test-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #5d6962;
+  font-size: 13px;
+}
+
+.self-test-label {
+  color: #29342e;
+  font-weight: 650;
+}
+
+.self-test-desc {
+  color: #7a837e;
+  font-size: 12px;
+}
+
+.self-test-cover {
+  min-height: 138px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 26px 24px;
+  border-top: 1px solid #e7ebe9;
+  background: #fafbfa;
+}
+
+.self-test-cue {
+  margin: 0;
+  color: #176b4a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.self-test-hint {
+  margin: 0;
+  color: #7a837e;
+  font-size: 13px;
 }
 
 .form-grid {
@@ -933,13 +1017,8 @@ input:focus-visible,
   }
 
   .word-focus {
-    min-height: 278px;
+    min-height: 216px;
     padding-inline: 18px;
-  }
-
-  .word-image-frame {
-    width: min(100%, 188px);
-    margin-bottom: 16px;
   }
 
   .word-focus h1 {

@@ -198,6 +198,27 @@ CREATE TABLE IF NOT EXISTS word_examples (
     UNIQUE (entry_id, sentence_id)
 );
 
+CREATE TABLE IF NOT EXISTS word_morphology (
+    id INTEGER PRIMARY KEY,
+    entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
+    segments_json TEXT NOT NULL,
+    gloss_zh TEXT NOT NULL DEFAULT '',
+    source_id TEXT NOT NULL REFERENCES sources(id),
+    verification_status TEXT NOT NULL CHECK (verification_status IN ('pending', 'reviewed', 'rejected')),
+    CHECK (length(trim(segments_json)) > 0),
+    UNIQUE (entry_id)
+);
+
+CREATE TABLE IF NOT EXISTS word_mnemonics (
+    id INTEGER PRIMARY KEY,
+    entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
+    text_zh TEXT NOT NULL,
+    source_id TEXT NOT NULL REFERENCES sources(id),
+    verification_status TEXT NOT NULL CHECK (verification_status IN ('pending', 'reviewed', 'rejected')),
+    CHECK (length(trim(text_zh)) > 0),
+    UNIQUE (entry_id)
+);
+
 CREATE TABLE IF NOT EXISTS entry_sources (
     entry_id TEXT NOT NULL REFERENCES word_entries(id) ON DELETE CASCADE,
     source_id TEXT NOT NULL REFERENCES sources(id),
@@ -221,6 +242,8 @@ CREATE INDEX IF NOT EXISTS idx_pronunciation_enrichments_entry ON pronunciation_
 CREATE INDEX IF NOT EXISTS idx_form_enrichments_entry ON form_enrichments(entry_id);
 CREATE INDEX IF NOT EXISTS idx_word_examples_entry ON word_examples(entry_id);
 CREATE INDEX IF NOT EXISTS idx_word_examples_sense ON word_examples(sense_id);
+CREATE INDEX IF NOT EXISTS idx_word_morphology_entry ON word_morphology(entry_id);
+CREATE INDEX IF NOT EXISTS idx_word_mnemonics_entry ON word_mnemonics(entry_id);
 """
 
 

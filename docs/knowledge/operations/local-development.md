@@ -30,11 +30,14 @@ npm run db:images
 npm run db:images:check
 npm run db:images:network
 npm run db:images:network:check
+npm run db:memory-aids
 npm run db:feedback
 npm run db:check
 ```
 
 数据重建顺序和来源清单见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)。文档-only 变更至少检查 Markdown 相对链接；跨模块代码变更应运行 lint、类型检查、相关测试和构建。
+
+`npm run db:memory-aids` 运行 `python3 scripts/enrich_memory_aids.py` 生成构词拆解与中文助记（人工种子 `reviewed`、自动拆分 `pending`，幂等可重复运行），回归测试位于 `scripts/test_memory_aids.py` 并已纳入 `npm run db:test`。构词/助记只作为词卡展示数据，不影响学习调度；自动生成行必须保持 pending 待复核。
 
 调整逐词图片后，先运行 `npm run db:images` 写入 SVG 回退并用 `npm run db:images:check` 验证覆盖率；随后运行 `npm run db:images:network` 写入由 Wikimedia Commons、Bing 图片搜索和 Flickr/LoremFlickr 多候选择优后的网络图片缓存和来源清单，并用 `npm run db:images:network:check` 严格验证每个词的缓存路径、位图签名、来源字段和词条映射。API 会按清单 mtime 热更新图片映射，无需仅为重抓图片而重启；只有传入 `npm run db:images:network -- --replace` 才会重搜和替换已有有效图片，也可用 `--word=<lemma|wordId>` 限定词条。完整管线见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)。
 

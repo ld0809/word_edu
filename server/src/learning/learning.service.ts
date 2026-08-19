@@ -110,6 +110,19 @@ interface VocabularyFormRow {
   status: 'reviewed' | 'pending'
 }
 
+interface VocabularyMorphologyRow {
+  entry_id: string
+  segments_json: string
+  gloss_zh: string
+  status: 'reviewed' | 'pending'
+}
+
+interface VocabularyMnemonicRow {
+  entry_id: string
+  text_zh: string
+  status: 'reviewed' | 'pending'
+}
+
 interface VocabularyDetails {
   senses: Array<{ id: number; partOfSpeech: string; definitionZh: string }>
   examples: Array<{
@@ -129,6 +142,12 @@ interface VocabularyDetails {
     }
   }>
   forms: Array<{ type: FormType; value: string; status: 'reviewed' | 'pending' }>
+  morphology: {
+    segments: Array<{ part: string; glossZh: string | null }>
+    glossZh: string | null
+    status: 'reviewed' | 'pending'
+  } | null
+  mnemonic: { textZh: string; status: 'reviewed' | 'pending' } | null
 }
 
 @Injectable()
@@ -533,6 +552,8 @@ export class LearningService {
           audioUrl: word.audio_path ? `/api/audio/${encodeURIComponent(word.id)}` : null,
           imageUrl: word.image_url,
           imageAlt: word.image_alt,
+          morphology: wordDetails.morphology,
+          mnemonic: wordDetails.mnemonic,
           ...(includeLastLearnedAt
             ? { lastLearnedAt: lastLearnedAtByWordId.get(item.word_id) ?? null }
             : {}),
@@ -611,7 +632,10 @@ export class LearningService {
   private getVocabularyDetails(wordIds: string[]): Map<string, VocabularyDetails> {
     const uniqueWordIds = [...new Set(wordIds)]
     const details = new Map<string, VocabularyDetails>(
-      uniqueWordIds.map((wordId) => [wordId, { senses: [], examples: [], forms: [] }]),
+      uniqueWordIds.map((wordId) => [
+        wordId,
+        { senses: [], examples: [], forms: [], morphology: null, mnemonic: null },
+      ]),
     )
     if (uniqueWordIds.length === 0) {
       return details
@@ -711,7 +735,82 @@ export class LearningService {
           : left.type.localeCompare(right.type),
       )
     }
+
+    if (this.hasMemoryAidTables()) {
+      const morphologies = this.databases.vocabulary
+        .prepare(
+          `SELECT entry_id, segments_json, gloss_zh, verification_status AS status
+           FROM word_morphology
+           WHERE entry_id IN (${placeholders})
+             AND verification_status IN ('reviewed', 'pending')`,
+        )
+        .all(...uniqueWordIds) as VocabularyMorphologyRow[]
+      for (const row of morphologies) {
+        let segments: Array<{ part: string; glossZh: string | null }> = []
+        try {
+          const parsed = JSON.parse(row.segments_json) as unknown
+          if (
+            Array.isArray(parsed) &&
+            parsed.every(
+              (segment) =>
+                typeof segment === 'object' &&
+                segment !== null &&
+                typeof (segment as { part?: unknown }).part === 'string',
+            )
+          ) {
+            segments = (parsed as Array<{ part: string; glossZh?: string | null }>).map(
+              (segment) => ({
+                part: segment.part,
+                glossZh: typeof segment.glossZh === 'string' ? segment.glossZh : null,
+              }),
+            )
+          }
+        } catch {
+          segments = []
+        }
+        details.get(row.entry_id)!.morphology = {
+          segments,
+          glossZh: row.gloss_zh.trim() || null,
+          status: row.status,
+        }
+      }
+
+      const mnemonics = this.databases.vocabulary
+        .prepare(
+          `SELECT entry_id, text_zh, verification_status AS status
+           FROM word_mnemonics
+           WHERE entry_id IN (${placeholders})
+             AND verification_status IN ('reviewed', 'pending')`,
+        )
+        .all(...uniqueWordIds) as VocabularyMnemonicRow[]
+      for (const row of mnemonics) {
+        details.get(row.entry_id)!.mnemonic = {
+          textZh: row.text_zh,
+          status: row.status,
+        }
+      }
+    }
+
     return details
+  }
+
+  private memoryAidTablesReady: boolean | null = null
+
+  /** Memory-aid tables are created by the enrichment pipeline; tolerate older DBs. */
+  private hasMemoryAidTables(): boolean {
+    if (this.memoryAidTablesReady !== null) return this.memoryAidTablesReady
+    try {
+      const row = this.databases.vocabulary
+        .prepare(
+          `SELECT COUNT(*) AS n FROM sqlite_master
+           WHERE type = 'table' AND name = 'word_morphology'`,
+        )
+        .get() as { n: number }
+      this.memoryAidTablesReady = row.n > 0
+    } catch {
+      this.memoryAidTablesReady = false
+    }
+    return this.memoryAidTablesReady
   }
 
   private calculateProgress(sessionId: string) {

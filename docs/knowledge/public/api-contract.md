@@ -44,6 +44,12 @@
       "senses": [],
       "examples": [],
       "forms": [],
+      "morphology": {
+        "segments": [{ "part": "con", "glossZh": "共同；一起" }, { "part": "fid", "glossZh": "信任" }, { "part": "ence", "glossZh": "名词后缀：性质/状态" }],
+        "glossZh": "con(共同)＋fid(信任)＋ence(名词后缀)",
+        "status": "reviewed"
+      },
+      "mnemonic": { "textZh": "心里共同装着信任 → 信心", "status": "reviewed" },
       "audioUrl": null,
       "imageUrl": "/images/network/<word-id>.jpg",
       "imageAlt": "学习单词 ... 的插图"
@@ -70,7 +76,8 @@ curl -i -b /tmp/learning.cookies http://localhost:3001/api/learning/session
 
 - 不得绕过 `/api` 前缀或改变 Cookie 名、属性和 `credentials` 约定而不更新所有客户端。
 - DTO 使用白名单并禁止未知字段；新增字段必须同步更新服务端 DTO、前端类型、客户端归一化和本条目。
-- 学习会话的 `items[].word.imageUrl` 和 `imageAlt` 始终返回非空字符串；当 `data/word-image-manifest.json` 有有效本地缓存时，返回 `/images/network/<word-id>.<ext>`（清单按 mtime 热更新），否则回退 `/images/words/<word-id>.svg`。旧客户端或历史响应缺少图片字段时，[`frontend/src/api/client.ts`](../../../frontend/src/api/client.ts) 才归一化到 `/images/word-illustration.svg`。
+- 学习会话的 `items[].word.imageUrl` 和 `imageAlt` 始终返回非空字符串；当 `data/word-image-manifest.json` 有有效本地缓存时，返回 `/images/network/<word-id>.<ext>`（清单按 mtime 热更新），否则回退 `/images/words/<word-id>.svg`。旧客户端或历史响应缺少图片字段时，[`frontend/src/api/client.ts`](../../../frontend/src/api/client.ts) 才归一化到 `/images/word-illustration.svg`。词卡界面目前不渲染图片，但契约字段保持不变。
+- `items[].word.morphology`（`{ segments: [{ part, glossZh }], glossZh, status } | null`）与 `items[].word.mnemonic`（`{ textZh, status } | null`）来自词库 `word_morphology`/`word_mnemonics` 表（见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)）；`status` 为 `pending` 时表示自动生成未复核。旧库缺少这两个表时服务端返回 `null`，新增字段不破坏旧客户端。
 - 每次会话总数上限 35，不必凑满；其中到期复习最多 30、新词最多 10。调度实现见 [`server/src/learning/scheduler.ts`](../../../server/src/learning/scheduler.ts)。
 - 非生产环境会在 `items[].word` 上附加可选字段 `lastLearnedAt`（ISO 时间或 `null`）；生产环境不返回该字段，前端仅在开发构建中展示。
 - 词条反馈 `items[].issueType` 仅允许 `image_mismatch`、`definition_incomplete`、`forms_incomplete`、`example_error`；同一请求可多选，服务端按问题类型去重后各写一条记录。`items[].note` 可选，最多 500 字，用于说明改进方向。默认列表筛选 `status=open`。反馈写入学习库 `word_feedback` 表，供后续按问题类型集中优化。

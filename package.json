@@ -28,8 +28,9 @@
     "db:images:network": "node scripts/capture_word_images.mjs",
     "db:images:network:check": "node scripts/capture_word_images.mjs --check --require-complete",
     "db:check": "python3 scripts/check_pep_database.py",
-    "db:test": "python3 -m unittest scripts/test_pep_import.py scripts/test_pep_enrichment.py scripts/test_pep_database.py scripts/test_edge_tts_audio.py scripts/test_tatoeba_examples.py",
-    "db:feedback": "node scripts/list_word_feedback.mjs"
+    "db:test": "python3 -m unittest scripts/test_pep_import.py scripts/test_pep_enrichment.py scripts/test_pep_database.py scripts/test_edge_tts_audio.py scripts/test_tatoeba_examples.py scripts/test_memory_aids.py",
+    "db:feedback": "node scripts/list_word_feedback.mjs",
+    "db:memory-aids": "python3 scripts/enrich_memory_aids.py"
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.2",

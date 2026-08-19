@@ -56,6 +56,22 @@ export interface LearningWordForm {
   status: 'reviewed' | 'pending'
 }
 
+export interface LearningMorphologySegment {
+  part: string
+  glossZh: string | null
+}
+
+export interface LearningMorphology {
+  segments: LearningMorphologySegment[]
+  glossZh: string | null
+  status: 'reviewed' | 'pending'
+}
+
+export interface LearningMnemonic {
+  textZh: string
+  status: 'reviewed' | 'pending'
+}
+
 export interface LearningWord {
   id: string
   lemma: string
@@ -72,6 +88,10 @@ export interface LearningWord {
   audioUrl: string | null
   imageUrl: string
   imageAlt: string
+  /** 构词拆解（词根词缀），缺失时为 null */
+  morphology: LearningMorphology | null
+  /** 中文助记，缺失时为 null */
+  mnemonic: LearningMnemonic | null
   /** Present only in non-production API responses for local debugging. */
   lastLearnedAt?: string | null
 }

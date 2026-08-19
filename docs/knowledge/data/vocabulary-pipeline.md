@@ -5,6 +5,7 @@
 
 - 主词库是 [`db/pep_senior_high_english.sqlite`](../../../db/pep_senior_high_english.sqlite)，学习 API 以只读连接消费它；学习状态另存于 [`db/learning_app.sqlite`](../../../db/learning_app.sqlite)。
 - 初始导入由 [`scripts/import_pep_vocabulary.py`](../../../scripts/import_pep_vocabulary.py) 完成，官方附录和 IPA/候选词形由 [`scripts/enrich_pep_official.py`](../../../scripts/enrich_pep_official.py) 补充。
+- 构词拆解与中文助记由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成并写入 `word_morphology`/`word_mnemonics` 表：`CURATED_SEEDS` 人工种子标记 `reviewed`，内置词根词缀词库（`PREFIXES`/`SUFFIXES`/`ROOTS`）自动拆分标记 `pending`；自动行只在无既有行时写入，绝不覆盖人工行。拆分质量门槛是“词根被识别且至少一个词缀被识别”，把 `really`/`happy` 这类噪音拆解挡在 pending 层之外。
 - 例句由 [`scripts/capture_tatoeba_examples.py`](../../../scripts/capture_tatoeba_examples.py) 捕获和导入；音频生成由 [`scripts/generate_edge_tts_audio.py`](../../../scripts/generate_edge_tts_audio.py) 完成。
 - 逐词图片由 [`scripts/capture_word_images.mjs`](../../../scripts/capture_word_images.mjs) 通过 Wikimedia Commons、Bing 图片搜索和 Flickr/LoremFlickr 检索并缓存到 `frontend/public/images/network/`：优先多候选打分（标题/标签重合、许可元数据、来源可信度），LoremFlickr 仅作低优先级兜底；词条到本地 URL 的映射和来源信息位于 [`data/word-image-manifest.json`](../../../data/word-image-manifest.json)。API 只返回本地缓存 URL，不在学习时向第三方图片站发请求。
 - [`scripts/generate_word_illustrations.mjs`](../../../scripts/generate_word_illustrations.mjs) 仍生成全量按词条 ID 命名的 SVG，作为清单缺失、缓存文件无效或图片加载失败时的稳定回退。`npm run db:images:check` 检查 SVG 覆盖率，`npm run db:images:network:check` 严格检查每个词条的网络缓存、路径、位图签名、来源字段和词条 ID。
@@ -13,7 +14,7 @@
 
 ## API
 
-学习 API 从 `word_entries` 关联 `word_senses`、`word_examples`、`word_forms`/`form_enrichments` 和 `pronunciation_enrichments`，只返回 Tatoeba 例句、支持的七类词形及 `downloaded_pending` 音频。图片 URL 按网络图片清单的 mtime 懒加载/热更新读取，无有效条目时回退 SVG；组装逻辑见 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 和 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts)。
+学习 API 从 `word_entries` 关联 `word_senses`、`word_examples`、`word_forms`/`form_enrichments`、`pronunciation_enrichments` 以及 `word_morphology`/`word_mnemonics`，只返回 Tatoeba 例句、支持的七类词形、`downloaded_pending` 音频，以及 `reviewed`/`pending` 的构词拆解与助记（缺失记忆辅助表的旧库返回 `null`）。图片 URL 按网络图片清单的 mtime 懒加载/热更新读取，无有效条目时回退 SVG；组装逻辑见 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 和 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts)。
 
 ## Usage
 
@@ -27,6 +28,11 @@ python3 scripts/import_pep_vocabulary.py --textbook-id pep-2019-b2 --db db/pep_s
 
 python3 scripts/enrich_pep_official.py --textbook-id pep-2019-b1 --db db/pep_senior_high_english.sqlite --snapshot data/raw/pep-b1-official-pages.json --report reports/pep-b1-official-enrichment-report.json --audio
 python3 scripts/enrich_pep_official.py --textbook-id pep-2019-b2 --db db/pep_senior_high_english.sqlite --snapshot data/raw/pep-b2-official-pages.json --report reports/pep-b2-official-enrichment-report.json --audio
+
+# 构词拆解与助记：人工种子 reviewed + 自动拆分 pending；--word 限定单词，--replace-auto 重建 pending 行
+python3 scripts/enrich_memory_aids.py
+python3 scripts/enrich_memory_aids.py --word=confidence
+python3 scripts/enrich_memory_aids.py --replace-auto
 
 python3 scripts/capture_tatoeba_examples.py capture --db db/pep_senior_high_english.sqlite
 python3 scripts/capture_tatoeba_examples.py import --db db/pep_senior_high_english.sqlite
@@ -50,6 +56,7 @@ npm run db:test
 - 语义样本必须由人工确认场景与目标释义匹配；抽象词、短语和功能词应优先使用可理解的使用情境，不能仅凭字面或单个关键词推断图片含义。
 - SQLite 每次连接都要执行 `PRAGMA foreign_keys = ON`；API 词库连接必须 `readonly/query_only`。
 - 生成的词形是 `lemminflect` 候选，音频是 `en-US-AvaNeural` 本地输出；两者在人工复核前都不是教材确认事实。
+- 自动生成的构词拆解与助记是词根词缀词库的启发式结果，必须保持 `pending` 并在界面标注“待复核”；人工种子 `reviewed` 只能来自 `CURATED_SEEDS` 并经人工确认，不得把自动结果批量改标记为已复核。
 - 更新快照或来源时必须同时更新 `SOURCE-MANIFEST.json`、报告、知识库中的覆盖率/许可证说明和相关测试。
 
 ## Sources
@@ -57,6 +64,7 @@ npm run db:test
 - [`data/raw/README.md`](../../../data/raw/README.md)
 - [`scripts/import_pep_vocabulary.py`](../../../scripts/import_pep_vocabulary.py)
 - [`scripts/enrich_pep_official.py`](../../../scripts/enrich_pep_official.py)
+- [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py)
 - [`scripts/capture_tatoeba_examples.py`](../../../scripts/capture_tatoeba_examples.py)
 - [`scripts/capture_word_images.mjs`](../../../scripts/capture_word_images.mjs)
 - [`data/word-image-manifest.json`](../../../data/word-image-manifest.json)

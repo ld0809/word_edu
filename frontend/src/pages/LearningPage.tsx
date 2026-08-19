@@ -4,7 +4,7 @@ import {
   ReloadOutlined,
   RightOutlined,
 } from '@ant-design/icons'
-import { Alert, Avatar, Button, Dropdown, Progress, Result, Spin, Tag } from 'antd'
+import { Alert, Avatar, Button, Dropdown, Progress, Result, Spin, Switch, Tag } from 'antd'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ApiError, api, getSafeErrorMessage } from '../api/client'
 import type { LearningSession } from '../api/types'
@@ -37,7 +37,11 @@ export function LearningPage() {
   const [saveError, setSaveError] = useState('')
   const [logoutError, setLogoutError] = useState('')
   const [loggingOut, setLoggingOut] = useState(false)
+  const [selfTestEnabled, setSelfTestEnabled] = useState(false)
+  // 揭示状态按词 ID 记录：换词后自动回到未揭示，无需 effect 重置
+  const [revealedWordId, setRevealedWordId] = useState<string | null>(null)
   const currentItem = session?.items[currentIndex]
+  const revealed = currentItem ? revealedWordId === currentItem.word.id : false
 
   useDocumentTitle(
     status === 'completed'
@@ -94,6 +98,11 @@ export function LearningPage() {
     if (!session?.items.length) return 0
     return Math.round(((currentIndex + 1) / session.items.length) * 100)
   }, [currentIndex, session])
+
+  function handleSelfTestChange(checked: boolean) {
+    setSelfTestEnabled(checked)
+    setRevealedWordId(null)
+  }
 
   function moveForward() {
     if (!session) return
@@ -314,7 +323,23 @@ export function LearningPage() {
               />
             </div>
 
-            <WordStudyCard item={currentItem} />
+            <div className="self-test-row">
+              <Switch
+                size="small"
+                checked={selfTestEnabled}
+                onChange={handleSelfTestChange}
+                aria-label="自测模式"
+              />
+              <span className="self-test-label">自测模式</span>
+              <span className="self-test-desc">先回忆词义，再揭示答案，记得更牢</span>
+            </div>
+
+            <WordStudyCard
+              item={currentItem}
+              selfTest={selfTestEnabled}
+              revealed={revealed}
+              onReveal={() => setRevealedWordId(currentItem.word.id)}
+            />
 
             <nav className="study-navigation" aria-label="单词学习导航">
               {saveError && (

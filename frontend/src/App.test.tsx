@@ -316,11 +316,19 @@ describe('learning MVP routes', () => {
     expect(screen.queryByRole('button', { name: '查看释义' })).not.toBeInTheDocument()
     expect(screen.getByText('挑战；艰巨任务')).toBeVisible()
     expect(screen.getByText('向……挑战')).toBeVisible()
-    expect(screen.getByText('Learning a language is a rewarding challenge.')).toBeVisible()
+    // 例句中目标词被 <mark> 高亮拆分，用整段文本匹配
+    expect(
+      screen.getByText(
+        (_, element) => element?.textContent === 'Learning a language is a rewarding challenge.',
+      ),
+    ).toBeVisible()
     expect(screen.getByText('学习一门语言是一项值得付出的挑战。')).toBeVisible()
     expect(screen.getByRole('link', { name: '来源：Tatoeba' })).toBeVisible()
     expect(screen.queryByText(/CC BY 2\.0 FR/)).not.toBeInTheDocument()
-    expect(screen.getByRole('img', { name: '学习单词 challenge 的插图' })).toBeVisible()
+    // 词卡不再展示网络插图（图片管线保留）
+    expect(
+      screen.queryByRole('img', { name: '学习单词 challenge 的插图' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByText('过去式')).toBeVisible()
     expect(screen.getAllByText('challenged')).toHaveLength(2)
     expect(screen.getByText('词形参考，待复核')).toBeVisible()
@@ -335,7 +343,9 @@ describe('learning MVP routes', () => {
     const campusHeading = await screen.findByRole('heading', { name: 'campus' })
     expect(campusHeading).toBeVisible()
     expect(campusHeading).toHaveFocus()
-    expect(screen.getByRole('img', { name: '学习单词 campus 的插图' })).toBeVisible()
+    expect(
+      screen.queryByRole('img', { name: '学习单词 campus 的插图' }),
+    ).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: '上一个单词' }))
     expect(screen.getByRole('heading', { name: 'challenge' })).toBeVisible()
@@ -348,6 +358,49 @@ describe('learning MVP routes', () => {
         methodOf(init as RequestInit | undefined) === 'POST',
     )
     expect(recordCalls).toHaveLength(1)
+  })
+
+  it('self-test mode hides definitions until reveal', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const path = pathOf(input)
+      if (path === '/api/auth/me') return jsonResponse(200, { user: highSchoolUser })
+      if (path === '/api/learning/session') return jsonResponse(200, session)
+      return jsonResponse(404)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const user = userEvent.setup()
+
+    renderAt('/learn')
+    await screen.findByRole('heading', { name: 'challenge' })
+    // 默认展示释义与例句
+    expect(screen.getByText('挑战；艰巨任务')).toBeVisible()
+    expect(
+      screen.getByText(
+        (_, element) => element?.textContent === 'Learning a language is a rewarding challenge.',
+      ),
+    ).toBeVisible()
+
+    // 打开自测模式：释义/例句隐藏，出现揭示按钮
+    await user.click(screen.getByRole('switch', { name: '自测模式' }))
+    expect(screen.queryByRole('heading', { name: '释义' })).not.toBeInTheDocument()
+    expect(screen.queryByText('挑战；艰巨任务')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText(
+        (_, element) => element?.textContent === 'Learning a language is a rewarding challenge.',
+      ),
+    ).not.toBeInTheDocument()
+    const revealButton = screen.getByRole('button', { name: '查看释义' })
+    expect(revealButton).toBeVisible()
+
+    // 揭示后恢复全部内容
+    await user.click(revealButton)
+    expect(screen.getByRole('heading', { name: '释义' })).toBeVisible()
+    expect(screen.getByText('挑战；艰巨任务')).toBeVisible()
+    expect(
+      screen.getByText(
+        (_, element) => element?.textContent === 'Learning a language is a rewarding challenge.',
+      ),
+    ).toBeVisible()
   })
 
   it('keeps the current word visible and allows retry after a save failure', async () => {

@@ -1,14 +1,21 @@
-import { SoundOutlined } from '@ant-design/icons'
+import { EyeOutlined, SoundOutlined } from '@ant-design/icons'
 import { Alert, Button, Tag } from 'antd'
 import { useEffect, useRef, useState } from 'react'
 import type {
   LearningExample,
+  LearningMnemonic,
+  LearningMorphology,
   LearningSessionItem,
   LearningWordFormType,
 } from '../api/types'
 
 interface WordStudyCardProps {
   item: LearningSessionItem
+  /** 自测模式：开启后先隐藏释义/例句/词形，只保留词头、音标与构词线索 */
+  selfTest?: boolean
+  /** 自测模式下是否已揭示答案 */
+  revealed?: boolean
+  onReveal?: () => void
 }
 
 const formLabels: Record<LearningWordFormType, string> = {
@@ -23,14 +30,47 @@ const formLabels: Record<LearningWordFormType, string> = {
 
 const formOrder = Object.keys(formLabels) as LearningWordFormType[]
 
-function ExampleList({ examples }: { examples: LearningExample[] }) {
+function HighlightedSentence({
+  sentence,
+  highlight,
+}: {
+  sentence: string
+  highlight?: string
+}) {
+  if (!highlight) return <>{sentence}</>
+  const escaped = highlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = sentence.split(new RegExp(`(${escaped})`, 'gi'))
+  return (
+    <>
+      {parts.map((part, index) =>
+        part.toLowerCase() === highlight.toLowerCase() ? (
+          <mark key={index} className="example-word-mark">
+            {part}
+          </mark>
+        ) : (
+          <span key={index}>{part}</span>
+        ),
+      )}
+    </>
+  )
+}
+
+function ExampleList({
+  examples,
+  highlight,
+}: {
+  examples: LearningExample[]
+  highlight?: string
+}) {
   if (examples.length === 0) return null
 
   return (
     <ul className="example-list">
       {examples.map((example) => (
         <li key={example.id}>
-          <p lang="en">{example.sentence}</p>
+          <p lang="en">
+            <HighlightedSentence sentence={example.sentence} highlight={highlight} />
+          </p>
           {example.translationZh && <p>{example.translationZh}</p>}
           <cite>
             <a href={example.source.url} target="_blank" rel="noreferrer">
@@ -43,8 +83,45 @@ function ExampleList({ examples }: { examples: LearningExample[] }) {
   )
 }
 
-function svgFallbackUrl(wordId: string) {
-  return `/images/words/${encodeURIComponent(wordId)}.svg`
+function MorphologySection({ morphology }: { morphology: LearningMorphology }) {
+  return (
+    <section className="detail-section" aria-labelledby="morphology-heading">
+      <div className="detail-heading-row">
+        <h2 id="morphology-heading">构词拆解</h2>
+        {morphology.status === 'pending' && (
+          <span className="pending-note">自动生成，待复核</span>
+        )}
+      </div>
+      <div className="morphology-segmentation" lang="en">
+        {morphology.segments.map((segment) => segment.part).join('·')}
+      </div>
+      <ul className="morphology-glosses">
+        {morphology.segments.map((segment, index) => (
+          <li key={`${segment.part}-${index}`}>
+            <span className="morphology-part" lang="en">
+              {segment.part}
+            </span>
+            <span className="morphology-gloss">{segment.glossZh ?? '—'}</span>
+          </li>
+        ))}
+      </ul>
+      {morphology.glossZh && <p className="morphology-meaning">{morphology.glossZh}</p>}
+    </section>
+  )
+}
+
+function MnemonicSection({ mnemonic }: { mnemonic: LearningMnemonic }) {
+  return (
+    <section className="detail-section" aria-labelledby="mnemonic-heading">
+      <div className="detail-heading-row">
+        <h2 id="mnemonic-heading">助记</h2>
+        {mnemonic.status === 'pending' && (
+          <span className="pending-note">自动生成，待复核</span>
+        )}
+      </div>
+      <p className="mnemonic-text">{mnemonic.textZh}</p>
+    </section>
+  )
 }
 
 function formatLastLearnedAt(value: string | null | undefined) {
@@ -61,14 +138,12 @@ function formatLastLearnedAt(value: string | null | undefined) {
   }).format(date)
 }
 
-export function WordStudyCard({ item }: WordStudyCardProps) {
+export function WordStudyCard({ item, selfTest = false, revealed = false, onReveal }: WordStudyCardProps) {
   const word = item.word
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const wordHeadingRef = useRef<HTMLHeadingElement | null>(null)
   const previousWordIdRef = useRef(word.id)
   const [audioError, setAudioError] = useState(false)
-  const [imageUrl, setImageUrl] = useState(word.imageUrl)
-  const [previousImageState, setPreviousImageState] = useState({ id: word.id, url: word.imageUrl })
   const showLastLearnedAt = import.meta.env.DEV && 'lastLearnedAt' in word
 
   useEffect(() => {
@@ -78,11 +153,6 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
       if (audio) audio.currentTime = 0
     }
   }, [word.id])
-
-  if (previousImageState.id !== word.id || previousImageState.url !== word.imageUrl) {
-    setPreviousImageState({ id: word.id, url: word.imageUrl })
-    setImageUrl(word.imageUrl)
-  }
 
   useEffect(() => {
     if (previousWordIdRef.current === word.id) return
@@ -108,11 +178,10 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
     }
   }
 
-  function handleImageError() {
-    const fallback = svgFallbackUrl(word.id)
-    if (imageUrl === fallback) return
-    setImageUrl(fallback)
-  }
+  const showDetails = !selfTest || revealed
+  const segmentation = word.morphology
+    ? word.morphology.segments.map((segment) => segment.part).join('·')
+    : null
 
   return (
     <article className="study-card" aria-labelledby="current-word">
@@ -129,14 +198,6 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
       </div>
 
       <div className="word-focus">
-        <div className="word-image-frame">
-          <img
-            className="word-image"
-            src={imageUrl}
-            alt={word.imageAlt}
-            onError={handleImageError}
-          />
-        </div>
         <h1 id="current-word" ref={wordHeadingRef} lang="en" tabIndex={-1}>
           {word.lemma}
         </h1>
@@ -166,8 +227,29 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
         />
       )}
 
-      <div className="definition-area revealed">
+      {!showDetails ? (
+        <div className="definition-area self-test-cover">
+          {segmentation && (
+            <p className="self-test-cue" lang="en">
+              {segmentation}
+            </p>
+          )}
+          <p className="self-test-hint">先在心里回忆词义，再揭示答案</p>
+          <Button
+            type="primary"
+            icon={<EyeOutlined />}
+            onClick={onReveal}
+            aria-label="查看释义"
+          >
+            查看释义
+          </Button>
+        </div>
+      ) : (
+        <div className="definition-area revealed">
           <div className="word-details">
+            {word.morphology && <MorphologySection morphology={word.morphology} />}
+            {word.mnemonic && <MnemonicSection mnemonic={word.mnemonic} />}
+
             <section className="sense-section" aria-labelledby="definition-heading">
               <h2 id="definition-heading">释义</h2>
               {word.senses.length > 0 ? (
@@ -184,7 +266,10 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
                             <p>{sense.definitionZh}</p>
                           </div>
                         </div>
-                        <ExampleList examples={examples} />
+                        <ExampleList
+                          examples={examples}
+                          highlight={word.lemma}
+                        />
                       </li>
                     )
                   })}
@@ -207,6 +292,7 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
                 <h2 id="example-heading">例句</h2>
                 <ExampleList
                   examples={word.examples.filter((example) => example.senseId === null)}
+                  highlight={word.lemma}
                 />
               </section>
             )}
@@ -238,7 +324,8 @@ export function WordStudyCard({ item }: WordStudyCardProps) {
               )}
             </section>
           </div>
-      </div>
+        </div>
+      )}
     </article>
   )
 }

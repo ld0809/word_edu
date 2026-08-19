@@ -5,13 +5,14 @@
 
 ```text
 浏览器 (frontend/src) -> /api NestJS (server/src) -> learning_app.sqlite
-                                      \-> pep_senior_high_english.sqlite (只读)
+                                      \-> pep_senior_high_english.sqlite (只读，含 word_morphology/word_mnemonics 记忆辅助表)
                                       \-> data/audio (受路径校验的音频文件)
                                       \-> data/word-image-manifest.json -> frontend/public/images/network
 ```
 
 - 前端独立目录是 `frontend/`；入口是 [`frontend/src/main.tsx`](../../../frontend/src/main.tsx)，页面路由和认证上下文位于 [`frontend/src/App.tsx`](../../../frontend/src/App.tsx) 与 [`frontend/src/auth/AuthContext.tsx`](../../../frontend/src/auth/AuthContext.tsx)。
-- `frontend/public/images/` 提供学习卡同源静态图片；学习服务通过 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts) 按清单 mtime 验证并读取网络图片清单，优先返回 `images/network` 中的缓存实拍图，无有效记录时回退按词条 ID 生成的 SVG。前端词卡在网络图加载失败时也会回退到对应 SVG。图片采集和来源追溯的权威说明见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)。
+- 学习卡当前**不展示图片**；图片数据管线仍保留——学习服务通过 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts) 按清单 mtime 验证并读取网络图片清单，优先解析 `images/network` 中的缓存实拍图，无有效记录时回退按词条 ID 生成的 SVG，`imageUrl/imageAlt` 随会话返回。图片采集和来源追溯的权威说明见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)。
+- 构词拆解（`word_morphology`）与中文助记（`word_mnemonics`）由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 写入词库，学习服务随会话返回 `morphology`/`mnemonic`（缺失或旧库返回 `null`），词卡在释义前展示，自测模式下以构词分割作为回忆线索。
 - NestJS 在 [`server/src/app.module.ts`](../../../server/src/app.module.ts) 注册 `auth`、`users`、`learning`、`audio` 和 `database` 能力；[`server/src/configure-app.ts`](../../../server/src/configure-app.ts) 设置 `/api` 前缀、Cookie 解析、CORS、校验管道和可信代理。
 - [`server/src/database/database.service.ts`](../../../server/src/database/database.service.ts) 为学习库启用 WAL、忙等待和外键，为词库启用只读/查询模式；学习库启动时执行幂等迁移。
 - API 默认监听 `3001`，Vite 默认监听 `5173`；前端通过 `credentials: include` 携带会话 Cookie。
