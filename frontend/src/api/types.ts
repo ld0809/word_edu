@@ -72,6 +72,22 @@ export interface LearningMnemonic {
   status: 'reviewed' | 'pending'
 }
 
+export interface LearningFormExample {
+  form: string
+  formType: string
+  partOfSpeech: string | null
+  sentence: string
+  translationZh: string | null
+  source: LearningExampleSource
+}
+
+export interface LearningRelatedWord {
+  lemma: string
+  definitionZh: string
+  sentence: string | null
+  translationZh: string | null
+}
+
 export interface LearningWord {
   id: string
   lemma: string
@@ -92,6 +108,10 @@ export interface LearningWord {
   morphology: LearningMorphology | null
   /** 中文助记，缺失时为 null */
   mnemonic: LearningMnemonic | null
+  /** 词形例句（变形词的 Tatoeba 例句），可为空数组 */
+  formExamples: LearningFormExample[]
+  /** 同根词家族（共享词根的其它词条及例句），可为空数组 */
+  relatedWords: LearningRelatedWord[]
   /** Present only in non-production API responses for local debugging. */
   lastLearnedAt?: string | null
 }

@@ -148,6 +148,29 @@ interface VocabularyDetails {
     status: 'reviewed' | 'pending'
   } | null
   mnemonic: { textZh: string; status: 'reviewed' | 'pending' } | null
+  formExamples: Array<{
+    form: string
+    formType: string
+    partOfSpeech: string | null
+    sentence: string
+    translationZh: string | null
+    source: {
+      provider: 'Tatoeba'
+      sentenceId: number
+      translationId: number | null
+      owner: string | null
+      license: string
+      translationOwner: string | null
+      translationLicense: string | null
+      url: string
+    }
+  }>
+  relatedWords: Array<{
+    lemma: string
+    definitionZh: string
+    sentence: string | null
+    translationZh: string | null
+  }>
 }
 
 @Injectable()
@@ -554,6 +577,8 @@ export class LearningService {
           imageAlt: word.image_alt,
           morphology: wordDetails.morphology,
           mnemonic: wordDetails.mnemonic,
+          formExamples: wordDetails.formExamples,
+          relatedWords: wordDetails.relatedWords,
           ...(includeLastLearnedAt
             ? { lastLearnedAt: lastLearnedAtByWordId.get(item.word_id) ?? null }
             : {}),
@@ -634,7 +659,15 @@ export class LearningService {
     const details = new Map<string, VocabularyDetails>(
       uniqueWordIds.map((wordId) => [
         wordId,
-        { senses: [], examples: [], forms: [], morphology: null, mnemonic: null },
+        {
+          senses: [],
+          examples: [],
+          forms: [],
+          morphology: null,
+          mnemonic: null,
+          formExamples: [],
+          relatedWords: [],
+        },
       ]),
     )
     if (uniqueWordIds.length === 0) {
@@ -775,20 +808,172 @@ export class LearningService {
         }
       }
 
-      const mnemonics = this.databases.vocabulary
+      try {
+        const mnemonics = this.databases.vocabulary
+          .prepare(
+            `SELECT entry_id, text_zh, verification_status AS status
+             FROM word_mnemonics
+             WHERE entry_id IN (${placeholders})
+               AND verification_status IN ('reviewed', 'pending')`,
+          )
+          .all(...uniqueWordIds) as VocabularyMnemonicRow[]
+        for (const row of mnemonics) {
+          details.get(row.entry_id)!.mnemonic = {
+            textZh: row.text_zh,
+            status: row.status,
+          }
+        }
+      } catch {
+        // word_mnemonics missing: leave mnemonic null
+      }
+    }
+
+    // Inflection-form examples (word_form_examples), tolerating older DBs
+    // that predate the table.
+    try {
+      const formExamples = this.databases.vocabulary
         .prepare(
-          `SELECT entry_id, text_zh, verification_status AS status
-           FROM word_mnemonics
+          `SELECT
+             entry_id, form, form_type, part_of_speech, sentence,
+             translation_zh, sentence_id, translation_id, owner, license,
+             translation_owner, translation_license, source_url
+           FROM word_form_examples
            WHERE entry_id IN (${placeholders})
-             AND verification_status IN ('reviewed', 'pending')`,
+             AND verification_status IN ('pending', 'reviewed')
+           ORDER BY entry_id, form, id`,
         )
-        .all(...uniqueWordIds) as VocabularyMnemonicRow[]
-      for (const row of mnemonics) {
-        details.get(row.entry_id)!.mnemonic = {
-          textZh: row.text_zh,
-          status: row.status,
+        .all(...uniqueWordIds) as Array<{
+        entry_id: string
+        form: string
+        form_type: string
+        part_of_speech: string | null
+        sentence: string
+        translation_zh: string | null
+        sentence_id: number
+        translation_id: number | null
+        owner: string | null
+        license: string
+        translation_owner: string | null
+        translation_license: string | null
+        source_url: string
+      }>
+      for (const row of formExamples) {
+        details.get(row.entry_id)!.formExamples.push({
+          form: row.form,
+          formType: row.form_type,
+          partOfSpeech: row.part_of_speech,
+          sentence: row.sentence,
+          translationZh: row.translation_zh,
+          source: {
+            provider: 'Tatoeba',
+            sentenceId: row.sentence_id,
+            translationId: row.translation_id,
+            owner: row.owner,
+            license: row.license,
+            translationOwner: row.translation_owner,
+            translationLicense: row.translation_license,
+            url: row.source_url,
+          },
+        })
+      }
+    } catch {
+      // word_form_examples missing: leave formExamples empty
+    }
+
+    // Same-root family words: derive the root from morphology segments and
+    // find other entries sharing that root. Tolerate older DBs without the
+    // morphology table (the whole block falls back to an empty family).
+    try {
+    const relatedRows = this.databases.vocabulary
+      .prepare(
+        `SELECT
+           m.entry_id, m.segments_json, e.lemma,
+           COALESCE(
+             (SELECT s.definition_zh FROM word_senses s
+              WHERE s.entry_id = e.id AND s.verification_status IN ('reviewed', 'pending')
+              ORDER BY s.id LIMIT 1),
+             ''
+           ) AS definition_zh,
+           (SELECT w.sentence FROM word_examples w
+            WHERE w.entry_id = e.id AND w.verification_status IN ('reviewed', 'pending')
+            ORDER BY w.id LIMIT 1) AS sentence,
+           (SELECT w.translation_zh FROM word_examples w
+            WHERE w.entry_id = e.id AND w.verification_status IN ('reviewed', 'pending')
+            ORDER BY w.id LIMIT 1) AS translation_zh
+         FROM word_morphology m
+         JOIN word_entries e ON e.id = m.entry_id
+         WHERE m.verification_status IN ('reviewed', 'pending')
+           AND m.entry_id NOT IN (${placeholders})`,
+      )
+      .all(...uniqueWordIds) as Array<{
+      entry_id: string
+      segments_json: string
+      lemma: string
+      definition_zh: string
+      sentence: string | null
+      translation_zh: string | null
+    }>
+
+    const prefixSet = new Set<string>([
+      'ab','ad','aero','ante','anti','astro','auto','bi','bio','circum','co','col',
+      'com','con','contra','cor','counter','cyber','de','dis','eco','ef','em','en',
+      'enter','equi','ex','extra','fore','geo','il','im','in','inter','ir','micro',
+      'mid','mini','mis','mono','multi','non','ob','out','over','para','per','peri',
+      'photo','poly','post','pre','pro','psych','re','semi','sub','super','sup','sur',
+      'sym','syn','tele','therm','trans','tri','ultra','un','under','up','with',
+    ])
+    const suffixSet = new Set<string>([
+      'able','al','ance','ancy','ant','ar','ary','ate','ation','ative','ed','en',
+      'ence','ency','ent','er','ern','es','est','ful','hood','ial','ian','ible','ic',
+      'ical','ify','ing','ion','ious','ise','ish','ism','ist','ity','ive','ization',
+      'ize','less','logy','ly','ment','ness','ology','or','ory','ous','ship','sion',
+      'tion','tude','ure','y',
+    ])
+
+    const rootByEntry = new Map<string, string>()
+    for (const row of relatedRows) {
+      let segments: Array<{ part: string }> = []
+      try {
+        const parsed = JSON.parse(row.segments_json) as unknown
+        if (Array.isArray(parsed)) {
+          segments = (parsed as Array<{ part: string }>).filter(
+            (segment) => typeof segment?.part === 'string',
+          )
+        }
+      } catch {
+        segments = []
+      }
+      const rootCandidates = segments
+        .map((segment) => segment.part.toLowerCase())
+        .filter((part) => !prefixSet.has(part) && !suffixSet.has(part))
+      if (rootCandidates.length === 0) continue
+      rootByEntry.set(row.entry_id, rootCandidates.sort((a, b) => b.length - a.length)[0])
+    }
+
+    for (const wordId of uniqueWordIds) {
+      const detail = details.get(wordId)!
+      if (!detail.morphology) continue
+      const ownRoots = detail.morphology.segments
+        .map((segment) => segment.part.toLowerCase())
+        .filter((part) => !prefixSet.has(part) && !suffixSet.has(part))
+      if (ownRoots.length === 0) continue
+      const ownRoot = ownRoots.sort((a, b) => b.length - a.length)[0]
+      const candidates = new Map<string, (typeof relatedRows)[number]>()
+      for (const row of relatedRows) {
+        const otherRoot = rootByEntry.get(row.entry_id)
+        if (otherRoot && otherRoot === ownRoot) {
+          candidates.set(row.entry_id, row)
         }
       }
+      detail.relatedWords = [...candidates.values()].slice(0, 8).map((row) => ({
+        lemma: row.lemma,
+        definitionZh: row.definition_zh,
+        sentence: row.sentence,
+        translationZh: row.translation_zh,
+      }))
+    }
+    } catch {
+      // word_morphology missing: leave relatedWords empty
     }
 
     return details

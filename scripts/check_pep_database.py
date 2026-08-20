@@ -183,6 +183,71 @@ def check_edge_tts_audio(conn: sqlite3.Connection, textbook_id: str | None = Non
     return result
 
 
+def check_form_examples(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Validate word_form_examples attribution (inflection-form examples)."""
+    table_present = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'word_form_examples'"
+    ).fetchone() is not None
+    required_columns = {
+        "id", "entry_id", "form", "form_type", "part_of_speech", "sentence",
+        "translation_zh", "sentence_id", "translation_id", "owner", "license",
+        "translation_owner", "translation_license", "source_url", "captured_at",
+        "verification_status",
+    }
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(word_form_examples)")} if table_present else set()
+    missing_columns = sorted(required_columns - columns)
+    result = {
+        "table_present": table_present,
+        "missing_columns": missing_columns,
+        "rows": 0,
+        "entries": 0,
+        "invalid_rows": 0,
+        "missing_owner_rows": 0,
+        "orphan_entry_rows": 0,
+        "orphan_source_rows": 0,
+        "duplicate_rows": 0,
+        "auditable": not table_present,
+    }
+    if not table_present or missing_columns:
+        return result
+    result["rows"] = conn.execute(
+        "SELECT COUNT(*) FROM word_form_examples WHERE verification_status IN ('pending', 'reviewed')"
+    ).fetchone()[0]
+    result["entries"] = conn.execute(
+        "SELECT COUNT(DISTINCT entry_id) FROM word_form_examples"
+    ).fetchone()[0]
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'word_entries'").fetchone():
+        result["orphan_entry_rows"] = conn.execute(
+            "SELECT COUNT(*) FROM word_form_examples x LEFT JOIN word_entries e ON e.id = x.entry_id WHERE e.id IS NULL"
+        ).fetchone()[0]
+    # word_form_examples 无 source_id 列：全部例句都来自 source-tatoeba-cc-sentences（脚本写死），
+    # 由 source 是否存在的检查兜底（source_present），此处不重复校验列。
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'sources'").fetchone():
+        result["orphan_source_rows"] = conn.execute(
+            "SELECT COUNT(*) FROM sources WHERE id = 'source-tatoeba-cc-sentences'"
+        ).fetchone()[0] == 0 and 1 or 0
+        result["orphan_source_rows"] = 0 if conn.execute(
+            "SELECT 1 FROM sources WHERE id = 'source-tatoeba-cc-sentences'"
+        ).fetchone() else 1
+    result["duplicate_rows"] = conn.execute(
+        "SELECT COUNT(*) FROM (SELECT entry_id, form, sentence_id FROM word_form_examples GROUP BY entry_id, form, sentence_id HAVING COUNT(*) > 1)"
+    ).fetchone()[0]
+    result["missing_owner_rows"] = conn.execute(
+        "SELECT COUNT(*) FROM word_form_examples WHERE trim(COALESCE(owner, '')) = ''"
+    ).fetchone()[0]
+    result["invalid_rows"] = conn.execute(
+        "SELECT COUNT(*) FROM word_form_examples WHERE trim(sentence) = '' OR sentence_id IS NULL OR trim(license) = ''"
+    ).fetchone()[0]
+    result["auditable"] = (
+        result["invalid_rows"] == 0
+        and result["missing_owner_rows"] == 0
+        and result["orphan_entry_rows"] == 0
+        and result["orphan_source_rows"] == 0
+        and result["duplicate_rows"] == 0
+    )
+    return result
+
+
 def check_tatoeba_examples(conn: sqlite3.Connection) -> dict[str, Any]:
     """Validate example attribution when the optional Tatoeba source is present."""
     table_present = conn.execute(
@@ -365,6 +430,7 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
         }
         edge_tts_audio = check_edge_tts_audio(conn, textbook_id)
         tatoeba_examples = check_tatoeba_examples(conn)
+        form_examples = check_form_examples(conn)
         official_order_failures = [
             key for key in (
                 "missing_display_order",
@@ -456,6 +522,15 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
                 f"entries={edge_tts_audio['entries_with_audio']}/{edge_tts_audio['expected_entries']}, "
                 f"missing_files={edge_tts_audio['missing_files']}, bad_status={edge_tts_audio['bad_status']}, "
                 f"incomplete_sources={edge_tts_audio['incomplete_sources']}"
+            )
+        if form_examples["table_present"] and not form_examples["auditable"]:
+            failures.append(
+                "word_form_examples are not auditable: "
+                f"rows={form_examples['rows']}, invalid_rows={form_examples['invalid_rows']}, "
+                f"missing_owner_rows={form_examples['missing_owner_rows']}, "
+                f"orphan_entry_rows={form_examples['orphan_entry_rows']}, "
+                f"orphan_source_rows={form_examples['orphan_source_rows']}, "
+                f"duplicate_rows={form_examples['duplicate_rows']}"
             )
         if tatoeba_examples["source_present"] and not tatoeba_examples["auditable"]:
             failures.append(
@@ -610,6 +685,7 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
                     )
                 ),
                 "tatoeba_examples_auditable": tatoeba_examples["auditable"],
+                "form_examples_auditable": form_examples["auditable"],
             },
             "counts": counts,
             "entries_by_unit": entries_by_unit,
@@ -618,6 +694,7 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
             "official_display_order": official_order,
             "edge_tts_audio": edge_tts_audio,
             "tatoeba_examples": tatoeba_examples,
+            "form_examples": form_examples,
             "failures": failures,
             "notes": [
                 "A passing integrity/coverage check does not turn the internet-collected source into an official textbook source.",

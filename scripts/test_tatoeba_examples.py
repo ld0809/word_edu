@@ -392,5 +392,83 @@ class TargetedCaptureTests(unittest.TestCase):
             self.assertEqual(snapshot["capture"]["targeted_entry_ids"], ["entry-b"])
 
 
+class FormExampleCaptureTests(unittest.TestCase):
+    def test_noise_form_detection(self) -> None:
+        from scripts.capture_form_examples import is_noise_form
+
+        # generated noise: ed/ing + er/est
+        self.assertTrue(is_noise_form("addicteder", "adj", "comparative"))
+        self.assertTrue(is_noise_form("advancedest", "adj", "superlative"))
+        self.assertTrue(is_noise_form("alarminger", "adj", "comparative"))
+        # polysyllabic adjective comparative/superlative mistakes
+        self.assertTrue(is_noise_form("abnormaler", "adj", "comparative"))
+        self.assertTrue(is_noise_form("abstractest", "adj", "superlative"))
+        # legitimate forms are kept
+        self.assertFalse(is_noise_form("challenged", "v", "past_tense"))
+        self.assertFalse(is_noise_form("adventures", "n", "plural"))
+        self.assertFalse(is_noise_form("attracted", "v", "past_tense"))
+        self.assertFalse(is_noise_form("better", "adj", "comparative"))
+
+    def test_collect_forms_skips_noise_and_lemma(self) -> None:
+        from scripts.capture_form_examples import collect_forms
+
+        import tempfile
+        tmp = tempfile.NamedTemporaryFile(suffix=".sqlite", delete=False)
+        tmp.close()
+        path = Path(tmp.name)
+        conn = sqlite3.connect(path)
+        conn.executescript(
+            """
+            CREATE TABLE word_entries (
+              id TEXT PRIMARY KEY,
+              textbook_id TEXT NOT NULL,
+              unit_id TEXT NOT NULL,
+              lemma TEXT NOT NULL,
+              normalized_lemma TEXT NOT NULL,
+              verification_status TEXT NOT NULL,
+              image_url TEXT,
+              source_id TEXT NOT NULL,
+              display_order INTEGER NOT NULL
+            );
+            CREATE TABLE form_enrichments (
+              id INTEGER PRIMARY KEY,
+              entry_id TEXT NOT NULL,
+              source_id TEXT NOT NULL,
+              part_of_speech TEXT NOT NULL,
+              form_type TEXT NOT NULL,
+              form TEXT NOT NULL,
+              status TEXT NOT NULL,
+              review_status TEXT NOT NULL,
+              reason TEXT NOT NULL
+            );
+            """
+        )
+        conn.execute(
+            "INSERT INTO word_entries VALUES ('w1','b1','u1','challenge','challenge','pending',NULL,'s1',1)"
+        )
+        conn.execute(
+            "INSERT INTO word_entries VALUES ('w2','b1','u1','abnormal','abnormal','pending',NULL,'s1',2)"
+        )
+        for form_type, form, pos in [
+            ("past_tense", "challenged", "v"),
+            ("plural", "challenges", "n"),
+            ("comparative", "abnormaler", "adj"),
+        ]:
+            conn.execute(
+                "INSERT INTO form_enrichments (entry_id, source_id, part_of_speech, form_type, form, status, review_status, reason) VALUES (?, 's1', ?, ?, ?, 'done', 'pending', 'gen')",
+                ("w1" if form_type != "comparative" else "w2", pos, form_type, form),
+            )
+        conn.commit()
+        conn.close()
+
+        forms = collect_forms(path)
+        got = {(entry_id, form) for form, _pos, _ftype, entry_id in forms}
+        self.assertIn(("w1", "challenged"), got)
+        self.assertIn(("w1", "challenges"), got)
+        # abnormaler is noise -> excluded
+        self.assertNotIn(("w2", "abnormaler"), got)
+        path.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     unittest.main()

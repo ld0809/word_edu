@@ -112,7 +112,24 @@ describe('learning API', () => {
       imageUrl: '/images/network/word-1.jpg',
       imageAlt: '学习单词 word-1 的插图',
       lastLearnedAt: null,
+      formExamples: [],
+      relatedWords: [],
     })
+    // aid 词有 morphology 与词形例句 -> 返回非空
+    const aidItem = firstSession.body.items.find(
+      (item: { word: { lemma: string } }) => item.word.lemma === 'aid',
+    )
+    if (aidItem) {
+      expect(aidItem.word.formExamples).toEqual([
+        expect.objectContaining({
+          form: 'aided',
+          formType: 'past_tense',
+          sentence: 'He aided the rescue effort.',
+          translationZh: '他帮助了救援工作。',
+        }),
+      ])
+      expect(aidItem.word.morphology).not.toBeNull()
+    }
     expect(firstSession.body.items[0].word.audioUrl).toContain('/api/audio/')
 
     const resumed = await agent.get('/api/learning/session').expect(200)
@@ -761,6 +778,31 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
       form TEXT NOT NULL,
       review_status TEXT NOT NULL
     );
+    CREATE TABLE word_morphology (
+      id INTEGER PRIMARY KEY,
+      entry_id TEXT NOT NULL,
+      segments_json TEXT NOT NULL,
+      gloss_zh TEXT,
+      verification_status TEXT NOT NULL
+    );
+    CREATE TABLE word_form_examples (
+      id INTEGER PRIMARY KEY,
+      entry_id TEXT NOT NULL,
+      form TEXT NOT NULL,
+      form_type TEXT NOT NULL,
+      part_of_speech TEXT,
+      sentence TEXT NOT NULL,
+      translation_zh TEXT,
+      sentence_id INTEGER NOT NULL,
+      translation_id INTEGER,
+      owner TEXT,
+      license TEXT NOT NULL,
+      translation_owner TEXT,
+      translation_license TEXT,
+      source_url TEXT NOT NULL,
+      captured_at TEXT NOT NULL,
+      verification_status TEXT NOT NULL
+    );
     INSERT INTO units VALUES ('unit-a', 'u1', 'Unit One', 1), ('unit-b', 'u2', 'Unit Two', 2);
     INSERT INTO sources VALUES ('source-tatoeba-cc-sentences', 'Tatoeba');
   `)
@@ -780,7 +822,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
     insertPronunciation.run(index, id, 'US', `/${id}/`)
     insertAudio.run(index, id, null, audioPath, 'downloaded_pending')
   }
-  insertWord.run('aid-entry', 'pep-2019-b1', 'unit-a', 'aid', 13)
+  insertWord.run('aid-entry', 'pep-2019-b1', 'unit-a', 'aid', 5)
   insertSense.run(263, 'aid-entry', 'n.', '援助；帮助；救援物资')
   insertSense.run(264, 'aid-entry', 'vi. & vt.', '（formal）帮助；援助')
   insertPronunciation.run(263, 'aid-entry', 'US', '/eɪd/')
@@ -812,6 +854,40 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
   insertForm.run(2, 'aid-entry', 'past_participle', 'aided', 'pending')
   insertForm.run(3, 'aid-entry', 'present_participle', 'aiding', 'pending')
   insertForm.run(4, 'aid-entry', 'third_person_singular', 'aids', 'pending')
+  database.prepare(
+    'INSERT INTO word_morphology (entry_id, segments_json, gloss_zh, verification_status) VALUES (?, ?, ?, ?)',
+  ).run(
+    'aid-entry',
+    JSON.stringify([
+      { part: 'a', glossZh: '' },
+      { part: 'id', glossZh: '' },
+    ]),
+    'a(去)＋id(看)',
+    'pending',
+  )
+  database.prepare(
+    `INSERT INTO word_form_examples
+      (entry_id, form, form_type, part_of_speech, sentence, translation_zh,
+       sentence_id, translation_id, owner, license, translation_owner,
+       translation_license, source_url, captured_at, verification_status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).run(
+    'aid-entry',
+    'aided',
+    'past_tense',
+    'v.',
+    'He aided the rescue effort.',
+    '他帮助了救援工作。',
+    555001,
+    555002,
+    'form-owner',
+    'CC BY 2.0 FR',
+    'trans-owner',
+    'CC BY 2.0 FR',
+    'https://tatoeba.org/en/sentences/show/555001',
+    '2026-08-09T09:00:00Z',
+    'pending',
+  )
   writeFileSync(join(workspaceRoot, 'outside.mp3'), Buffer.from('ID3outside'))
   symlinkSync('../../outside.mp3', join(audioDirectory, 'escape.mp3'))
   insertWord.run('escape-word', 'pep-2019-b1', 'unit-b', 'escape', 1)

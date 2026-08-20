@@ -66,6 +66,33 @@ const session = {
         audioUrl: '/api/audio/challenge.mp3',
         imageUrl: '/images/challenge-climbing.jpg',
         imageAlt: '学习单词 challenge 的插图',
+        formExamples: [
+          {
+            form: 'challenged',
+            formType: 'past_tense',
+            partOfSpeech: 'v.',
+            sentence: 'Being challenged in life is inevitable.',
+            translationZh: '生活中受到挑战是不可避免的。',
+            source: {
+              provider: 'Tatoeba',
+              sentenceId: 2001,
+              translationId: 2002,
+              owner: 'form-owner',
+              license: 'CC BY 2.0 FR',
+              translationOwner: 'trans-owner',
+              translationLicense: 'CC BY 2.0 FR',
+              url: 'https://tatoeba.org/en/sentences/show/2001',
+            },
+          },
+        ],
+        relatedWords: [
+          {
+            lemma: 'challenger',
+            definitionZh: '挑战者',
+            sentence: 'The challenger stood ready.',
+            translationZh: '挑战者准备就绪。',
+          },
+        ],
       },
     },
     {
@@ -84,6 +111,8 @@ const session = {
         audioUrl: null,
         imageUrl: '/images/words/pep-2019-b1-welcome-campus.svg',
         imageAlt: '学习单词 campus 的插图',
+        formExamples: [],
+        relatedWords: [],
       },
     },
   ],
@@ -323,14 +352,15 @@ describe('learning MVP routes', () => {
       ),
     ).toBeVisible()
     expect(screen.getByText('学习一门语言是一项值得付出的挑战。')).toBeVisible()
-    expect(screen.getByRole('link', { name: '来源：Tatoeba' })).toBeVisible()
+    expect(screen.getAllByRole('link', { name: '来源：Tatoeba' }).length).toBeGreaterThan(0)
     expect(screen.queryByText(/CC BY 2\.0 FR/)).not.toBeInTheDocument()
     // 词卡不再展示网络插图（图片管线保留）
     expect(
       screen.queryByRole('img', { name: '学习单词 challenge 的插图' }),
     ).not.toBeInTheDocument()
     expect(screen.getByText('过去式')).toBeVisible()
-    expect(screen.getAllByText('challenged')).toHaveLength(2)
+    // 过去式/过去分词两个词形 + 词形例句高亮拆分
+    expect(screen.getAllByText('challenged').length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText('词形参考，待复核')).toBeVisible()
     await user.click(screen.getByRole('button', { name: '下一个单词' }))
 
@@ -551,5 +581,38 @@ describe('learning MVP routes', () => {
     expect(await screen.findByRole('heading', { name: '登录' })).toBeVisible()
     expect(window.location.pathname).toBe('/login')
     expect(screen.queryByText(/private\/session\.sqlite/)).not.toBeInTheDocument()
+  })
+
+  it('shows inflection-form examples and same-root related words', async () => {
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
+      const path = pathOf(input)
+      if (path === '/api/auth/me') return jsonResponse(200, { user: highSchoolUser })
+      if (path === '/api/learning/session') return jsonResponse(200, session)
+      return jsonResponse(404)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderAt('/learn')
+    await screen.findByRole('heading', { name: 'challenge' })
+
+    // 词形变化区中，challenged 显示其专属例句
+    const formsHeading = screen.getByRole('heading', { name: '词形变化' })
+    const formsSection = formsHeading.closest('section')!
+    expect(
+      within(formsSection).getAllByText((_, element) =>
+        element?.textContent === 'Being challenged in life is inevitable.',
+      ).length,
+    ).toBeGreaterThan(0)
+
+    // 同根词区展示 challenger 及例句
+    const relatedHeading = screen.getByRole('heading', { name: '同根词' })
+    const relatedSection = relatedHeading.closest('section')!
+    expect(within(relatedSection).getAllByText('challenger').length).toBeGreaterThan(0)
+    expect(within(relatedSection).getByText('挑战者')).toBeVisible()
+    expect(
+      within(relatedSection).getAllByText((_, element) =>
+        element?.textContent === 'The challenger stood ready.',
+      ).length,
+    ).toBeGreaterThan(0)
   })
 })

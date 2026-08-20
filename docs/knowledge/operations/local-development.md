@@ -31,6 +31,7 @@ npm run db:images:check
 npm run db:images:network
 npm run db:images:network:check
 npm run db:memory-aids
+npm run db:form-examples
 npm run db:feedback
 npm run db:check
 ```

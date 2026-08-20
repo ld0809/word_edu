@@ -247,9 +247,6 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
       ) : (
         <div className="definition-area revealed">
           <div className="word-details">
-            {word.morphology && <MorphologySection morphology={word.morphology} />}
-            {word.mnemonic && <MnemonicSection mnemonic={word.mnemonic} />}
-
             <section className="sense-section" aria-labelledby="definition-heading">
               <h2 id="definition-heading">释义</h2>
               {word.senses.length > 0 ? (
@@ -287,6 +284,9 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
               )}
             </section>
 
+            {word.morphology && <MorphologySection morphology={word.morphology} />}
+            {word.mnemonic && <MnemonicSection mnemonic={word.mnemonic} />}
+
             {word.examples.some((example) => example.senseId === null) && (
               <section className="detail-section" aria-labelledby="example-heading">
                 <h2 id="example-heading">例句</h2>
@@ -315,6 +315,32 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
                         <dd>
                           <span lang="en">{forms.map((form) => form.value).join(' / ')}</span>
                         </dd>
+                        {forms.flatMap((form) => {
+                          const formExamples = word.formExamples.filter(
+                            (example) => example.form.toLowerCase() === form.value.toLowerCase(),
+                          )
+                          if (formExamples.length === 0) return []
+                          return formExamples.map((example) => (
+                            <dd className="form-example" key={example.source.sentenceId}>
+                              <p lang="en">
+                                <HighlightedSentence
+                                  sentence={example.sentence}
+                                  highlight={form.value}
+                                />
+                              </p>
+                              {example.translationZh && <p>{example.translationZh}</p>}
+                              <cite>
+                                <a
+                                  href={example.source.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  来源：Tatoeba
+                                </a>
+                              </cite>
+                            </dd>
+                          ))
+                        })}
                       </div>,
                     ]
                   })}
@@ -323,6 +349,37 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
                 <p className="details-empty">暂无词形变化</p>
               )}
             </section>
+
+            {word.relatedWords.length > 0 && (
+              <section className="detail-section" aria-labelledby="related-heading">
+                <div className="detail-heading-row">
+                  <h2 id="related-heading">同根词</h2>
+                </div>
+                <ul className="related-list">
+                  {word.relatedWords.map((related) => (
+                    <li key={related.lemma} className="related-item">
+                      <div className="related-head">
+                        <span lang="en" className="related-lemma">
+                          {related.lemma}
+                        </span>
+                        <span className="related-definition">{related.definitionZh}</span>
+                      </div>
+                      {related.sentence && (
+                        <div className="related-example">
+                          <p lang="en">
+                            <HighlightedSentence
+                              sentence={related.sentence}
+                              highlight={related.lemma}
+                            />
+                          </p>
+                          {related.translationZh && <p>{related.translationZh}</p>}
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         </div>
       )}

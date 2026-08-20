@@ -818,6 +818,89 @@ input:focus-visible,
   font-weight: 500;
 }
 
+.form-item dd.form-example {
+  display: block;
+  margin-top: 8px;
+  color: #34433b;
+  font-family: Inter, ui-sans-serif, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  border-left: 2px solid #dde6e1;
+  padding-left: 10px;
+}
+
+.form-item dd.form-example p {
+  margin: 0 0 2px;
+}
+
+.form-item dd.form-example p + p {
+  color: #5d6962;
+}
+
+.form-item dd.form-example cite {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.form-item dd.form-example cite a {
+  color: #176b4a;
+  text-decoration: none;
+}
+
+.related-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related-item {
+  padding: 10px 12px;
+  border: 1px solid #e7ebe9;
+  border-radius: 10px;
+  background: #fafbfa;
+}
+
+.related-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.related-lemma {
+  color: #176b4a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.related-definition {
+  color: #5d6962;
+  font-size: 13px;
+}
+
+.related-example {
+  margin-top: 6px;
+  border-left: 2px solid #dde6e1;
+  padding-left: 10px;
+}
+
+.related-example p {
+  margin: 0 0 2px;
+  color: #34433b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.related-example p + p {
+  color: #5d6962;
+}
+
 .details-empty {
   margin: 0;
   color: #7a837e;

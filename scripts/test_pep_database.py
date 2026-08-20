@@ -6,7 +6,7 @@ from __future__ import annotations
 import sqlite3
 import unittest
 
-from scripts.check_pep_database import check_official_display_order, check_tatoeba_examples
+from scripts.check_pep_database import check_form_examples, check_official_display_order, check_tatoeba_examples
 
 
 def connection_with_entries(entries: list[tuple[str, str, str, int | None]]) -> sqlite3.Connection:
@@ -199,6 +199,83 @@ class TatoebaExampleCheckTests(unittest.TestCase):
             [("a", "u1", "alpha", None)]
         )
         self.assertEqual(check_official_display_order(conn)["missing_display_order"], 1)
+        conn.close()
+
+
+class FormExamplesCheckTests(unittest.TestCase):
+    def test_form_examples_auditable(self) -> None:
+        conn = sqlite3.connect(":memory:")
+        conn.executescript(
+            """
+            CREATE TABLE sources (
+              id TEXT PRIMARY KEY, provider TEXT, license_status TEXT,
+              verification_status TEXT, sha256 TEXT
+            );
+            CREATE TABLE word_entries (
+              id TEXT PRIMARY KEY, textbook_id TEXT NOT NULL, unit_id TEXT NOT NULL,
+              lemma TEXT NOT NULL, display_order INTEGER
+            );
+            CREATE TABLE word_form_examples (
+              id INTEGER PRIMARY KEY, entry_id TEXT, form TEXT, form_type TEXT,
+              part_of_speech TEXT, sentence TEXT, translation_zh TEXT,
+              sentence_id INTEGER, translation_id INTEGER, owner TEXT, license TEXT,
+              translation_owner TEXT, translation_license TEXT, source_url TEXT,
+              captured_at TEXT, verification_status TEXT
+            );
+            INSERT INTO sources VALUES (
+              'source-tatoeba-cc-sentences', 'Tatoeba', 'provided', 'pending',
+              'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+            );
+            INSERT INTO word_entries VALUES ('aid', 'pep-2019-b1', 'unit-a', 'aid', 1);
+            INSERT INTO word_form_examples VALUES (
+              1, 'aid', 'aided', 'past_tense', 'v.',
+              'He aided the rescue effort.', '他帮助了救援工作。', 555001, 555002,
+              'form-owner', 'CC BY 2.0 FR', 'trans-owner', 'CC BY 2.0 FR',
+              'https://tatoeba.org/en/sentences/show/555001', '2026-08-09T09:00:00Z', 'pending'
+            );
+            """
+        )
+        result = check_form_examples(conn)
+        self.assertTrue(result["table_present"])
+        self.assertTrue(result["auditable"])
+        self.assertEqual(result["rows"], 1)
+        self.assertEqual(result["entries"], 1)
+        conn.close()
+
+    def test_form_examples_missing_owner_fails(self) -> None:
+        conn = sqlite3.connect(":memory:")
+        conn.executescript(
+            """
+            CREATE TABLE sources (
+              id TEXT PRIMARY KEY, provider TEXT, license_status TEXT,
+              verification_status TEXT, sha256 TEXT
+            );
+            CREATE TABLE word_entries (
+              id TEXT PRIMARY KEY, textbook_id TEXT NOT NULL, unit_id TEXT NOT NULL,
+              lemma TEXT NOT NULL, display_order INTEGER
+            );
+            CREATE TABLE word_form_examples (
+              id INTEGER PRIMARY KEY, entry_id TEXT, form TEXT, form_type TEXT,
+              part_of_speech TEXT, sentence TEXT, translation_zh TEXT,
+              sentence_id INTEGER, translation_id INTEGER, owner TEXT, license TEXT,
+              translation_owner TEXT, translation_license TEXT, source_url TEXT,
+              captured_at TEXT, verification_status TEXT
+            );
+            INSERT INTO sources VALUES (
+              'source-tatoeba-cc-sentences', 'Tatoeba', 'provided', 'pending',
+              'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+            );
+            INSERT INTO word_entries VALUES ('aid', 'pep-2019-b1', 'unit-a', 'aid', 1);
+            INSERT INTO word_form_examples VALUES (
+              1, 'aid', 'aided', 'past_tense', 'v.', 'Aid me.', '帮助我。', 1, 2,
+              NULL, 'CC0 1.0', NULL, NULL,
+              'https://tatoeba.org/en/sentences/show/1', '2026-08-09T08:00:00Z', 'pending'
+            );
+            """
+        )
+        result = check_form_examples(conn)
+        self.assertFalse(result["auditable"])
+        self.assertEqual(result["missing_owner_rows"], 1)
         conn.close()
 
 
