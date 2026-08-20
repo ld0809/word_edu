@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-19T03:46:22Z",
+  "generated_at": "2026-08-20T02:25:41Z",
   "database": "db/pep_senior_high_english.sqlite",
   "textbook_id": null,
   "status": "pass",
@@ -32,7 +32,7 @@
     "pronunciations": 2214,
     "audio_enrichments": 2636,
     "rejections": 62,
-    "examples": 1978
+    "examples": 1984
   },
   "entries_by_unit": {
     "Welcome Unit": 54,
@@ -97,10 +97,10 @@
     "missing_columns": [],
     "source_present": true,
     "source_valid": true,
-    "rows": 1978,
-    "entries": 1978,
+    "rows": 1984,
+    "entries": 1984,
     "total_entries": 2612,
-    "coverage_percent": 75.73,
+    "coverage_percent": 75.96,
     "invalid_rows": 0,
     "missing_owner_rows": 0,
     "missing_translation_owner_rows": 0,
@@ -108,7 +108,7 @@
     "orphan_sense_rows": 0,
     "orphan_source_rows": 0,
     "duplicate_rows": 0,
-    "null_sense_rows": 1978,
+    "null_sense_rows": 1984,
     "auditable": true
   },
   "failures": [],

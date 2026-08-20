@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-08-16T05:26:28Z",
-  "status": "review",
+  "generated_at": "2026-08-20T02:24:08Z",
+  "status": "pass",
   "source": {
     "id": "source-tatoeba-cc-sentences",
     "provider": "Tatoeba",
     "snapshot": "/Volumes/external/code/gaozhong_english/data/raw/pep-tatoeba-examples.json",
-    "sha256": "023a4c10fb7cfcbace296fbd29275e639412926c04c6690a64a99a6d8ccb2a10",
+    "sha256": "90489561ca970eec745b2199bce94d28b6be6c666dac58b5f532b692817538ff",
     "verification_status": "pending"
   },
   "counts": {
-    "matched": 1978,
-    "unmatched": 625,
-    "imported": 1978
+    "matched": 1984,
+    "unmatched": 628,
+    "imported": 1984
   },
   "stale_pending_rows_deleted": 0,
-  "coverage_percent": 75.73,
+  "coverage_percent": 75.96,
   "unmatched_lemmas": [
     "be attracted to",
     "extra-curricular",
@@ -403,6 +403,7 @@
     "St Lawrence River",
     "take sb’s breath away",
     "Toronto",
+    "Winnipeg",
     "blister",
     "choke",
     "diner",
@@ -512,6 +513,7 @@
     "be made up of",
     "billy goat",
     "bull",
+    "cherry blossom",
     "cinquain",
     "correspondence",
     "dewdrop",
@@ -568,6 +570,7 @@
     "Edmonds",
     "entitle",
     "Felicity",
+    "geothermal park",
     "getaway",
     "geyser",
     "hatch",
@@ -642,17 +645,7 @@
     "supervise",
     "The Communist Manifesto"
   ],
-  "errors": [
-    "Vancouver",
-    "Winnipeg",
-    "butterfly",
-    "cherry",
-    "cherry blossom",
-    "freedom",
-    "frequency",
-    "frog",
-    "geothermal park"
-  ],
+  "errors": [],
   "recovered_errors": [
     {
       "entry_id": "pep-2019-b1-unit-3-push-up",

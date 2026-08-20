@@ -192,11 +192,12 @@
       "title": "Tatoeba English sentences with direct Mandarin translations",
       "url": "https://api.tatoeba.org/v1/sentences",
       "source_file": "data/raw/pep-tatoeba-examples.json",
-      "sha256": "023a4c10fb7cfcbace296fbd29275e639412926c04c6690a64a99a6d8ccb2a10",
+      "sha256": "90489561ca970eec745b2199bce94d28b6be6c666dac58b5f532b692817538ff",
       "license": "Mixed per-sentence Creative Commons licenses",
       "license_status": "provided",
       "verification_status": "pending",
-      "note": "Captured with lang=eng, trans:lang=cmn, trans:is_direct=yes, is_unapproved=no, trans:is_unapproved=no, showtrans=matching, limit=100, and sort=relevance. Each selected row preserves sentence and translation IDs, owners, and licenses. Selection requires an exact whole-word or normalized literal-phrase match and an English sentence no longer than 160 characters. No credentials, cookies, or tokens were stored."
+      "note": "Captured with lang=eng, trans:lang=cmn, trans:is_direct=yes, is_unapproved=no, trans:is_unapproved=no, showtrans=matching, limit=100, and sort=relevance. Each selected row preserves sentence and translation IDs, owners, and licenses. Selection requires an exact whole-word or normalized literal-phrase match and an English sentence no longer than 160 characters. No credentials, cookies, or tokens were stored.",
+      "retrieved_at": "2026-08-20"
     },
     {
       "id": "source-edge-tts",

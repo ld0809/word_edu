@@ -5,12 +5,12 @@
 
 - 主词库是 [`db/pep_senior_high_english.sqlite`](../../../db/pep_senior_high_english.sqlite)，学习 API 以只读连接消费它；学习状态另存于 [`db/learning_app.sqlite`](../../../db/learning_app.sqlite)。
 - 初始导入由 [`scripts/import_pep_vocabulary.py`](../../../scripts/import_pep_vocabulary.py) 完成，官方附录和 IPA/候选词形由 [`scripts/enrich_pep_official.py`](../../../scripts/enrich_pep_official.py) 补充。
-- 构词拆解与中文助记由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成并写入 `word_morphology`/`word_mnemonics` 表：`CURATED_SEEDS` 人工种子标记 `reviewed`，内置词根词缀词库（`PREFIXES`/`SUFFIXES`/`ROOTS`）自动拆分标记 `pending`；自动行只在无既有行时写入，绝不覆盖人工行。拆分质量门槛是“词根被识别且至少一个词缀被识别”，把 `really`/`happy` 这类噪音拆解挡在 pending 层之外。
+- 构词拆解与中文助记由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成并写入 `word_morphology`/`word_mnemonics` 表：`CURATED_SEEDS` 人工种子标记 `reviewed`，内置词根词缀词库（`PREFIXES`/`SUFFIXES`/`ROOTS`/`ROOT_VARIANTS`）自动拆分标记 `pending`；自动行只在无既有行时写入，绝不覆盖人工行。拆分器先试整词作词根、再遍历全部后缀候选并按“整词词根 > 前缀剥离、词根更长、段数更多”择优，因此 `coverage → cover+age`、`version → vers+ion`、`recover → re+cover` 而不是 `co+ver+age`/`ver+sion`/`re+co+ver`；`NO_SPLIT_LEMMAS` 把 `average`/`former` 等无透明词根拆解的词挡在 auto 层之外（由 curated 种子覆盖）。质量门槛是“词根被识别且至少一个词缀被识别”，把 `happy`/`slowly` 这类噪音拆解挡在 pending 层之外。
 - 例句由 [`scripts/capture_tatoeba_examples.py`](../../../scripts/capture_tatoeba_examples.py) 捕获和导入；音频生成由 [`scripts/generate_edge_tts_audio.py`](../../../scripts/generate_edge_tts_audio.py) 完成。
 - 逐词图片由 [`scripts/capture_word_images.mjs`](../../../scripts/capture_word_images.mjs) 通过 Wikimedia Commons、Bing 图片搜索和 Flickr/LoremFlickr 检索并缓存到 `frontend/public/images/network/`：优先多候选打分（标题/标签重合、许可元数据、来源可信度），LoremFlickr 仅作低优先级兜底；词条到本地 URL 的映射和来源信息位于 [`data/word-image-manifest.json`](../../../data/word-image-manifest.json)。API 只返回本地缓存 URL，不在学习时向第三方图片站发请求。
 - [`scripts/generate_word_illustrations.mjs`](../../../scripts/generate_word_illustrations.mjs) 仍生成全量按词条 ID 命名的 SVG，作为清单缺失、缓存文件无效或图片加载失败时的稳定回退。`npm run db:images:check` 检查 SVG 覆盖率，`npm run db:images:network:check` 严格检查每个词条的网络缓存、路径、位图签名、来源字段和词条 ID。
 - 人工语义样本的唯一来源是 [`data/semantic-image-samples.json`](../../../data/semantic-image-samples.json)：当前覆盖全部七册 1875 个代表词（必修一 30、必修二 266、必修三 321、选必一 334、选必二 327、选必三 311、选必四 286），除场景和图标定义外还维护精确的 `searchQuery`，供网络检索优先使用。生成器继续检查词条 ID、图标名和重复映射；网络采集器只把带可追溯来源页的位图结果写入清单，并把尚未回读的作者和许可明确标为待审核。
-- 当前数据库基线（见 [`reports/pep-db-check.json`](../../../reports/pep-db-check.json)）：全部七册 2612 个词条、2950 个释义、2613 个基础词形、2214 条官方发音、2636 条音频富化、1978 条 Tatoeba 例句，例句覆盖率 75.73%；仍有 634 个词未匹配例句。单册基线见各册 `reports/pep-b{1..3}-db-check.json`、`reports/pep-x{1..4}-db-check.json`。
+- 当前数据库基线（见 [`reports/pep-db-check.json`](../../../reports/pep-db-check.json)）：全部七册 2612 个词条、2950 个释义、2613 个基础词形、2214 条官方发音、2636 条音频富化、1984 条 Tatoeba 例句，例句覆盖率 75.96%；仍有 628 个词未匹配例句。单册基线见各册 `reports/pep-b{1..3}-db-check.json`、`reports/pep-x{1..4}-db-check.json`。
 
 ## API
 

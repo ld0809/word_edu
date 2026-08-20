@@ -70,6 +70,28 @@ PREFIXES: dict[str, str] = {
     "fore": "在前；预先",
     "post": "之后",
     "down": "向下",
+    "circum": "环绕；周围",
+    "contra": "相反；对立",
+    "enter": "在…之间；进入",
+    "aero": "空气；航空",
+    "astro": "星；太空",
+    "auto": "自己；自动",
+    "bio": "生命；生物",
+    "cyber": "网络；数字",
+    "eco": "生态；环境",
+    "equi": "相等；相同",
+    "geo": "地球；土地",
+    "micro": "微小",
+    "mono": "单一",
+    "para": "旁边；辅助",
+    "photo": "光；照片",
+    "poly": "多",
+    "psych": "心理；精神",
+    "semi": "半",
+    "sym": "相同；一起",
+    "syn": "相同；一起",
+    "tele": "远",
+    "therm": "热",
     "con": "共同；一起",
     "com": "共同；一起",
     "cor": "共同；一起",
@@ -110,8 +132,12 @@ PREFIXES: dict[str, str] = {
 }
 
 SUFFIXES: dict[str, str] = {
+    "isation": "名词后缀：…化",
+    "ization": "名词后缀：…化",
     "ation": "名词后缀：行为/状态",
     "ition": "名词后缀：行为/状态",
+    "ology": "名词后缀：…学",
+    "graphy": "名词后缀：…学/书写法",
     "ance": "名词后缀：性质/状态",
     "ence": "名词后缀：性质/状态",
     "ment": "名词后缀：结果/状态",
@@ -132,6 +158,9 @@ SUFFIXES: dict[str, str] = {
     "ize": "动词后缀：使…化",
     "ise": "动词后缀：使…化",
     "ify": "动词后缀：使…化",
+    "ian": "名词后缀：…的人",
+    "ion": "名词后缀：行为/状态",
+    "ical": "形容词后缀：…的",
     "ate": "动词/形容词后缀",
     "ure": "名词后缀：行为/结果",
     "age": "名词后缀：集合/费用",
@@ -182,6 +211,7 @@ ROOTS: dict[str, str] = {
     "nect": "绑；连接",
     "struct": "建造；结构",
     "tribute": "给予；奉献",
+    "tribut": "给予；奉献",
     "ceive": "拿；取",
     "act": "行动",
     "cycle": "循环；轮",
@@ -305,6 +335,245 @@ ROOTS: dict[str, str] = {
     "voc": "声音；喊",
     "vor": "吃",
     "ced": "走；前进",
+    "arch": "拱；弓",
+    "bio": "生命；生物",
+    "categor": "类别",
+    "cept": "拿；取",
+    "cern": "区分；关心",
+    "chem": "化学",
+    "cis": "切",
+    "class": "等级；类别",
+    "classic": "经典；古典",
+    "cover": "覆盖",
+    "creat": "创造",
+    "critic": "批评；判断",
+    "dic": "说；宣称",
+    "dign": "尊严",
+    "dit": "给；说",
+    "domin": "统治",
+    "don": "给予",
+    "dramat": "戏剧",
+    "dur": "持续",
+    "eco": "生态；环境",
+    "educ": "教育",
+    "electr": "电",
+    "emper": "统治",
+    "empir": "帝国",
+    "energ": "能量",
+    "equip": "装备",
+    "erg": "工作；能量",
+    "err": "错误",
+    "essent": "本质",
+    "estim": "估价",
+    "extern": "外部",
+    "facil": "容易",
+    "fenc": "防护",
+    "fend": "抵挡",
+    "fess": "说；承认",
+    "fic": "做",
+    "fict": "虚构",
+    "fig": "形状；形成",
+    "fin": "界限；结束",
+    "financ": "财政",
+    "finite": "有限的",
+    "flect": "弯曲",
+    "flex": "弯曲",
+    "flict": "打击",
+    "fortunate": "幸运的",
+    "found": "建立",
+    "frequ": "频繁",
+    "frighten": "惊吓",
+    "front": "前面",
+    "frustrat": "挫败",
+    "funct": "执行；功能",
+    "fus": "倒；混合",
+    "gener": "产生；种类",
+    "gest": "携带；运送",
+    "glob": "球",
+    "gradu": "步；级",
+    "graph": "写；画",
+    "grate": "感激",
+    "grati": "感激",
+    "gratul": "祝贺",
+    "grav": "重",
+    "gredi": "步；进入",
+    "guid": "引导",
+    "habit": "居住；习惯",
+    "harmony": "和谐",
+    "hens": "抓；握",
+    "herit": "继承",
+    "hesit": "犹豫",
+    "hibit": "持有；展示",
+    "histor": "历史",
+    "horr": "害怕",
+    "hous": "房屋",
+    "hunt": "打猎",
+    "ident": "相同；身份",
+    "init": "开始",
+    "intern": "内部",
+    "jun": "年轻",
+    "jur": "法律；誓言",
+    "just": "正义",
+    "king": "国王",
+    "lev": "举起；轻",
+    "liber": "自由",
+    "libr": "书",
+    "license": "许可",
+    "limit": "界限",
+    "liter": "文字",
+    "literal": "字面的",
+    "liv": "活；生命",
+    "lun": "月亮",
+    "main": "手；主要",
+    "maj": "大",
+    "major": "大；主要的",
+    "man": "停留；居住",
+    "manu": "手",
+    "mari": "结婚",
+    "mass": "大量",
+    "matur": "成熟",
+    "mechan": "机械",
+    "member": "成员",
+    "ment": "心智",
+    "mere": "仅仅",
+    "messag": "消息",
+    "migr": "迁移",
+    "milit": "军事",
+    "min": "小；矿",
+    "miser": "可怜",
+    "miss": "送；投",
+    "mix": "混合",
+    "moder": "适度",
+    "monit": "警告",
+    "mor": "道德",
+    "most": "最",
+    "motiv": "动机",
+    "music": "音乐",
+    "narr": "讲述",
+    "narrat": "讲述",
+    "navig": "航行",
+    "neg": "否定",
+    "neighbour": "邻居",
+    "noc": "伤害",
+    "nom": "法则；管理",
+    "nucle": "核",
+    "numer": "数",
+    "nutrit": "营养",
+    "occup": "占据",
+    "offic": "公务；职责",
+    "opportun": "机会",
+    "optim": "最好",
+    "ordin": "顺序",
+    "organ": "器官；组织",
+    "origin": "起源",
+    "pack": "包装",
+    "park": "公园",
+    "pati": "忍受",
+    "patriot": "爱国者",
+    "persever": "坚持",
+    "person": "人",
+    "pessim": "最坏",
+    "photo": "光；照片",
+    "phrase": "短语",
+    "physic": "身体；物理",
+    "pleas": "愉快",
+    "plic": "折叠；交织",
+    "ploy": "折叠；利用",
+    "ply": "折叠；应用",
+    "point": "点；刺",
+    "poison": "毒",
+    "pol": "极",
+    "politic": "政治",
+    "pollin": "花粉",
+    "posit": "放置",
+    "potent": "力量",
+    "pover": "贫穷",
+    "practic": "实践",
+    "preci": "价值",
+    "precise": "精确的",
+    "pri": "前；先",
+    "prior": "先前的",
+    "prov": "证明；进步",
+    "psych": "心理；精神",
+    "put": "放",
+    "qual": "性质；资格",
+    "quest": "寻求",
+    "radi": "光线；辐射",
+    "rate": "评价",
+    "real": "真实；现实",
+    "reason": "理性；原因",
+    "regul": "规则",
+    "reli": "依靠",
+    "reward": "回报",
+    "ridicul": "可笑",
+    "romant": "浪漫",
+    "roy": "王",
+    "rur": "乡村",
+    "sacr": "神圣",
+    "satisf": "满足",
+    "save": "节省；救",
+    "scare": "惊吓",
+    "scholar": "学者",
+    "scope": "看；范围",
+    "sculpt": "雕刻",
+    "second": "第二",
+    "sen": "年老",
+    "serv": "服务；保存",
+    "sess": "坐；占有",
+    "set": "放；设置",
+    "short": "短",
+    "side": "边；侧面",
+    "sight": "视觉；看见",
+    "slight": "轻微",
+    "social": "社会",
+    "solut": "解开；溶解",
+    "source": "来源；资源",
+    "special": "特别的",
+    "stabil": "稳定",
+    "stance": "站立；立场",
+    "stant": "站立",
+    "state": "状态；陈述",
+    "stimul": "刺激",
+    "stinct": "刺；区别",
+    "strateg": "战略",
+    "strik": "打击",
+    "stroy": "建造；破坏",
+    "sult": "咨询；跳",
+    "summar": "摘要",
+    "sumpt": "拿取",
+    "sun": "太阳",
+    "surg": "外科",
+    "swell": "肿胀",
+    "sympath": "同情",
+    "techno": "技术",
+    "tegr": "完整",
+    "tinct": "刺；熄灭",
+    "toler": "忍受",
+    "treat": "对待；治疗",
+    "tribu": "给予",
+    "tropic": "热带",
+    "tuit": "看管",
+    "typic": "典型",
+    "ultimate": "最终的",
+    "urg": "催促",
+    "valu": "价值",
+    "veget": "植物",
+    "vict": "胜利；征服",
+    "viol": "暴力",
+    "vision": "视觉",
+    "volut": "转；卷",
+    "whelm": "淹没",
+    "work": "工作",
+    "equ": "相等；相同",
+    "avi": "鸟",
+    "ministr": "服务；管理",
+    "optim": "最好",
+    "patr": "父亲；祖国",
+    "propri": "自己的；恰当",
+    "quer": "寻求；询问",
+    "writ": "写",
+    "write": "写",
+
 }
 
 # Non-exact stem spellings -> canonical root key in ROOTS.
@@ -313,14 +582,21 @@ ROOT_VARIANTS: dict[str, str] = {
     "scrib": "scribe",
     "duc": "duce",
     "vive": "viv",
-    "tribut": "tribute",
     "ceed": "ced",
     "cede": "ced",
     "cess": "ced",
     "poss": "pot",
+    "pres": "press",
+    "generat": "gener",
+    "educat": "educ",
+    "populat": "popul",
+    "operat": "oper",
+    "petit": "pet",
+    "finit": "fin",
+    "prior": "pri",
+    "ordinar": "ordin",
 }
 
-# --------------------------------------------------------------------------
 # Curated seeds: hand-authored breakdowns + mnemonics (reviewed tier).
 # Only lemmas present in the vocabulary DB are written.
 # --------------------------------------------------------------------------
@@ -452,31 +728,136 @@ CURATED_SEEDS: list[dict[str, Any]] = [
         "gloss_zh": "in(不)＋de(向下)＋pend(挂)＋ent",
         "mnemonic_zh": "不挂在别人身上 → 独立的",
     },
+    {
+        "lemma": "average",
+        "segments": [{"part": "aver", "glossZh": "中间"}, {"part": "age", "glossZh": "名词后缀"}],
+        "gloss_zh": "aver(中间)＋age(名词后缀)",
+        "mnemonic_zh": "取中间的值 → 平均的；平均数",
+    },
+    {
+        "lemma": "publish",
+        "segments": [{"part": "publ", "glossZh": "民众"}, {"part": "ish", "glossZh": "动词后缀：使…"}],
+        "gloss_zh": "publ(民众)＋ish(使…)",
+        "mnemonic_zh": "使大众知晓 → 出版；发布",
+    },
+    {
+        "lemma": "ecology",
+        "segments": [{"part": "eco", "glossZh": "生态"}, {"part": "logy", "glossZh": "学科"}],
+        "gloss_zh": "eco(生态)＋logy(学科)",
+        "mnemonic_zh": "研究生物与环境的学科 → 生态学",
+    },
+    {
+        "lemma": "former",
+        "segments": [{"part": "fore", "glossZh": "在前"}, {"part": "er", "glossZh": "比较级后缀"}],
+        "gloss_zh": "fore(在前)＋er(比较级)",
+        "mnemonic_zh": "更在前面的 → 以前的；前者",
+    },
+    {
+        "lemma": "likely",
+        "segments": [{"part": "like", "glossZh": "像"}, {"part": "ly", "glossZh": "副词后缀"}],
+        "gloss_zh": "like(像)＋ly(副词后缀)",
+        "mnemonic_zh": "像会发生的 → 可能的",
+    },
+    {
+        "lemma": "stringed",
+        "segments": [{"part": "string", "glossZh": "弦"}, {"part": "ed", "glossZh": "有…的"}],
+        "gloss_zh": "string(弦)＋ed(有…的)",
+        "mnemonic_zh": "有弦的 → 弦乐器的",
+    },
+    {
+        "lemma": "examine",
+        "segments": [{"part": "ex", "glossZh": "向外"}, {"part": "amin", "glossZh": "测试；检查"}, {"part": "e", "glossZh": "动词后缀"}],
+        "gloss_zh": "ex(向外)＋amin(测试)＋e(动词后缀)",
+        "mnemonic_zh": "向外检验 → 检查；审查",
+    },
+    {
+        "lemma": "content",
+        "segments": [{"part": "con", "glossZh": "共同"}, {"part": "tent", "glossZh": "容纳；内容"}],
+        "gloss_zh": "con(共同)＋tent(容纳)",
+        "mnemonic_zh": "容纳在一起的东西 → 内容",
+    },
+    {
+        "lemma": "process",
+        "segments": [{"part": "pro", "glossZh": "向前"}, {"part": "cess", "glossZh": "行走"}],
+        "gloss_zh": "pro(向前)＋cess(行走)",
+        "mnemonic_zh": "向前推进的过程 → 过程",
+    },
+    {
+        "lemma": "appropriate",
+        "segments": [{"part": "ap", "glossZh": "朝向"}, {"part": "propri", "glossZh": "自己的"}, {"part": "ate", "glossZh": "形容词后缀"}],
+        "gloss_zh": "ap(朝向)＋propri(自己的)＋ate(形容词后缀)",
+        "mnemonic_zh": "归为己有的、恰当的 → 适当的",
+    },
+    {
+        "lemma": "deliver",
+        "segments": [{"part": "de", "glossZh": "向下"}, {"part": "liver", "glossZh": "交；送"}],
+        "gloss_zh": "de(向下)＋liver(交送)",
+        "mnemonic_zh": "把东西送下去 → 递送；交付",
+    },
+    {
+        "lemma": "forever",
+        "segments": [{"part": "fore", "glossZh": "前"}, {"part": "ever", "glossZh": "永远"}],
+        "gloss_zh": "fore(前)＋ever(永远)",
+        "mnemonic_zh": "一直向前到永远 → 永远",
+    },
+    {
+        "lemma": "polish",
+        "segments": [{"part": "pol", "glossZh": "光；亮"}, {"part": "ish", "glossZh": "动词后缀"}],
+        "gloss_zh": "pol(光亮)＋ish(使…)",
+        "mnemonic_zh": "使表面光亮 → 擦亮；打磨",
+    },
+    {
+        "lemma": "represent",
+        "segments": [{"part": "re", "glossZh": "再"}, {"part": "present", "glossZh": "呈现"}],
+        "gloss_zh": "re(再)＋present(呈现)",
+        "mnemonic_zh": "再次呈现 → 代表；表现",
+    },
 ]
+
+# Lemmas that pass the affix bar but are known false-positive splits; keep them
+# out of the auto tier entirely (they may still get curated seeds).
+NO_SPLIT_LEMMAS: set[str] = {
+    "average",      # a+ver+age is false; word has no transparent root breakdown
+    "former",       # form+er is false (fore+er comparative); no good auto split
+    "ecology",      # eco+log+y is semantically off; better as a curated seed
+    "examine",      # ex+a+min is false; no clean root split
+    "appropriate",  # ap+pro+pri+ate is false
+    "deliver",      # de+liv+er is false (de+liber, not liv)
+    "forever",      # fore+ver is false (for+ever)
+    "polish",       # pol+ish is false (nationality/verb, not root pol)
+    "represent",    # re+press+ent is false; present is not a root here
+    "content",      # con+tent is ambiguous; keep out of auto tier
+    "process",      # pro+ced misreads; process is a whole word
+}
 
 WORD_PATTERN = re.compile(r"[a-z]+")
 
 
-def split_lemma(lemma: str) -> list[dict[str, str | None]] | None:
-    """Split a single-word lemma into morphology segments (auto tier).
+def _lookup_root(part: str) -> tuple[str, str] | None:
+    """Resolve a candidate root string to (canonical part, gloss)."""
+    if part in ROOTS:
+        return part, ROOTS[part]
+    if part in ROOT_VARIANTS:
+        canonical = ROOT_VARIANTS[part]
+        return canonical, ROOTS.get(canonical, "")
+    if part.endswith("e"):
+        trimmed = part[:-1]
+        if trimmed in ROOTS:
+            return trimmed, ROOTS[trimmed]
+        if trimmed in ROOT_VARIANTS:
+            canonical = ROOT_VARIANTS[trimmed]
+            return canonical, ROOTS.get(canonical, "")
+    return None
 
-    Returns ``[{"part", "glossZh"}, ...]`` or ``None`` when the split does not
-    meet the quality bar: the root must be recognized and at least one affix
-    (prefix/suffix) must be recognized.
-    """
-    word = lemma.strip().lower()
-    if not WORD_PATTERN.fullmatch(word) or len(word) < 4:
-        return None
 
-    suffix: tuple[str, str] | None = None
-    for suf, gloss in sorted(SUFFIXES.items(), key=lambda item: -len(item[0])):
-        if word.endswith(suf) and len(word) - len(suf) >= 3:
-            suffix = (suf, gloss)
-            break
-    stem = word[: len(word) - len(suffix[0])] if suffix else word
-
-    prefixes: list[tuple[str, str]] = []
+def _prefix_alternatives(stem: str) -> list[tuple[list[tuple[str, str]], str]]:
+    """Return every prefix-strip alternative (0..2 prefixes), alternatives sorted
+    so the longest remaining stem comes first. For example 'recover' yields
+    [([], 'recover'), (['re'], 'cover'), (['re','co'], 'ver')] so the caller
+    can prefer 're+cover' (root 'cover') over 're+co+ver'."""
+    results: list[tuple[list[tuple[str, str]], str]] = [([], stem)]
     remaining = stem
+    prefixes: list[tuple[str, str]] = []
     for _ in range(2):
         hit: tuple[str, str] | None = None
         for pre, gloss in sorted(PREFIXES.items(), key=lambda item: -len(item[0])):
@@ -485,35 +866,91 @@ def split_lemma(lemma: str) -> list[dict[str, str | None]] | None:
                 break
         if hit is None:
             break
-        prefixes.append(hit)
-        remaining = remaining[len(hit[0]) :]
+        prefixes = [*prefixes, hit]
+        remaining = remaining[len(hit[0]):]
+        results.append((prefixes, remaining))
+    return results
 
-    root_part: str | None = None
-    root_gloss: str | None = None
-    if remaining in ROOTS:
-        root_part, root_gloss = remaining, ROOTS[remaining]
-    elif remaining in ROOT_VARIANTS:
-        canonical = ROOT_VARIANTS[remaining]
-        root_part, root_gloss = canonical, ROOTS.get(canonical)
-    elif remaining.endswith("e"):
-        trimmed = remaining[:-1]
-        if trimmed in ROOTS:
-            root_part, root_gloss = trimmed, ROOTS[trimmed]
-        elif trimmed in ROOT_VARIANTS:
-            canonical = ROOT_VARIANTS[trimmed]
-            root_part, root_gloss = canonical, ROOTS.get(canonical)
 
-    if root_part is None or (not prefixes and suffix is None):
+def split_lemma(lemma: str) -> list[dict[str, str | None]] | None:
+    """Split a single-word lemma into morphology segments (auto tier).
+
+    Returns a list of segments or None when the split does not meet the
+    quality bar: the root must be recognized and at least one affix
+    (prefix/suffix) must be recognized.
+
+    Strategy: try every suffix candidate (longest first) plus the bare word,
+    and accept the split whose resolved root is longest. Whole-stem root
+    matching comes first, so coverage -> cover+age beats co+ver+age
+    and version -> vers+ion beats ver+sion.
+    """
+    word = lemma.strip().lower()
+    if not WORD_PATTERN.fullmatch(word) or len(word) < 4:
+        return None
+    if lemma.strip().lower() in NO_SPLIT_LEMMAS:
         return None
 
-    segments: list[dict[str, str | None]] = []
-    for pre, gloss in prefixes:
-        segments.append({"part": pre, "glossZh": gloss})
-    segments.append({"part": root_part, "glossZh": root_gloss})
-    if suffix is not None:
-        segments.append({"part": suffix[0], "glossZh": suffix[1]})
-    return segments
+    # All suffix candidates, longest first.
+    suffix_candidates: list[tuple[str, str]] = []
+    for suf, gloss in sorted(SUFFIXES.items(), key=lambda item: -len(item[0])):
+        if word.endswith(suf) and len(word) - len(suf) >= 3:
+            suffix_candidates.append((suf, gloss))
 
+    # best = (segments, priority, root_len, segment_count)
+    # priority: 2 = whole stem resolves as root, 1 = after prefix stripping.
+    # Prefer higher priority, then longer root, then more segments (fuller split).
+    best: tuple[list[dict[str, str | None]], int, int, int] | None = None
+
+    def _is_better(cand: tuple[list[dict[str, str | None]], int, int, int]) -> bool:
+        nonlocal best
+        if best is None:
+            return True
+        _, prio, root_len, seg_count = cand
+        _, b_prio, b_root_len, b_seg_count = best
+        if prio != b_prio:
+            return prio > b_prio
+        if root_len != b_root_len:
+            return root_len > b_root_len
+        return seg_count > b_seg_count
+
+    def try_split(stem: str, suf: tuple[str, str] | None) -> None:
+        nonlocal best
+        whole = _lookup_root(stem)
+        if whole is not None:
+            root_part, root_gloss = whole
+            segs: list[dict[str, str | None]] = [{"part": root_part, "glossZh": root_gloss}]
+            if suf is not None:
+                segs.append({"part": suf[0], "glossZh": suf[1]})
+            cand = (segs, 2, len(root_part), len(segs))
+            if _is_better(cand):
+                best = cand
+            return
+        for prefixes, remaining in _prefix_alternatives(stem):
+            root = _lookup_root(remaining)
+            if root is None or (not prefixes and suf is None):
+                continue
+            root_part, root_gloss = root
+            segs = [{"part": pre, "glossZh": gloss} for pre, gloss in prefixes]
+            segs.append({"part": root_part, "glossZh": root_gloss})
+            if suf is not None:
+                segs.append({"part": suf[0], "glossZh": suf[1]})
+            cand = (segs, 1, len(root_part), len(segs))
+            if _is_better(cand):
+                best = cand
+
+    # Try the bare word (no suffix) first: catches con+stant, in+stance where
+    # the word itself ends in a suffix-like string but the root absorbs it.
+    try_split(word, None)
+    for suf in suffix_candidates:
+        stem = word[: len(word) - len(suf[0])]
+        try_split(stem, suf)
+
+    if best is None:
+        return None
+    segments = best[0]
+    if len(segments) < 2:
+        return None
+    return segments
 
 def build_auto_gloss(segments: list[dict[str, str | None]]) -> str:
     parts = [f"{seg['part']}({seg['glossZh']})" if seg["glossZh"] else seg["part"] for seg in segments]
@@ -636,15 +1073,34 @@ def write_auto(
         placeholders = "WHERE normalized_lemma = ?"
         params = [normalize(word_filter)]
 
-    rows = conn.execute(
-        f"""SELECT e.id, e.lemma, e.normalized_lemma
-            FROM word_entries e
-            LEFT JOIN word_morphology m ON m.entry_id = e.id
-            {placeholders}
-            GROUP BY e.id
-            HAVING COUNT(m.id) = 0""",
-        params,
-    ).fetchall()
+    if replace_auto:
+        # Regenerate every entry's auto row. Wipe all existing auto rows first
+        # (curated rows are untouched: their source id differs), so entries
+        # whose split now fails lose their stale auto row too.
+        conn.execute(
+            "DELETE FROM word_morphology WHERE source_id = ?",
+            (AUTO_SOURCE_ID,),
+        )
+        conn.execute(
+            "DELETE FROM word_mnemonics WHERE source_id = ?",
+            (AUTO_SOURCE_ID,),
+        )
+        rows = conn.execute(
+            f"""SELECT id, lemma, normalized_lemma
+                FROM word_entries
+                {placeholders}""",
+            params,
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            f"""SELECT e.id, e.lemma, e.normalized_lemma
+                FROM word_entries e
+                LEFT JOIN word_morphology m ON m.entry_id = e.id
+                {placeholders}
+                GROUP BY e.id
+                HAVING COUNT(m.id) = 0""",
+            params,
+        ).fetchall()
 
     sense_defs: dict[str, list[str]] = {}
     for entry_id, lemma, normalized in rows:

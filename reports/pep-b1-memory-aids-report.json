@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-08-19T02:50:18.175307+00:00",
+  "generated_at": "2026-08-20T02:09:46.038322+00:00",
   "database": "/Volumes/external/code/gaozhong_english/db/pep_senior_high_english.sqlite",
-  "curated_seeds_written": 18,
+  "curated_seeds_written": 32,
   "auto": {
-    "split_failed": 2422,
-    "written": 0
+    "split_failed": 2118,
+    "written": 494
   },
   "totals": {
-    "morphology_rows": 190,
-    "mnemonics_rows": 190,
-    "reviewed_morphology_rows": 18
+    "morphology_rows": 505,
+    "mnemonics_rows": 505,
+    "reviewed_morphology_rows": 32
   }
 }

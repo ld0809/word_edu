@@ -74,9 +74,25 @@ class MemoryAidSplitTests(unittest.TestCase):
         self.assertEqual([s["part"] for s in segments], ["in", "de", "pend", "ent"])
 
     def test_unknown_root_is_rejected(self) -> None:
-        self.assertIsNone(split_lemma("really"))
+        # really now resolves via the real root (real+ly); pure noise stays out.
+        segments = split_lemma("really")
+        self.assertIsNotNone(segments)
+        self.assertEqual([s["part"] for s in segments], ["real", "ly"])
         self.assertIsNone(split_lemma("happy"))
         self.assertIsNone(split_lemma("slowly"))
+
+    def test_regressions_from_review(self) -> None:
+        # Splitter regressions found during the curated review pass.
+        self.assertEqual([s["part"] for s in split_lemma("coverage")], ["cover", "age"])
+        self.assertEqual([s["part"] for s in split_lemma("reasonable")], ["reason", "able"])
+        self.assertEqual([s["part"] for s in split_lemma("aside")], ["a", "side"])
+        self.assertEqual([s["part"] for s in split_lemma("version")], ["vers", "ion"])
+        self.assertEqual([s["part"] for s in split_lemma("impression")], ["im", "press", "sion"])
+        self.assertEqual([s["part"] for s in split_lemma("solution")], ["solut", "ion"])
+        self.assertEqual([s["part"] for s in split_lemma("constant")], ["con", "stant"])
+        self.assertEqual([s["part"] for s in split_lemma("instance")], ["in", "stance"])
+        self.assertIsNone(split_lemma("average"))
+        self.assertIsNone(split_lemma("former"))
 
     def test_phrase_and_multiword_are_rejected(self) -> None:
         self.assertIsNone(split_lemma("sign up (for sth)"))
@@ -149,6 +165,50 @@ class MemoryAidDbTests(unittest.TestCase):
         self.assertEqual(row[1], AUTO_SOURCE_ID)
         self.assertIn("fid", row[2])
         self.assertEqual(row[0], "pending")
+
+    def test_curated_seed_covers_no_split_lemma(self) -> None:
+        # average is in NO_SPLIT_LEMMAS but has a curated seed; the curated
+        # seed must win (reviewed), never the auto tier.
+        self.conn.execute(
+            """INSERT INTO word_entries
+               VALUES ('w-avg', 'b1', 'u1', 'average', 'average',
+                       'pending', NULL, 's1', 1)"""
+        )
+        self.conn.commit()
+        written = write_curated(self.conn)
+        self.assertGreater(written, 0)
+        write_auto(self.conn, None, True)
+        row = self.conn.execute(
+            "SELECT segments_json, verification_status, source_id FROM word_morphology WHERE entry_id = 'w-avg'"
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertEqual(row[1], "reviewed")
+        self.assertEqual(row[2], CURATED_SOURCE_ID)
+        self.assertIn("aver", row[0])
+
+    def test_replace_auto_clears_stale_rows(self) -> None:
+        # An entry whose split now fails must lose its stale auto row when
+        # --replace-auto runs (regression for average/former/ecology).
+        self.conn.execute(
+            """INSERT INTO word_entries
+               VALUES ('w-conf', 'b1', 'u1', 'confidence', 'confidence',
+                       'pending', NULL, 's1', 1)"""
+        )
+        self.conn.commit()
+        # force a stale auto row for a lemma that split_lemma rejects
+        self.conn.execute(
+            """INSERT INTO word_morphology
+               (entry_id, segments_json, gloss_zh, source_id, verification_status)
+               VALUES ('w-conf', '[{"part":"stale"}]', 'stale', ?, 'pending')""",
+            (AUTO_SOURCE_ID,),
+        )
+        write_auto(self.conn, None, True)
+        row = self.conn.execute(
+            "SELECT gloss_zh FROM word_morphology WHERE entry_id = 'w-conf' AND source_id = ?",
+            (AUTO_SOURCE_ID,),
+        ).fetchone()
+        self.assertIsNotNone(row)
+        self.assertIn("fid", row[0])
 
     def test_auto_does_not_overwrite_curated(self) -> None:
         self.conn.execute(

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "provider": "Tatoeba",
   "source_url": "https://api.tatoeba.org/v1/sentences",
-  "captured_at": "2026-08-16T05:11:49Z",
+  "captured_at": "2026-08-20T02:23:52Z",
   "capture": {
     "endpoint": "https://api.tatoeba.org/v1/sentences",
     "parameters": {
@@ -40925,21 +40925,37 @@
       "entry_id": "pep-2019-x2-unit-4-vancouver",
       "lemma": "Vancouver",
       "query": "Vancouver",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T04:46:14Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 4,
+      "response": {
+        "total": 4,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:35Z",
+      "example": {
+        "sentence_id": 34959,
+        "sentence": "I'd like to reserve a flight to Vancouver.",
+        "translation_id": 373438,
+        "translation_zh": "我想订一张去温哥华的机票。",
+        "translation_owner": "fucongcong",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "orcrist",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/34959"
+      }
     },
     {
       "entry_id": "pep-2019-x2-unit-4-winnipeg",
       "lemma": "Winnipeg",
       "query": "Winnipeg",
-      "status": "error",
+      "status": "unmatched",
       "result_count": 0,
-      "captured_at": "2026-08-16T04:46:15Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "response": {
+        "total": 0,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:37Z",
+      "example": null
     },
     {
       "entry_id": "pep-2019-x2-unit-5-acid",
@@ -48204,31 +48220,60 @@
       "entry_id": "pep-2019-x3-unit-5-butterfly",
       "lemma": "butterfly",
       "query": "butterfly",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T04:58:31Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 23,
+      "response": {
+        "total": 23,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:39Z",
+      "example": {
+        "sentence_id": 5651629,
+        "sentence": "Oh, a butterfly!",
+        "translation_id": 8932481,
+        "translation_zh": "哦，一只蝴蝶！",
+        "translation_owner": "iiujik",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "mailohilohi",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/5651629"
+      }
     },
     {
       "entry_id": "pep-2019-x3-unit-5-cherry",
       "lemma": "cherry",
       "query": "cherry",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T04:58:30Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 17,
+      "response": {
+        "total": 17,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:41Z",
+      "example": {
+        "sentence_id": 244893,
+        "sentence": "The cherry blossoms are at their best.",
+        "translation_id": 856624,
+        "translation_zh": "正是樱花最美的时节。",
+        "translation_owner": "U2FS",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "CK",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/244893"
+      }
     },
     {
       "entry_id": "pep-2019-x3-unit-5-cherry-blossom",
       "lemma": "cherry blossom",
       "query": "cherry blossom",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T04:58:31Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "unmatched",
+      "result_count": 6,
+      "response": {
+        "total": 6,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:43Z",
+      "example": null
     },
     {
       "entry_id": "pep-2019-x3-unit-5-cinquain",
@@ -51400,41 +51445,83 @@
       "entry_id": "pep-2019-x4-unit-2-freedom",
       "lemma": "freedom",
       "query": "freedom",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T05:04:08Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 26,
+      "response": {
+        "total": 26,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:46Z",
+      "example": {
+        "sentence_id": 4621897,
+        "sentence": "I like freedom.",
+        "translation_id": 4620870,
+        "translation_zh": "我喜欢自由。",
+        "translation_owner": "Yashanti",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "violetanka",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/4621897"
+      }
     },
     {
       "entry_id": "pep-2019-x4-unit-2-frequency",
       "lemma": "frequency",
       "query": "frequency",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T05:04:08Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 1,
+      "response": {
+        "total": 1,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:48Z",
+      "example": {
+        "sentence_id": 18689,
+        "sentence": "The recent frequency of earthquakes makes us nervous.",
+        "translation_id": 796120,
+        "translation_zh": "最近频繁的地震让我们很焦虑。",
+        "translation_owner": "yutaka",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "Scott",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/18689"
+      }
     },
     {
       "entry_id": "pep-2019-x4-unit-2-frog",
       "lemma": "frog",
       "query": "frog",
-      "status": "error",
-      "result_count": 0,
-      "captured_at": "2026-08-16T05:04:07Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "status": "matched",
+      "result_count": 15,
+      "response": {
+        "total": 15,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:50Z",
+      "example": {
+        "sentence_id": 540789,
+        "sentence": "The frog in the well.",
+        "translation_id": 1355384,
+        "translation_zh": "井底之蛙。",
+        "translation_owner": "Zifre",
+        "translation_license": "CC BY 2.0 FR",
+        "owner": "blay_paul",
+        "license": "CC BY 2.0 FR",
+        "url": "https://tatoeba.org/en/sentences/show/540789"
+      }
     },
     {
       "entry_id": "pep-2019-x4-unit-2-geothermal-park",
       "lemma": "geothermal park",
       "query": "geothermal park",
-      "status": "error",
+      "status": "unmatched",
       "result_count": 0,
-      "captured_at": "2026-08-16T05:04:07Z",
-      "example": null,
-      "error": "Tatoeba query failed after 3 attempts: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>"
+      "response": {
+        "total": 0,
+        "has_next": false
+      },
+      "captured_at": "2026-08-20T02:23:52Z",
+      "example": null
     },
     {
       "entry_id": "pep-2019-x4-unit-2-getaway",
