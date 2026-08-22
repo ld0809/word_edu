@@ -23,13 +23,7 @@ const features = [
   },
 ]
 
-const GRADE_GROUP_ORDER: PublicTextbookSummary['gradeGroupId'][] = [
-  'primary-3',
-  'primary-4',
-  'primary-5',
-  'primary-6',
-  'high',
-]
+const GRADE_GROUP_ORDER: PublicTextbookSummary['gradeGroupId'][] = ['primary', 'high']
 
 export function LandingPage() {
   useDocumentTitle('知词 · 英语单词学习，人教版小学与高中全覆盖')
@@ -59,10 +53,7 @@ export function LandingPage() {
 
   const booksByGrade = useMemo(() => {
     const groups: Record<PublicTextbookSummary['gradeGroupId'], PublicTextbookSummary[]> = {
-      'primary-3': [],
-      'primary-4': [],
-      'primary-5': [],
-      'primary-6': [],
+      primary: [],
       high: [],
     }
     for (const book of landing?.textbooks ?? []) {
