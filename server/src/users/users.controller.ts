@@ -1,4 +1,5 @@
 import { Body, Controller, Inject, Patch, Req, UseGuards } from '@nestjs/common'
+import { AnalyticsService } from '../analytics/analytics.service.js'
 import { APP_OPTIONS, type AppOptions } from '../app-options.js'
 import { AuthGuard } from '../auth/auth.guard.js'
 import { throwApiError } from '../auth/auth.service.js'
@@ -12,6 +13,7 @@ export class UsersController {
   constructor(
     @Inject(DatabaseService) private readonly databases: DatabaseService,
     @Inject(APP_OPTIONS) private readonly options: AppOptions,
+    @Inject(AnalyticsService) private readonly analytics: AnalyticsService,
   ) {}
 
   @Patch('stage')
@@ -24,6 +26,7 @@ export class UsersController {
     this.databases.learning
       .prepare('UPDATE users SET learning_stage = ?, updated_at = ? WHERE id = ?')
       .run(body.stage, this.options.now().toISOString(), request.user.id)
+    this.analytics.track('stage_selected', request.user.id, { stage: body.stage })
     return { user: { ...request.user, learningStage: body.stage } }
   }
 }

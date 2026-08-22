@@ -16,6 +16,7 @@ const highSchoolUser = {
   id: 'user-1',
   email: 'student@example.com',
   learningStage: 'high',
+  currentTextbookId: 'pep-2019-b1',
 } as const
 
 const session = {
@@ -127,6 +128,42 @@ function methodOf(init?: RequestInit) {
   return init?.method ?? 'GET'
 }
 
+const textbookOverview = {
+  currentTextbookId: 'pep-2019-b1',
+  textbooks: [
+    {
+      id: 'pep-2019-b1',
+      title: '普通高中教科书·英语',
+      label: '必修第一册',
+      badge: 'B1',
+      wordCount: 366,
+      learnedCount: 0,
+      percent: 0,
+      availableNewWords: 10,
+      dueReviews: 0,
+      current: true,
+      status: 'not_started',
+    },
+    {
+      id: 'pep-2019-b2',
+      title: '普通高中教科书·英语',
+      label: '必修第二册',
+      badge: 'B2',
+      wordCount: 364,
+      learnedCount: 0,
+      percent: 0,
+      availableNewWords: 0,
+      dueReviews: 0,
+      current: false,
+      status: 'not_started',
+    },
+  ],
+  nextTextbook: null,
+  today: { learnedCount: 0, dueReviews: 0, newWords: 10 },
+  streakDays: 0,
+  dailyLearned: [],
+}
+
 function renderAt(path: string) {
   window.history.replaceState({}, '', path)
   return render(<App />)
@@ -149,7 +186,7 @@ describe('learning MVP routes', () => {
       ),
     )
 
-    renderAt('/learn')
+    renderAt('/learn/session')
 
     expect(screen.getByRole('status')).toHaveTextContent('正在恢复登录状态')
     expect(screen.queryByRole('heading', { name: '登录' })).not.toBeInTheDocument()
@@ -168,7 +205,7 @@ describe('learning MVP routes', () => {
       ),
     )
 
-    renderAt('/learn')
+    renderAt('/learn/session')
 
     expect(
       await screen.findByRole('heading', { name: '选择你的学习阶段' }),
@@ -292,6 +329,7 @@ describe('learning MVP routes', () => {
       if (path === '/api/users/me/stage' && methodOf(init) === 'PATCH') {
         return jsonResponse(200, { user: highSchoolUser })
       }
+      if (path === '/api/learning/textbooks') return jsonResponse(200, textbookOverview)
       if (path === '/api/learning/session') return jsonResponse(200, session)
       return jsonResponse(404)
     })
@@ -308,7 +346,10 @@ describe('learning MVP routes', () => {
     await user.click(screen.getByRole('radio', { name: /高中/ }))
     await user.click(screen.getByRole('button', { name: '开始学习' }))
 
-    expect(await screen.findByRole('heading', { name: 'challenge' })).toBeVisible()
+    // 阶段保存后进入选册引导
+    expect(
+      await screen.findByRole('heading', { name: '你正在使用哪一册教材？' }),
+    ).toBeVisible()
     expect(fetchMock).toHaveBeenCalledWith(
       '/api/users/me/stage',
       expect.objectContaining({
@@ -338,7 +379,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     expect(await screen.findByRole('heading', { name: 'challenge' })).toBeVisible()
     const definitionHeading = screen.getByRole('heading', { name: '释义' })
     expect(definitionHeading).toBeVisible()
@@ -400,7 +441,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     await screen.findByRole('heading', { name: 'challenge' })
     // 默认展示释义与例句
     expect(screen.getByText('挑战；艰巨任务')).toBeVisible()
@@ -450,7 +491,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     await screen.findByRole('heading', { name: 'challenge' })
     await user.click(screen.getByRole('button', { name: '下一个单词' }))
 
@@ -483,7 +524,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     await screen.findByRole('heading', { name: 'campus' })
     await user.click(screen.getByRole('button', { name: '完成本次学习' }))
 
@@ -506,7 +547,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     expect(await screen.findByText('暂时无法加载学习内容')).toBeVisible()
     expect(screen.queryByText(/secret\/app\.sqlite/)).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: '重新加载' }))
@@ -527,7 +568,7 @@ describe('learning MVP routes', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    renderAt('/learn')
+    renderAt('/learn/session')
 
     expect(await screen.findByText('今天没有待学习的单词')).toBeVisible()
     expect(screen.queryByText('暂时无法加载学习内容')).not.toBeInTheDocument()
@@ -548,7 +589,7 @@ describe('learning MVP routes', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    renderAt('/learn')
+    renderAt('/learn/session')
 
     expect(await screen.findByRole('heading', { name: '登录' })).toBeVisible()
     expect(window.location.pathname).toBe('/login')
@@ -574,7 +615,7 @@ describe('learning MVP routes', () => {
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     await screen.findByRole('heading', { name: 'challenge' })
     await user.click(screen.getByRole('button', { name: '下一个单词' }))
 
@@ -592,7 +633,7 @@ describe('learning MVP routes', () => {
     })
     vi.stubGlobal('fetch', fetchMock)
 
-    renderAt('/learn')
+    renderAt('/learn/session')
     await screen.findByRole('heading', { name: 'challenge' })
 
     // 词形变化区中，challenged 显示其专属例句

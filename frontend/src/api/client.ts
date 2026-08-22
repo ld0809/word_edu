@@ -1,4 +1,5 @@
 import type {
+  AdminStats,
   AuthResponse,
   CreateWordFeedbackResponse,
   LearningRecordResponse,
@@ -6,6 +7,11 @@ import type {
   LearningSessionItem,
   LearningStage,
   ListWordFeedbackResponse,
+  PublicLanding,
+  PublicWordDetailResponse,
+  PublicWordListResponse,
+  SetCurrentTextbookResponse,
+  TextbookOverview,
   VerificationCodeResponse,
   WordFeedbackIssueType,
   WordFeedbackStatus,
@@ -40,6 +46,7 @@ export class ApiError extends Error {
   constructor(
     public readonly status: number,
     public readonly code: string,
+    public readonly details: Record<string, unknown> = {},
   ) {
     super(code)
     this.name = 'ApiError'
@@ -96,7 +103,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
           ? 'UNAUTHORIZED'
           : 'REQUEST_FAILED'
     if (response.status === 401) notifyUnauthorized()
-    throw new ApiError(response.status, code)
+    throw new ApiError(
+      response.status,
+      code,
+      (payload as Record<string, unknown> | null) ?? {},
+    )
   }
 
   return payload as T
@@ -169,6 +180,55 @@ export const api = {
     return normalizeSession(payload)
   },
 
+  async getTextbookOverview() {
+    return request<TextbookOverview>('/api/learning/textbooks')
+  },
+
+  async setCurrentTextbook(textbookId: string) {
+    return request<SetCurrentTextbookResponse>('/api/learning/textbooks/current', {
+      method: 'PATCH',
+      body: JSON.stringify({ textbookId }),
+    })
+  },
+
+  async reportSelfTestToggled(wordId: string, enabled: boolean) {
+    return request<{ recorded: boolean }>('/api/events', {
+      method: 'POST',
+      body: JSON.stringify({ type: 'self_test_toggled', wordId, data: { enabled } }),
+    })
+  },
+
+  async getPublicLanding() {
+    return request<PublicLanding>('/api/public/landing')
+  },
+
+  async listPublicWords(params: {
+    textbookId?: string
+    letter?: string
+    q?: string
+    page?: number
+    pageSize?: number
+  } = {}) {
+    const search = new URLSearchParams()
+    if (params.textbookId) search.set('textbookId', params.textbookId)
+    if (params.letter) search.set('letter', params.letter)
+    if (params.q) search.set('q', params.q)
+    if (params.page) search.set('page', String(params.page))
+    if (params.pageSize) search.set('pageSize', String(params.pageSize))
+    const query = search.toString()
+    return request<PublicWordListResponse>(`/api/public/words${query ? `?${query}` : ''}`)
+  },
+
+  async getPublicWord(wordId: string) {
+    return request<PublicWordDetailResponse>(`/api/public/words/${encodeURIComponent(wordId)}`)
+  },
+
+  async getAdminStats(adminToken?: string) {
+    const headers: Record<string, string> = {}
+    if (adminToken) headers['x-admin-token'] = adminToken
+    return request<AdminStats>('/api/admin/stats', { headers })
+  },
+
   async recordLearning(sessionId: string, wordId: string) {
     return request<LearningRecordResponse>('/api/learning/records', {
       method: 'POST',
@@ -226,6 +286,10 @@ const safeMessages: Record<string, string> = {
   SESSION_INVALID: '本次学习已失效，请重新加载。',
   WORD_NOT_FOUND: '词库中不存在该单词。',
   FEEDBACK_ITEMS_REQUIRED: '请至少选择一个问题类型。',
+  TEXTBOOK_NOT_FOUND: '教材不存在或已下线。',
+  NO_WORDS_AVAILABLE: '当前没有到期复习词或未学新词。',
+  ADMIN_TOKEN_INVALID: '管理令牌无效。',
+  ADMIN_TOKEN_NOT_CONFIGURED: '生产环境需配置 ADMIN_TOKEN 才能访问看板。',
 }
 
 export function getSafeErrorMessage(error: unknown, fallback: string) {

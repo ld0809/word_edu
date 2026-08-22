@@ -4,14 +4,14 @@
 ## Architecture
 
 - 前端开发服务器默认监听所有网卡（`host: true`）的 `5173`，本机可用 `http://localhost:5173`，局域网可用 `http://<本机IP>:5173`；NestJS API 默认 `http://0.0.0.0:3001`。联合命令由 [`package.json`](../../../package.json) 的 `dev:all` 提供，前端脚本以 `frontend/` 为项目根。
-- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english.sqlite`、学习会话取词教材 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`）、音频根目录 `data/audio`；完整模板见 [`.env.example`](../../../.env.example)。
+- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english.sqlite`、新用户默认教材 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`，七册已全部开放，此值仅作为新用户初始教材）、音频根目录 `data/audio`、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 的 `x-admin-token` 校验）；完整模板见 [`.env.example`](../../../.env.example)。
 - 测试分为 `frontend/` 中的 Vitest 前端、`server/` 中的 NestJS/Vitest 服务端和 Python `unittest` 数据管线。
 
 ## API
 
 开发环境前端应访问 `/api` 相对路径，Vite 代理到本机 `127.0.0.1:3001`；因此用局域网 IP 打开前端时，API 仍走同源代理，不依赖浏览器直连 3001。开发环境 CORS 默认允许 localhost 与私有网段来源（如 `http://172.28.1.188:5173`）；生产必须把 `FRONTEND_ORIGIN` 设为精确浏览器源。健康验证可从 `GET /api/auth/me` 开始，它在无 Cookie 时应返回认证错误而不是泄露内部信息。
 
-环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量（`VOCABULARY_DB_PATH`、`LEARNING_DB_PATH`、`AUDIO_ROOT`）与学习会话教材范围变量 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`，多册库下选册前保持现状），以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
+环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量（`VOCABULARY_DB_PATH`、`LEARNING_DB_PATH`、`AUDIO_ROOT`）、新用户默认教材变量 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`，七册已全部开放，此值仅作为新用户初始教材）、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 校验），以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
 
 ## Usage
 
@@ -25,6 +25,7 @@ npm run typecheck
 npm test
 npm run test:server
 npm run build:all
+npm run build:seo
 npm run db:test
 npm run db:images
 npm run db:images:check
@@ -37,6 +38,8 @@ npm run db:check
 ```
 
 数据重建顺序和来源清单见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)。文档-only 变更至少检查 Markdown 相对链接；跨模块代码变更应运行 lint、类型检查、相关测试和构建。
+
+`npm run build:seo` 运行 [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs)，以 `dist/index.html` 为模板，从词库读取全部词条，为每个词生成 `dist/words/<id>/index.html`（含 title/description/og/JSON-LD），并生成 `dist/sitemap.xml`（首页 + `/words` + 全部词条页）和 `dist/robots.txt`（允许 `/` 和 `/words`，禁止 `/api/`、`/admin/`、`/learn`、`/onboarding`）。可通过 `--base-url` 指定站点 URL（默认 `https://word.vipke888.com`），通过 `--db` 指定词库路径。前置条件：`npm run build` 已产出 `dist/index.html`。
 
 `npm run db:memory-aids` 运行 `python3 scripts/enrich_memory_aids.py` 生成构词拆解与中文助记（人工种子 `reviewed`、自动拆分 `pending`，幂等可重复运行），回归测试位于 `scripts/test_memory_aids.py` 并已纳入 `npm run db:test`。构词/助记只作为词卡展示数据，不影响学习调度；自动生成行必须保持 pending 待复核。
 
@@ -69,12 +72,13 @@ npm run db:check
 
 nginx：`/etc/nginx/sites-enabled/word_edu`，`server_name word.vipke888.com`，`root /opt/word_edu/current/dist`，`location /api/` 反代 `http://127.0.0.1:3001`，`location /` 走 `try_files $uri /index.html`；443 SSL 由 Let's Encrypt 签发（证书 `/etc/letsencrypt/live/word.vipke888.com/`，自动续期），80 段 301 跳转 https。健康探针为 `GET /api/auth/me`，未登录应返回 401（`AUTHENTICATION_REQUIRED`）。
 
-生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。`VOCABULARY_TEXTBOOK_ID` 不配置时默认 `pep-2019-b1`，保持现有学习会话行为；将来放开选册时再改。
+生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。`VOCABULARY_TEXTBOOK_ID` 不配置时默认 `pep-2019-b1`，仅作为新用户初始教材（七册已全部开放，用户可在学习首页切换）。`ADMIN_TOKEN` 可选，配置后 `GET /api/admin/stats` 需 `x-admin-token` header 匹配此值。
 
 部署与同步脚本（均在 `scripts/`）：
 
 ```bash
 npm run build:all              # 本地验证可构建
+npm run build:seo              # 生成 SEO 静态词条页 + sitemap.xml + robots.txt（前置 build:all）
 ./scripts/deploy-release.sh    # push + 本地 rsync 工作树到新 release + 按 package.json 版本复用 node_modules（无上一版则服务器 npm ci 构建原生模块）+ 构建 + 切 current 软链 + 建 release 内 data 软链 + pm2 restart + 健康探针，失败自动回滚上一版
 ./scripts/rollback-release.sh  # 手动回滚：切 current 软链到上一 release（或 --target 指定）+ pm2 restart + 健康探针，探针失败自动切回原 current；--dry-run 只解析目标不切换。只动 release 软链，不碰 db/data 持久数据
 ./scripts/restart-production.sh # 仅 pm2 restart + 健康探针
@@ -90,5 +94,6 @@ npm run build:all              # 本地验证可构建
 - [`package.json`](../../../package.json)
 - [`server/src/app-options.ts`](../../../server/src/app-options.ts)
 - [`server/src/main.ts`](../../../server/src/main.ts)
+- [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs)
 - [`scripts/check_pep_database.py`](../../../scripts/check_pep_database.py)
 - 返回索引：[`../index.md`](../index.md)

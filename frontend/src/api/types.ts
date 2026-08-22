@@ -4,6 +4,7 @@ export interface User {
   id: string
   email: string
   learningStage: LearningStage | null
+  currentTextbookId: string | null
 }
 
 export interface AuthResponse {
@@ -188,4 +189,123 @@ export interface CreateWordFeedbackResponse {
 export interface ListWordFeedbackResponse {
   items: WordFeedbackItem[]
   summary: WordFeedbackSummaryItem[]
+}
+
+/* ---------- 教材总览（学习首页） ---------- */
+
+export interface TextbookOverviewItem {
+  id: string
+  title: string
+  label: string
+  badge: string
+  wordCount: number
+  learnedCount: number
+  percent: number
+  availableNewWords: number
+  dueReviews: number
+  current: boolean
+  status: 'learning' | 'in_progress' | 'not_started'
+}
+
+export interface TextbookOverview {
+  currentTextbookId: string
+  textbooks: TextbookOverviewItem[]
+  nextTextbook: { id: string; label: string; availableNewWords: number } | null
+  today: {
+    learnedCount: number
+    dueReviews: number
+    newWords: number
+  }
+  streakDays: number
+  dailyLearned: Array<{ day: string; count: number }>
+}
+
+export interface SetCurrentTextbookResponse {
+  user: User
+}
+
+/* ---------- 公开词条（SEO 页面） ---------- */
+
+export interface PublicTextbookSummary {
+  id: string
+  title: string
+  label: string
+  badge: string
+  wordCount: number
+}
+
+export interface PublicLanding {
+  totalWords: number
+  textbookCount: number
+  textbooks: PublicTextbookSummary[]
+}
+
+export interface PublicWordSummary {
+  id: string
+  lemma: string
+  ipa: string | null
+  partOfSpeech: string | null
+  definitionZh: string | null
+}
+
+export interface PublicWordListResponse {
+  total: number
+  page: number
+  pageSize: number
+  items: PublicWordSummary[]
+}
+
+export interface PublicWordDetail {
+  id: string
+  lemma: string
+  ipa: string | null
+  textbookId: string
+  textbookLabel: string
+  unitCode: string
+  unitTitle: string
+  definitions: Array<{ partOfSpeech: string; definitionZh: string }>
+  examples: Array<{ sentence: string; translationZh: string | null; url: string }>
+  forms: Array<{ type: string; value: string }>
+  morphology: {
+    segments: Array<{ part: string; glossZh: string | null }>
+    glossZh: string | null
+  } | null
+  mnemonic: string | null
+  imageUrl: string
+}
+
+export interface PublicWordDetailResponse {
+  word: PublicWordDetail
+}
+
+/* ---------- 管理数据看板 ---------- */
+
+export interface AdminStatsKpi {
+  dau: number
+  wau: number
+  mau: number
+  sessionCompletionRate: number | null
+}
+
+export interface AdminStats {
+  updatedAt: string
+  kpi: AdminStatsKpi
+  dauTrend: Array<{ date: string; count: number }>
+  funnel: {
+    registered: number
+    stageSelected: number
+    firstSessionStarted: number
+    firstSessionCompleted: number
+  }
+  textbookDistribution: Array<{ textbook_id: string; learners: number }>
+  feedbackByType: Array<{ issueType: string; open: number; resolved: number }>
+  retention: Array<{
+    cohort: string
+    size: number
+    d1: number
+    d3: number
+    d7: number
+    d14: number
+    d30: number
+  }>
 }

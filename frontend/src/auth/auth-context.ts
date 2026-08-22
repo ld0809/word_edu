@@ -11,6 +11,7 @@ export interface AuthContextValue {
   register: (email: string, password: string, code: string) => Promise<User>
   logout: () => Promise<void>
   updateStage: (stage: LearningStage) => Promise<User>
+  setCurrentTextbook: (textbookId: string) => Promise<User>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

@@ -1,6 +1,7 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto'
 import { HttpException, HttpStatus, Inject, Injectable } from '@nestjs/common'
 import bcrypt from 'bcryptjs'
+import { AnalyticsService } from '../analytics/analytics.service.js'
 import { APP_OPTIONS, type AppOptions } from '../app-options.js'
 import { DatabaseService } from '../database/database.service.js'
 import { throwThrottleError } from './api-throttle.exception.js'
@@ -25,6 +26,7 @@ interface UserRow {
   email: string
   password_hash: string
   learning_stage: LearningStage | null
+  current_textbook_id: string | null
 }
 
 interface VerificationCodeRow {
@@ -71,6 +73,7 @@ export class AuthService {
   constructor(
     @Inject(DatabaseService) private readonly databases: DatabaseService,
     @Inject(APP_OPTIONS) private readonly options: AppOptions,
+    @Inject(AnalyticsService) private readonly analytics: AnalyticsService,
   ) {}
 
   async requestVerificationCode(rawEmail: string, clientIp: string) {
@@ -214,6 +217,7 @@ export class AuthService {
     if (result.error) {
       throwApiError(result.error.status, result.error.code, result.error.message, result.error.details)
     }
+    this.analytics.track('register', result.auth.user.id, {})
     return result.auth
   }
 
@@ -224,7 +228,7 @@ export class AuthService {
     this.reserveLoginAttempt(requestId, email, clientIp, now)
 
     const user = this.databases.learning
-      .prepare('SELECT id, email, password_hash, learning_stage FROM users WHERE email = ?')
+      .prepare('SELECT id, email, password_hash, learning_stage, current_textbook_id FROM users WHERE email = ?')
       .get(email) as UserRow | undefined
     let passwordMatches: boolean
     try {
@@ -263,6 +267,7 @@ export class AuthService {
       this.databases.learning.prepare('DELETE FROM auth_throttle_events WHERE request_id = ?').run(requestId)
     })
     finishLogin.immediate()
+    this.analytics.track('login', user.id, {})
     return { user: mapUser(user), sessionCookie }
   }
 
@@ -273,7 +278,7 @@ export class AuthService {
     const now = this.options.now().toISOString()
     const user = this.databases.learning
       .prepare(
-        `SELECT u.id, u.email, u.password_hash, u.learning_stage
+        `SELECT u.id, u.email, u.password_hash, u.learning_stage, u.current_textbook_id
          FROM sessions s
          JOIN users u ON u.id = s.user_id
          WHERE s.token_hash = ?
@@ -473,7 +478,7 @@ export class AuthService {
 
   private findUserById(userId: string): AuthenticatedUser {
     const row = this.databases.learning
-      .prepare('SELECT id, email, password_hash, learning_stage FROM users WHERE id = ?')
+      .prepare('SELECT id, email, password_hash, learning_stage, current_textbook_id FROM users WHERE id = ?')
       .get(userId) as UserRow
     return mapUser(row)
   }
@@ -502,7 +507,12 @@ export function hashSessionToken(token: string) {
 }
 
 function mapUser(row: UserRow): AuthenticatedUser {
-  return { id: row.id, email: row.email, learningStage: row.learning_stage }
+  return {
+    id: row.id,
+    email: row.email,
+    learningStage: row.learning_stage,
+    currentTextbookId: row.current_textbook_id ?? null,
+  }
 }
 
 export function throwApiError(

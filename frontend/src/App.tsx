@@ -11,10 +11,16 @@ import {
 import { AuthProvider } from './auth/AuthContext'
 import { useAuth } from './auth/auth-context'
 import { SessionLoading, SessionRestoreError } from './components/FullPageState'
+import { AdminStatsPage } from './pages/AdminStatsPage'
+import { BookOnboardingPage } from './pages/BookOnboardingPage'
+import { LandingPage } from './pages/LandingPage'
 import { LearningPage } from './pages/LearningPage'
+import { LearnHomePage } from './pages/LearnHomePage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
 import { StageSelectionPage } from './pages/StageSelectionPage'
+import { WordDetailPage } from './pages/WordDetailPage'
+import { WordsIndexPage } from './pages/WordsIndexPage'
 
 function destinationFor(stage: string | null | undefined) {
   return stage === 'high' ? '/learn' : '/onboarding/stage'
@@ -60,7 +66,7 @@ function HomeRedirect() {
       to={
         status === 'authenticated'
           ? destinationFor(user?.learningStage)
-          : '/login'
+          : '/'
       }
       replace
     />
@@ -75,7 +81,10 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<HomeRedirect />} />
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/words" element={<WordsIndexPage />} />
+      <Route path="/words/:wordId" element={<WordDetailPage />} />
+      <Route path="/admin/stats" element={<AdminStatsPage />} />
       <Route
         path="/login"
         element={
@@ -101,7 +110,23 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/onboarding/book"
+        element={
+          <ProtectedRoute needsHighSchool>
+            <BookOnboardingPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/learn"
+        element={
+          <ProtectedRoute needsHighSchool>
+            <LearnHomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/learn/session"
         element={
           <ProtectedRoute needsHighSchool>
             <LearningPage />

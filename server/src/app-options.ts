@@ -6,7 +6,7 @@ export type VerificationCodeSender = (email: string, code: string) => Promise<vo
 export interface AppOptions {
   learningDbPath: string
   vocabularyDbPath: string
-  /** Which textbook's words the learning session draws from (multi-book DB guard). */
+  /** Default textbook for users without an explicit selection; no longer restricts scheduling scope. */
   vocabularyTextbookId: string
   workspaceRoot: string
   audioRoot: string
@@ -15,6 +15,8 @@ export interface AppOptions {
   random: () => number
   sessionTokenFactory: () => string
   verificationCodeSender?: VerificationCodeSender
+  /** Shared secret for /api/admin/stats; when unset the admin API only works outside production. */
+  adminToken?: string
 }
 
 export type AppOptionsInput = Partial<AppOptions>
@@ -37,5 +39,6 @@ export function resolveAppOptions(input: AppOptionsInput = {}): AppOptions {
     random: input.random ?? Math.random,
     sessionTokenFactory: input.sessionTokenFactory ?? (() => randomBytes(32).toString('base64url')),
     verificationCodeSender: input.verificationCodeSender,
+    adminToken: input.adminToken ?? (process.env.ADMIN_TOKEN?.trim() || undefined),
   }
 }

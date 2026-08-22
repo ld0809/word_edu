@@ -1,11 +1,14 @@
 import {
+  ArrowLeftOutlined,
   LeftOutlined,
   LogoutOutlined,
   ReloadOutlined,
   RightOutlined,
+  TrophyOutlined,
 } from '@ant-design/icons'
 import { Alert, Avatar, Button, Dropdown, Progress, Result, Spin, Switch, Tag } from 'antd'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ApiError, api, getSafeErrorMessage } from '../api/client'
 import type { LearningSession } from '../api/types'
 import { useAuth } from '../auth/auth-context'
@@ -13,8 +16,11 @@ import { AppLogo } from '../components/AppLogo'
 import { WordFeedbackButton } from '../components/WordFeedbackButton'
 import { WordStudyCard } from '../components/WordStudyCard'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { extractNoWordsDetails, type NoWordsDetails } from '../utils/no-words'
 
 type PageStatus = 'loading' | 'ready' | 'error' | 'empty' | 'completed'
+
+const FIRST_SESSION_KEY = 'zhici:first-session-done'
 
 function clampIndex(index: number, itemCount: number) {
   if (itemCount === 0) return 0
@@ -29,6 +35,7 @@ function learningLoadFailureStatus(error: unknown): PageStatus {
 
 export function LearningPage() {
   const auth = useAuth()
+  const navigate = useNavigate()
   const [status, setStatus] = useState<PageStatus>('loading')
   const [session, setSession] = useState<LearningSession | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -38,6 +45,9 @@ export function LearningPage() {
   const [logoutError, setLogoutError] = useState('')
   const [loggingOut, setLoggingOut] = useState(false)
   const [selfTestEnabled, setSelfTestEnabled] = useState(false)
+  const [noWordsDetails, setNoWordsDetails] = useState<NoWordsDetails | null>(null)
+  const [switchingBook, setSwitchingBook] = useState(false)
+  const [celebrated, setCelebrated] = useState(() => localStorage.getItem(FIRST_SESSION_KEY) === '1')
   // 揭示状态按词 ID 记录：换词后自动回到未揭示，无需 effect 重置
   const [revealedWordId, setRevealedWordId] = useState<string | null>(null)
   const currentItem = session?.items[currentIndex]
@@ -51,48 +61,45 @@ export function LearningPage() {
         : '单词学习 · 知词',
   )
 
+  const applySession = useCallback((response: LearningSession) => {
+    setSession(response)
+    setCurrentIndex(clampIndex(response.currentIndex, response.items.length))
+    setRecordedWordIds(
+      new Set(response.items.filter((item) => item.recorded).map((item) => item.word.id)),
+    )
+    setStatus(response.items.length > 0 ? 'ready' : 'empty')
+  }, [])
+
   const loadSession = useCallback(async () => {
     setStatus('loading')
     setSaveError('')
+    setNoWordsDetails(null)
     try {
       const response = await api.getLearningSession()
-      setSession(response)
-      setCurrentIndex(clampIndex(response.currentIndex, response.items.length))
-      setRecordedWordIds(
-        new Set(
-          response.items.filter((item) => item.recorded).map((item) => item.word.id),
-        ),
-      )
-      setStatus(response.items.length > 0 ? 'ready' : 'empty')
+      applySession(response)
     } catch (error) {
+      setNoWordsDetails(extractNoWordsDetails(error))
       setStatus(learningLoadFailureStatus(error))
     }
-  }, [])
+  }, [applySession])
 
   useEffect(() => {
     let active = true
     void api
       .getLearningSession()
       .then((response) => {
-        if (!active) return
-        setSession(response)
-        setCurrentIndex(clampIndex(response.currentIndex, response.items.length))
-        setRecordedWordIds(
-          new Set(
-            response.items
-              .filter((item) => item.recorded)
-              .map((item) => item.word.id),
-          ),
-        )
-        setStatus(response.items.length > 0 ? 'ready' : 'empty')
+        if (active) applySession(response)
       })
       .catch((error: unknown) => {
-        if (active) setStatus(learningLoadFailureStatus(error))
+        if (active) {
+          setNoWordsDetails(extractNoWordsDetails(error))
+          setStatus(learningLoadFailureStatus(error))
+        }
       })
     return () => {
       active = false
     }
-  }, [])
+  }, [applySession])
 
   const progressPercent = useMemo(() => {
     if (!session?.items.length) return 0
@@ -102,12 +109,18 @@ export function LearningPage() {
   function handleSelfTestChange(checked: boolean) {
     setSelfTestEnabled(checked)
     setRevealedWordId(null)
+    if (currentItem) {
+      // 埋点失败不影响使用
+      void api.reportSelfTestToggled(currentItem.word.id, checked).catch(() => {})
+    }
   }
 
   function moveForward() {
     if (!session) return
     if (currentIndex >= session.items.length - 1) {
       setStatus('completed')
+      localStorage.setItem(FIRST_SESSION_KEY, '1')
+      setCelebrated(true)
       return
     }
     setCurrentIndex((index) => index + 1)
@@ -135,6 +148,8 @@ export function LearningPage() {
       })
       if (response.completed || currentIndex >= session.items.length - 1) {
         setStatus('completed')
+        localStorage.setItem(FIRST_SESSION_KEY, '1')
+        setCelebrated(true)
       } else {
         const nextIndex =
           Number.isInteger(response.currentIndex) && response.currentIndex > currentIndex
@@ -169,6 +184,11 @@ export function LearningPage() {
         <div className="learn-header-inner">
           <AppLogo />
           <div className="account-actions">
+            <Link to="/learn" className="back-home-link">
+              <Button type="text" icon={<ArrowLeftOutlined aria-hidden="true" />}>
+                学习首页
+              </Button>
+            </Link>
             <Dropdown
               trigger={['click']}
               menu={{
@@ -249,34 +269,70 @@ export function LearningPage() {
         {status === 'empty' && (
           <Result
             status="info"
-            title="今天没有待学习的单词"
-            subTitle="稍后回来，系统会根据学习记录安排复习。"
+            title={
+              noWordsDetails?.nextTextbookId
+                ? `${noWordsDetails.textbookLabel ?? '当前教材'}已学完`
+                : '今天没有待学习的单词'
+            }
+            subTitle={
+              noWordsDetails?.nextTextbookId
+                ? `恭喜学完本册！接下来可以切换到《${noWordsDetails.nextTextbookLabel ?? '下一册'}》继续学习新词。`
+                : '稍后回来，系统会根据学习记录安排复习。'
+            }
             extra={
-              <Button
-                icon={<ReloadOutlined />}
-                onClick={loadSession}
-                aria-label="刷新学习计划"
-              >
-                刷新学习计划
-              </Button>
+              noWordsDetails?.nextTextbookId ? (
+                <Button
+                  type="primary"
+                  loading={switchingBook}
+                  onClick={async () => {
+                    setSwitchingBook(true)
+                    try {
+                      await auth.setCurrentTextbook(noWordsDetails.nextTextbookId!)
+                      navigate('/learn', { replace: true })
+                    } catch (error) {
+                      setSaveError(getSafeErrorMessage(error, '教材切换失败，请重试。'))
+                    } finally {
+                      setSwitchingBook(false)
+                    }
+                  }}
+                >
+                  切换到《{noWordsDetails.nextTextbookLabel ?? '下一册'}》
+                </Button>
+              ) : (
+                <Button
+                  icon={<ReloadOutlined />}
+                  onClick={loadSession}
+                  aria-label="刷新学习计划"
+                >
+                  刷新学习计划
+                </Button>
+              )
             }
           />
         )}
 
         {status === 'completed' && (
           <Result
+            icon={<TrophyOutlined aria-hidden="true" style={{ color: '#237a57' }} />}
             status="success"
-            title="本次学习已完成"
-            subTitle="学习记录已保存，下一次会按复习节奏重新安排。"
+            title={celebrated ? '本次学习已完成' : '第一组单词学完，太棒了！'}
+            subTitle={
+              celebrated
+                ? '学习记录已保存，下一次会按复习节奏重新安排。'
+                : '你已经迈出最重要的一步。复习节奏（1/3/7/14/30 天）已排好，明天回来继续。'
+            }
             extra={
-              <Button
-                type="primary"
-                icon={<ReloadOutlined />}
-                onClick={loadSession}
-                aria-label="再学一组"
-              >
-                再学一组
-              </Button>
+              <>
+                <Button
+                  type="primary"
+                  icon={<ReloadOutlined />}
+                  onClick={loadSession}
+                  aria-label="再学一组"
+                >
+                  再学一组
+                </Button>
+                <Button onClick={() => navigate('/learn')}>返回学习首页</Button>
+              </>
             }
           />
         )}

@@ -4,23 +4,30 @@
 ## Architecture
 
 - 全局前缀、CORS、Cookie 解析和请求校验见 [`server/src/configure-app.ts`](../../../server/src/configure-app.ts)。
-- 路由控制器分布在 [`server/src/auth/auth.controller.ts`](../../../server/src/auth/auth.controller.ts)、[`server/src/users/users.controller.ts`](../../../server/src/users/users.controller.ts)、[`server/src/learning/learning.controller.ts`](../../../server/src/learning/learning.controller.ts) 和 [`server/src/audio/audio.controller.ts`](../../../server/src/audio/audio.controller.ts)。
+- 路由控制器分布在 [`server/src/auth/auth.controller.ts`](../../../server/src/auth/auth.controller.ts)、[`server/src/users/users.controller.ts`](../../../server/src/users/users.controller.ts)、[`server/src/learning/learning.controller.ts`](../../../server/src/learning/learning.controller.ts)、[`server/src/analytics/analytics.controller.ts`](../../../server/src/analytics/analytics.controller.ts)、[`server/src/public/public.controller.ts`](../../../server/src/public/public.controller.ts) 和 [`server/src/audio/audio.controller.ts`](../../../server/src/audio/audio.controller.ts)。
 - 浏览器客户端统一通过 [`frontend/src/api/client.ts`](../../../frontend/src/api/client.ts) 发起 `credentials: include` 请求，并把 401 通知认证上下文。
 
 ## API
 
 | 方法 | 路径 | 认证 | 作用 |
 | --- | --- | --- | --- |
-| `GET` | `/api/auth/me` | 是 | 返回 `{ user }` |
+| `GET` | `/api/auth/me` | 是 | 返回 `{ user }`（含 `currentTextbookId`） |
 | `POST` | `/api/auth/verification-codes` | 否 | 请求注册验证码，返回过期/重发秒数，开发环境额外返回验证码 |
-| `POST` | `/api/auth/register` | 否 | 邮箱、密码、验证码注册并设置会话 Cookie |
-| `POST` | `/api/auth/login` | 否 | 邮箱密码登录并设置会话 Cookie |
+| `POST` | `/api/auth/register` | 否 | 邮箱、密码、验证码注册并设置会话 Cookie，触发 `register` 埋点 |
+| `POST` | `/api/auth/login` | 否 | 邮箱密码登录并设置会话 Cookie，触发 `login` 埋点 |
 | `POST` | `/api/auth/logout` | 否 | 失效服务端会话并清理 Cookie，HTTP 204 |
-| `PATCH` | `/api/users/me/stage` | 是 | 当前只支持 `{ stage: "high" }` |
-| `GET` | `/api/learning/session` | 是 | 获取/创建会话及完整词卡数据 |
-| `POST` | `/api/learning/records` | 是 | 记录 `{ sessionId, wordId, score?, processData? }` |
-| `POST` | `/api/learning/feedback` | 是 | 提交词条问题反馈 `{ wordId, sessionId?, items: [{ issueType, note? }] }`，支持一次多选多种问题 |
+| `PATCH` | `/api/users/me/stage` | 是 | 当前只支持 `{ stage: "high" }`，触发 `stage_selected` 埋点 |
+| `GET` | `/api/learning/textbooks` | 是 | 返回 7 册教材概览（各册进度、今日学习、streak） |
+| `PATCH` | `/api/learning/textbooks/current` | 是 | 设置当前教材 `{ textbookId }`，关闭活动会话，触发 `textbook_selected` 埋点 |
+| `GET` | `/api/learning/session` | 是 | 获取/创建会话及完整词卡数据（按用户当前教材取词），触发 `session_start` 埋点 |
+| `POST` | `/api/learning/records` | 是 | 记录 `{ sessionId, wordId, score?, processData? }`，触发 `word_recorded` 埋点 |
+| `POST` | `/api/learning/feedback` | 是 | 提交词条问题反馈 `{ wordId, sessionId?, items: [{ issueType, note? }] }`，支持一次多选多种问题，触发 `feedback_submitted` 埋点 |
 | `GET` | `/api/learning/feedback` | 是 | 按 `issueType/status/wordId` 筛选反馈，返回 `items` 与按词聚合的 `summary` |
+| `POST` | `/api/events` | 否 | 前端埋点上报，当前仅接受 `{ type: "self_test_toggled", payload: {...} }` |
+| `GET` | `/api/admin/stats` | Token | 管理看板数据（dau/wau/mau/漏斗/留存/教材分布/反馈），需 `x-admin-token` header |
+| `GET` | `/api/landing` | 否 | 公开着陆页数据（总词数、各册概况、品牌信息） |
+| `GET` | `/api/words` | 否 | 公开词条列表分页（支持 `textbook`、`letter`、`search`、`page`、`pageSize` 查询参数） |
+| `GET` | `/api/words/:id` | 否 | 公开词条详情（含 `lemma`、`ipa`、`definitions`、`senses`、`textbookTitle`） |
 | `GET` | `/api/audio/:wordId` | 是 | 流式返回已下载且待审核的词条音频 |
 
 学习会话响应的核心结构：
@@ -97,12 +104,20 @@ curl -i -b /tmp/learning.cookies http://localhost:3001/api/learning/session
 - 非生产环境会在 `items[].word` 上附加可选字段 `lastLearnedAt`（ISO 时间或 `null`）；生产环境不返回该字段，前端仅在开发构建中展示。
 - 词条反馈 `items[].issueType` 仅允许 `image_mismatch`、`definition_incomplete`、`forms_incomplete`、`example_error`；同一请求可多选，服务端按问题类型去重后各写一条记录。`items[].note` 可选，最多 500 字，用于说明改进方向。默认列表筛选 `status=open`。反馈写入学习库 `word_feedback` 表，供后续按问题类型集中优化。
 - 认证/学习/音频路由的受保护状态由 `AuthGuard` 决定；错误码是客户端契约，不可随意改名。
-- 对外公开文档当前未配置：仓库没有 `docs/robots.txt`，本条目只作为项目内部契约。
+- `GET /api/learning/textbooks` 返回 `TextbookOverview`，包含 7 册 `TextbookSummary`（每册 `id`、`title`、`totalWords`、`learnedWords`、`progress`）以及 `currentTextbookId`、`todayLearned`、`streakDays`。
+- `PATCH /api/learning/textbooks/current` 接受 `{ textbookId }`，教材 ID 必须在 `TEXTBOOK_ORDER`（b1/b2/b3/x1/x2/x3/x4）中；切换时关闭当前活动会话。
+- `POST /api/events` 当前仅接受 `type: "self_test_toggled"`，其余事件类型由服务端在对应业务流程中自动埋点（`register`/`login`/`stage_selected`/`session_start`/`word_recorded`/`feedback_submitted`/`textbook_selected`）。
+- `GET /api/admin/stats` 需 `x-admin-token` header 匹配 `ADMIN_TOKEN` 环境变量，返回 dau/wau/mau、注册→学习漏斗、次日留存、教材分布和反馈聚合；无 token 或不匹配返回 401。
+- `GET /api/landing`、`GET /api/words`、`GET /api/words/:id` 是公开接口，无需认证；供 SEO 着陆页和词条详情页 SPA 渲染，也供构建期预渲染脚本 [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs) 生成静态 HTML。
+- 对外公开文档：`dist/sitemap.xml` 和 `dist/robots.txt` 由 `npm run build:seo` 生成；`robots.txt` 允许 `/` 和 `/words`，禁止 `/api/`、`/admin/`、`/learn`、`/onboarding`。
 
 ## Sources
 
 - [`server/src/configure-app.ts`](../../../server/src/configure-app.ts)
 - [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts)
+- [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)
+- [`server/src/analytics/analytics.service.ts`](../../../server/src/analytics/analytics.service.ts)
+- [`server/src/public/public.service.ts`](../../../server/src/public/public.service.ts)
 - [`frontend/src/api/client.ts`](../../../frontend/src/api/client.ts)
 - [`frontend/src/api/types.ts`](../../../frontend/src/api/types.ts)
 - 返回索引：[`../index.md`](../index.md)

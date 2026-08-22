@@ -163,6 +163,7 @@ describe('learning API', () => {
       recordedAt: '2026-08-09T08:00:00.000Z',
       currentIndex: 1,
       completed: false,
+      itemType: 'new',
     })
     expect(concurrentRetry.body).toEqual(recorded.body)
 
@@ -724,6 +725,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
   )
   const database = new Database(databasePath)
   database.exec(`
+    CREATE TABLE textbooks (id TEXT PRIMARY KEY, title TEXT NOT NULL);
     CREATE TABLE units (id TEXT PRIMARY KEY, code TEXT NOT NULL, title TEXT NOT NULL, ordinal INTEGER NOT NULL);
     CREATE TABLE word_entries (
       id TEXT PRIMARY KEY,
@@ -803,6 +805,7 @@ function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
       captured_at TEXT NOT NULL,
       verification_status TEXT NOT NULL
     );
+    INSERT INTO textbooks VALUES ('pep-2019-b1', '普通高中教科书·英语（必修第一册）');
     INSERT INTO units VALUES ('unit-a', 'u1', 'Unit One', 1), ('unit-b', 'u2', 'Unit Two', 2);
     INSERT INTO sources VALUES ('source-tatoeba-cc-sentences', 'Tatoeba');
   `)

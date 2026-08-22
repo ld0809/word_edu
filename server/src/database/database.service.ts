@@ -53,6 +53,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         email TEXT NOT NULL UNIQUE,
         password_hash TEXT NOT NULL,
         learning_stage TEXT CHECK (learning_stage IS NULL OR learning_stage IN ('elementary', 'middle', 'high')),
+        current_textbook_id TEXT,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
       );
@@ -85,6 +86,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         id TEXT PRIMARY KEY,
         user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         unit_id TEXT,
+        textbook_id TEXT,
         status TEXT NOT NULL CHECK (status IN ('active', 'completed')),
         current_index INTEGER NOT NULL DEFAULT 0,
         created_at TEXT NOT NULL,
@@ -141,6 +143,14 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         resolved_at TEXT
       );
 
+      CREATE TABLE IF NOT EXISTS events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id TEXT,
+        event_type TEXT NOT NULL,
+        event_data TEXT,
+        created_at TEXT NOT NULL
+      );
+
       CREATE INDEX IF NOT EXISTS idx_verification_codes_email_requested
         ON verification_codes(email, requested_at DESC);
       CREATE INDEX IF NOT EXISTS idx_sessions_token_hash ON sessions(token_hash);
@@ -158,6 +168,22 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         ON word_feedback(issue_type, status, created_at DESC);
       CREATE INDEX IF NOT EXISTS idx_word_feedback_word_status
         ON word_feedback(word_id, status, created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_events_type_created
+        ON events(event_type, created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_events_user_created
+        ON events(user_id, created_at DESC);
     `)
+    this.addColumnIfMissing('users', 'current_textbook_id', 'TEXT')
+    this.addColumnIfMissing('learning_sessions', 'textbook_id', 'TEXT')
+  }
+
+  /** SQLite CREATE TABLE IF NOT EXISTS cannot evolve existing tables; add columns for upgrades. */
+  private addColumnIfMissing(table: string, column: string, definition: string) {
+    const columns = this.learning.prepare(`PRAGMA table_info(${table})`).all() as Array<{
+      name: string
+    }>
+    if (!columns.some((row) => row.name === column)) {
+      this.learning.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`)
+    }
   }
 }

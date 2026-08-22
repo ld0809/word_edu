@@ -1,10 +1,11 @@
-import { Body, Controller, Get, Inject, Post, Query, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, Inject, Patch, Post, Query, Req, UseGuards } from '@nestjs/common'
 import { AuthGuard } from '../auth/auth.guard.js'
 import type { AuthenticatedRequest } from '../auth/auth.types.js'
 import {
   CreateLearningRecordDto,
   CreateWordFeedbackDto,
   ListWordFeedbackQueryDto,
+  SetCurrentTextbookDto,
 } from './learning.dto.js'
 import { LearningService } from './learning.service.js'
 
@@ -12,6 +13,19 @@ import { LearningService } from './learning.service.js'
 @UseGuards(AuthGuard)
 export class LearningController {
   constructor(@Inject(LearningService) private readonly learningService: LearningService) {}
+
+  @Get('textbooks')
+  getTextbookOverview(@Req() request: AuthenticatedRequest) {
+    return this.learningService.getTextbookOverview(request.user)
+  }
+
+  @Patch('textbooks/current')
+  setCurrentTextbook(
+    @Req() request: AuthenticatedRequest,
+    @Body() body: SetCurrentTextbookDto,
+  ) {
+    return this.learningService.setCurrentTextbook(request.user, body)
+  }
 
   @Get('session')
   getSession(@Req() request: AuthenticatedRequest) {

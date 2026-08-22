@@ -48,7 +48,7 @@ export function StageSelectionPage() {
     setErrorMessage('')
     try {
       await auth.updateStage(selectedStage)
-      navigate('/learn', { replace: true })
+      navigate('/onboarding/book', { replace: true })
     } catch (error) {
       setErrorMessage(
         getSafeErrorMessage(error, '学习阶段保存失败，请稍后重试。'),

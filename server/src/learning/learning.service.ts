@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { Inject, Injectable } from '@nestjs/common'
+import { AnalyticsService } from '../analytics/analytics.service.js'
 import { APP_OPTIONS, type AppOptions } from '../app-options.js'
 import { throwApiError } from '../auth/auth.service.js'
 import type { AuthenticatedUser } from '../auth/auth.types.js'
@@ -8,6 +9,7 @@ import type {
   CreateLearningRecordDto,
   CreateWordFeedbackDto,
   ListWordFeedbackQueryDto,
+  SetCurrentTextbookDto,
   WordFeedbackIssueType,
   WordFeedbackStatus,
 } from './learning.dto.js'
@@ -15,16 +17,19 @@ import {
   SESSION_NEW_LIMIT,
   SESSION_REVIEW_LIMIT,
   SESSION_WORD_LIMIT,
+  calculateDueAt,
   selectLearningItems,
   type LearningHistory,
   type UnlearnedWord,
 } from './scheduler.js'
+import { TEXTBOOK_ORDER, textbookBadge, textbookLabel, textbookOrderIndex } from './textbooks.js'
 import { createWordImageUrlLoader } from './word-image-manifest.js'
 
 interface LearningSessionRow {
   id: string
   user_id: string
   unit_id: string | null
+  textbook_id: string | null
   status: 'active' | 'completed'
   current_index: number
 }
@@ -61,6 +66,23 @@ interface VocabularyCandidateRow {
   word_id: string
   unit_id: string
   display_order: number | null
+}
+
+interface TextbookRow {
+  id: string
+  title: string
+}
+
+interface TextbookWordCountRow {
+  textbook_id: string
+  count: number
+}
+
+interface HistoryTextbookRow {
+  word_id: string
+  textbook_id: string
+  learning_count: number
+  last_learned_at: string
 }
 
 interface VocabularySenseRow {
@@ -180,8 +202,105 @@ export class LearningService {
   constructor(
     @Inject(DatabaseService) private readonly databases: DatabaseService,
     @Inject(APP_OPTIONS) private readonly options: AppOptions,
+    @Inject(AnalyticsService) private readonly analytics: AnalyticsService,
   ) {
     this.getNetworkWordImageUrls = createWordImageUrlLoader(this.options.workspaceRoot)
+  }
+
+  /** Per-book progress overview plus today's learning numbers for the learn home page. */
+  getTextbookOverview(user: AuthenticatedUser) {
+    this.assertLearningEnabled(user)
+    const now = this.options.now()
+    const books = this.listTextbooks()
+    const wordCounts = this.countWordsByTextbook()
+    const learnedByBook = this.countLearnedWordsByTextbook(user.id)
+    const historyByBook = this.getHistoryByTextbook(user.id)
+
+    const currentTextbookId = this.resolveCurrentTextbookId(user.currentTextbookId, books)
+    const bookItems = books.map((book) => {
+      const total = wordCounts.get(book.id) ?? 0
+      const learned = learnedByBook.get(book.id) ?? 0
+      const history = historyByBook.get(book.id) ?? []
+      const dueReviews = history.filter(
+        (item) => calculateDueAt(new Date(item.last_learned_at), item.learning_count) <= now,
+      ).length
+      return {
+        id: book.id,
+        title: book.title,
+        label: textbookLabel(book.id),
+        badge: textbookBadge(book.id),
+        wordCount: total,
+        learnedCount: learned,
+        percent: total > 0 ? Math.round((learned / total) * 100) : 0,
+        availableNewWords: Math.max(0, total - learned),
+        dueReviews,
+        current: book.id === currentTextbookId,
+        status:
+          book.id === currentTextbookId
+            ? ('learning' as const)
+            : learned > 0
+              ? ('in_progress' as const)
+              : ('not_started' as const),
+      }
+    })
+
+    const nextBook =
+      bookItems.find(
+        (book) =>
+          textbookOrderIndex(book.id) > textbookOrderIndex(currentTextbookId) &&
+          book.availableNewWords > 0,
+      ) ?? null
+    const currentBook = bookItems.find((book) => book.current)!
+
+    const todayKey = now.toISOString().slice(0, 10)
+    const recordDays = this.databases.learning
+      .prepare(
+        `SELECT substr(learned_at, 1, 10) AS day, COUNT(*) AS count
+         FROM learning_records
+         WHERE user_id = ?
+         GROUP BY day`,
+      )
+      .all(user.id) as Array<{ day: string; count: number }>
+    const todayLearned = recordDays.find((row) => row.day === todayKey)?.count ?? 0
+
+    return {
+      currentTextbookId,
+      textbooks: bookItems,
+      nextTextbook: nextBook
+        ? { id: nextBook.id, label: nextBook.label, availableNewWords: nextBook.availableNewWords }
+        : null,
+      today: {
+        learnedCount: todayLearned,
+        dueReviews: currentBook.dueReviews,
+        newWords: currentBook.availableNewWords,
+      },
+      streakDays: this.calculateStreakDays(recordDays, now),
+      dailyLearned: this.lastSevenDays(now, recordDays),
+    }
+  }
+
+  /** Switch the user's current textbook; closes the active session so the next one draws from the new book. */
+  setCurrentTextbook(user: AuthenticatedUser, input: SetCurrentTextbookDto) {
+    this.assertLearningEnabled(user)
+    const books = this.listTextbooks()
+    const book = books.find((item) => item.id === input.textbookId)
+    if (!book) {
+      throwApiError(404, 'TEXTBOOK_NOT_FOUND', '教材不存在', {
+        availableTextbookIds: books.map((item) => item.id),
+      })
+    }
+    const now = this.options.now()
+    this.databases.learning
+      .prepare('UPDATE users SET current_textbook_id = ?, updated_at = ? WHERE id = ?')
+      .run(input.textbookId, now.toISOString(), user.id)
+    this.databases.learning
+      .prepare(
+        `UPDATE learning_sessions
+         SET status = 'completed', completed_at = COALESCE(completed_at, ?)
+         WHERE user_id = ? AND status = 'active'`,
+      )
+      .run(now.toISOString(), user.id)
+    return { user: { ...user, currentTextbookId: input.textbookId } }
   }
 
   getOrCreateSession(user: AuthenticatedUser) {
@@ -192,20 +311,8 @@ export class LearningService {
     }
 
     const now = this.options.now()
-    const historyRows = this.databases.learning
-      .prepare(
-        `SELECT word_id, COUNT(*) AS learning_count, MAX(learned_at) AS last_learned_at
-         FROM learning_records
-         WHERE user_id = ?
-         GROUP BY word_id`,
-      )
-      .all(user.id) as HistoryRow[]
-    const history: LearningHistory[] = historyRows.map((row) => ({
-      wordId: row.word_id,
-      learningCount: row.learning_count,
-      lastLearnedAt: new Date(row.last_learned_at),
-    }))
-    const learnedWordIds = new Set(history.map((item) => item.wordId))
+    const books = this.listTextbooks()
+    const textbookId = this.resolveCurrentTextbookId(user.currentTextbookId, books)
     const vocabularyRows = this.databases.vocabulary
       .prepare(
         `SELECT w.id AS word_id, w.unit_id, COALESCE(w.display_order, 2147483647) AS display_order
@@ -214,7 +321,25 @@ export class LearningService {
          WHERE w.textbook_id = ?
          ORDER BY u.ordinal, display_order, w.id`,
       )
-      .all(this.options.vocabularyTextbookId) as VocabularyCandidateRow[]
+      .all(textbookId) as VocabularyCandidateRow[]
+    // 词表在 vocabulary 库、学习记录在 learning 库，SQLite 无法跨库 JOIN；在内存中按当前册过滤
+    const textbookWordIds = new Set(vocabularyRows.map((row) => row.word_id))
+    const historyRows = this.databases.learning
+      .prepare(
+        `SELECT word_id, COUNT(*) AS learning_count, MAX(learned_at) AS last_learned_at
+         FROM learning_records
+         WHERE user_id = ?
+         GROUP BY word_id`,
+      )
+      .all(user.id) as HistoryRow[]
+    const history: LearningHistory[] = historyRows
+      .filter((row) => textbookWordIds.has(row.word_id))
+      .map((row) => ({
+        wordId: row.word_id,
+        learningCount: row.learning_count,
+        lastLearnedAt: new Date(row.last_learned_at),
+      }))
+    const learnedWordIds = new Set(history.map((item) => item.wordId))
     const unlearned: UnlearnedWord[] = vocabularyRows
       .filter((word) => !learnedWordIds.has(word.word_id))
       .map((word) => ({
@@ -233,7 +358,7 @@ export class LearningService {
     })
 
     if (scheduled.length === 0) {
-      throwApiError(404, 'NO_WORDS_AVAILABLE', '当前没有到期复习词或未学新词')
+      this.throwNoWordsError(user.id, textbookId, books, now)
     }
 
     const unlearnedById = new Map(unlearned.map((word) => [word.wordId, word]))
@@ -244,10 +369,10 @@ export class LearningService {
     const persistSession = this.databases.learning.transaction(() => {
       this.databases.learning
         .prepare(
-          `INSERT INTO learning_sessions (id, user_id, unit_id, status, current_index, created_at)
-           VALUES (?, ?, ?, 'active', 0, ?)`,
+          `INSERT INTO learning_sessions (id, user_id, unit_id, textbook_id, status, current_index, created_at)
+           VALUES (?, ?, ?, ?, 'active', 0, ?)`,
         )
-        .run(sessionId, user.id, unitId, now.toISOString())
+        .run(sessionId, user.id, unitId, textbookId, now.toISOString())
       const insertItem = this.databases.learning.prepare(
         `INSERT INTO learning_session_items (id, session_id, position, word_id, item_type)
          VALUES (?, ?, ?, ?, ?)`,
@@ -257,6 +382,12 @@ export class LearningService {
       })
     })
     persistSession()
+    this.analytics.track('session_start', user.id, {
+      sessionId,
+      textbookId,
+      reviewCount: scheduled.filter((item) => item.kind === 'review').length,
+      newCount: scheduled.filter((item) => item.kind === 'new').length,
+    })
 
     return this.serializeSession(this.findSessionForUser(sessionId, user.id)!)
   }
@@ -320,6 +451,13 @@ export class LearningService {
         }
       })
     })()
+
+    this.analytics.track('feedback_submitted', user.id, {
+      wordId: vocabularyWord.id,
+      lemma: vocabularyWord.lemma,
+      sessionId,
+      issueTypes: created.map((item) => item.issueType),
+    })
 
     return {
       wordId: vocabularyWord.id,
@@ -497,10 +635,193 @@ export class LearningService {
         recordedAt: persisted.learned_at,
         currentIndex: progress.currentIndex,
         completed: progress.completed,
+        itemType: item.item_type,
       }
     })
 
-    return persistRecord.immediate()
+    const result = persistRecord.immediate()
+    this.analytics.track('word_recorded', user.id, {
+      sessionId: input.sessionId,
+      wordId: input.wordId,
+      itemType: result.itemType,
+      score: input.score ?? null,
+    })
+    if (result.completed) {
+      const sessionRow = this.databases.learning
+        .prepare('SELECT textbook_id FROM learning_sessions WHERE id = ?')
+        .get(input.sessionId) as { textbook_id: string | null } | undefined
+      this.analytics.track('session_complete', user.id, {
+        sessionId: input.sessionId,
+        textbookId: sessionRow?.textbook_id ?? null,
+      })
+    }
+    return result
+  }
+
+  /** All textbooks from the vocabulary DB, in recommended learning order. */
+  private listTextbooks(): TextbookRow[] {
+    const rows = this.databases.vocabulary
+      .prepare('SELECT id, title FROM textbooks')
+      .all() as TextbookRow[]
+    return rows.sort(
+      (left, right) =>
+        textbookOrderIndex(left.id) - textbookOrderIndex(right.id) ||
+        left.id.localeCompare(right.id),
+    )
+  }
+
+  private countWordsByTextbook(): Map<string, number> {
+    const rows = this.databases.vocabulary
+      .prepare(
+        `SELECT textbook_id, COUNT(*) AS count FROM word_entries GROUP BY textbook_id`,
+      )
+      .all() as TextbookWordCountRow[]
+    return new Map(rows.map((row) => [row.textbook_id, row.count]))
+  }
+
+  /** word_id → textbook_id 映射（来自 vocabulary 库，用于 learning 库结果的内存关联）。 */
+  private wordTextbookIndex(): Map<string, string> {
+    const rows = this.databases.vocabulary
+      .prepare('SELECT id, textbook_id FROM word_entries')
+      .all() as Array<{ id: string; textbook_id: string }>
+    return new Map(rows.map((row) => [row.id, row.textbook_id]))
+  }
+
+  private countLearnedWordsByTextbook(userId: string): Map<string, number> {
+    const wordToTextbook = this.wordTextbookIndex()
+    // 每个词一行（GROUP BY word_id），按册累加即「已学词数」
+    const rows = this.databases.learning
+      .prepare(
+        `SELECT DISTINCT word_id
+         FROM learning_records
+         WHERE user_id = ?`,
+      )
+      .all(userId) as Array<{ word_id: string }>
+    const result = new Map<string, number>()
+    for (const row of rows) {
+      const textbookId = wordToTextbook.get(row.word_id)
+      if (!textbookId) continue
+      result.set(textbookId, (result.get(textbookId) ?? 0) + 1)
+    }
+    return result
+  }
+
+  private getHistoryByTextbook(userId: string): Map<string, HistoryTextbookRow[]> {
+    const wordToTextbook = this.wordTextbookIndex()
+    const rows = this.databases.learning
+      .prepare(
+        `SELECT word_id, COUNT(*) AS learning_count, MAX(learned_at) AS last_learned_at
+         FROM learning_records
+         WHERE user_id = ?
+         GROUP BY word_id`,
+      )
+      .all(userId) as Array<{
+      word_id: string
+      learning_count: number
+      last_learned_at: string
+    }>
+    const result = new Map<string, HistoryTextbookRow[]>()
+    for (const word of rows) {
+      const textbookId = wordToTextbook.get(word.word_id)
+      if (!textbookId) continue
+      const row: HistoryTextbookRow = {
+        word_id: word.word_id,
+        textbook_id: textbookId,
+        learning_count: word.learning_count,
+        last_learned_at: word.last_learned_at,
+      }
+      const list = result.get(textbookId)
+      if (list) {
+        list.push(row)
+      } else {
+        result.set(textbookId, [row])
+      }
+    }
+    return result
+  }
+
+  /** User's explicit choice wins; otherwise fall back to the configured default, then the first book. */
+  private resolveCurrentTextbookId(
+    currentTextbookId: string | null | undefined,
+    books: TextbookRow[],
+  ): string {
+    if (currentTextbookId && books.some((book) => book.id === currentTextbookId)) {
+      return currentTextbookId
+    }
+    if (
+      this.options.vocabularyTextbookId &&
+      books.some((book) => book.id === this.options.vocabularyTextbookId)
+    ) {
+      return this.options.vocabularyTextbookId
+    }
+    return books[0]?.id ?? (TEXTBOOK_ORDER as readonly string[])[0]
+  }
+
+  /** Consecutive-day learning streak ending today (or yesterday). */
+  private calculateStreakDays(
+    recordDays: Array<{ day: string; count: number }>,
+    now: Date,
+  ): number {
+    const days = new Set(recordDays.filter((row) => row.count > 0).map((row) => row.day))
+    if (days.size === 0) return 0
+    const todayKey = now.toISOString().slice(0, 10)
+    const yesterdayKey = new Date(now.getTime() - 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10)
+    let cursor = days.has(todayKey) ? todayKey : days.has(yesterdayKey) ? yesterdayKey : null
+    if (!cursor) return 0
+    let streak = 0
+    while (cursor && days.has(cursor)) {
+      streak += 1
+      const previousDay = new Date(new Date(`${cursor}T00:00:00.000Z`).getTime() - 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10)
+      cursor = days.has(previousDay) ? previousDay : null
+    }
+    return streak
+  }
+
+  private lastSevenDays(
+    now: Date,
+    recordDays: Array<{ day: string; count: number }>,
+  ): Array<{ day: string; count: number }> {
+    const countByDay = new Map(recordDays.map((row) => [row.day, row.count]))
+    const days: Array<{ day: string; count: number }> = []
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const day = new Date(now.getTime() - offset * 24 * 60 * 60 * 1000)
+        .toISOString()
+        .slice(0, 10)
+      days.push({ day, count: countByDay.get(day) ?? 0 })
+    }
+    return days
+  }
+
+  /**
+   * No schedulable words in the current book. If another book still has new
+   * words, point the client at it so the UI can offer a one-tap switch.
+   */
+  private throwNoWordsError(
+    userId: string,
+    textbookId: string,
+    books: TextbookRow[],
+    now: Date,
+  ): never {
+    const wordCounts = this.countWordsByTextbook()
+    const learnedByBook = this.countLearnedWordsByTextbook(userId)
+    const nextBook =
+      books.find(
+        (book) =>
+          book.id !== textbookId &&
+          textbookOrderIndex(book.id) > textbookOrderIndex(textbookId) &&
+          (wordCounts.get(book.id) ?? 0) - (learnedByBook.get(book.id) ?? 0) > 0,
+      ) ?? null
+    throwApiError(404, 'NO_WORDS_AVAILABLE', '当前教材没有到期复习词或未学新词', {
+      textbookId,
+      textbookLabel: textbookLabel(textbookId),
+      nextTextbookId: nextBook?.id ?? null,
+      nextTextbookLabel: nextBook ? textbookLabel(nextBook.id) : null,
+      now: now.toISOString(),
+    })
   }
 
   private assertLearningEnabled(user: AuthenticatedUser) {

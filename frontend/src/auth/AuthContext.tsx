@@ -82,6 +82,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(response.user)
         return response.user
       },
+      async setCurrentTextbook(textbookId) {
+        const response = await api.setCurrentTextbook(textbookId)
+        setUser(response.user)
+        return response.user
+      },
     }),
     [refresh, status, user],
   )

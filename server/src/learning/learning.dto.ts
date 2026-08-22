@@ -67,6 +67,12 @@ export class CreateWordFeedbackDto {
   items!: CreateWordFeedbackItemDto[]
 }
 
+export class SetCurrentTextbookDto {
+  @IsString()
+  @MaxLength(100)
+  textbookId!: string
+}
+
 export class ListWordFeedbackQueryDto {
   @IsOptional()
   @IsIn(WORD_FEEDBACK_ISSUE_TYPES)
