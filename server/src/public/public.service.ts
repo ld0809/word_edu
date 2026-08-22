@@ -1,7 +1,12 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { APP_OPTIONS, type AppOptions } from '../app-options.js'
 import { DatabaseService } from '../database/database.service.js'
-import { textbookBadge, textbookLabel, textbookOrderIndex } from '../learning/textbooks.js'
+import {
+  isTextbookDeprecated,
+  textbookBadge,
+  textbookLabel,
+  textbookOrderIndex,
+} from '../learning/textbooks.js'
 
 export interface PublicWordSummary {
   id: string
@@ -54,12 +59,8 @@ export class PublicService {
   ) {}
 
   landing() {
-    const totalWords = (
-      this.databases.vocabulary.prepare('SELECT COUNT(*) AS n FROM word_entries').get() as {
-        n: number
-      }
-    ).n
     const textbooks = this.listTextbooks()
+    const totalWords = textbooks.reduce((sum, book) => sum + book.word_count, 0)
     return {
       totalWords,
       textbookCount: textbooks.length,
@@ -73,6 +74,7 @@ export class PublicService {
     }
   }
 
+  /** Public catalog list; hidden legacy books are filtered out but their words stay queryable. */
   listTextbooks(): PublicTextbookRow[] {
     const rows = this.databases.vocabulary
       .prepare(
@@ -83,11 +85,13 @@ export class PublicService {
          ORDER BY t.id`,
       )
       .all() as PublicTextbookRow[]
-    return rows.sort(
-      (left, right) =>
-        textbookOrderIndex(left.id) - textbookOrderIndex(right.id) ||
-        left.id.localeCompare(right.id),
-    )
+    return rows
+      .filter((row) => !isTextbookDeprecated(row.id))
+      .sort(
+        (left, right) =>
+          textbookOrderIndex(left.id) - textbookOrderIndex(right.id) ||
+          left.id.localeCompare(right.id),
+      )
   }
 
   listWords(query: {

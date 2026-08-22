@@ -31,6 +31,7 @@
 - 最终覆盖：例句 669/697（96%）、词形 1170 行、同义词 103 行/96 词条、构词 28、助记 111（多单词素词属预期）
 - 备份：db/pep_senior_high_english.sqlite.bak-2024enrich、data/raw/pep-tatoeba-examples.json.bak-20260822
 - 全库基线：21 册 / 4155 词条；db:check failures: []
+- **2024 新版仅 6 册的原因**：新教材按教育部计划逐年替换（2024 秋三上起 → 2026 秋五六年级全面启用），五下、六下尚未出版，预计 2027 年春季学期上市；届时补齐流程 = 采集词表 → pep_2024_book_config.py 加两册 → import_pep_2024_vocabulary.py → Edge TTS → enrich_pep_2024.py（管线现成）。过渡期五下/六下学生仍用旧版 pep-primary-5b/6b（库中已有）
 
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡

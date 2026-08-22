@@ -17,7 +17,7 @@
 | `POST` | `/api/auth/login` | 否 | 邮箱密码登录并设置会话 Cookie，触发 `login` 埋点 |
 | `POST` | `/api/auth/logout` | 否 | 失效服务端会话并清理 Cookie，HTTP 204 |
 | `PATCH` | `/api/users/me/stage` | 是 | 支持 `{ stage: "elementary" | "high" }`（`middle` 暂未开放），触发 `stage_selected` 埋点 |
-| `GET` | `/api/learning/textbooks` | 是 | 返回用户本阶段教材概览（小学 8 册或高中 7 册，含各册进度、今日学习、streak） |
+| `GET` | `/api/learning/textbooks` | 是 | 返回用户本阶段教材概览（小学可见 8 册或高中 7 册，含各册进度、今日学习、streak） |
 | `PATCH` | `/api/learning/textbooks/current` | 是 | 设置当前教材 `{ textbookId }`，关闭活动会话，触发 `textbook_selected` 埋点 |
 | `GET` | `/api/learning/session` | 是 | 获取/创建会话及完整词卡数据（按用户当前教材取词），触发 `session_start` 埋点 |
 | `POST` | `/api/learning/records` | 是 | 记录 `{ sessionId, wordId, score?, processData? }`，触发 `word_recorded` 埋点 |
@@ -110,11 +110,11 @@ curl -i -b /tmp/learning.cookies http://localhost:3001/api/learning/session
 - 非生产环境会在 `items[].word` 上附加可选字段 `lastLearnedAt`（ISO 时间或 `null`）；生产环境不返回该字段，前端仅在开发构建中展示。
 - 词条反馈 `items[].issueType` 仅允许 `image_mismatch`、`definition_incomplete`、`forms_incomplete`、`example_error`；同一请求可多选，服务端按问题类型去重后各写一条记录。`items[].note` 可选，最多 500 字，用于说明改进方向。默认列表筛选 `status=open`。反馈写入学习库 `word_feedback` 表，供后续按问题类型集中优化。
 - 认证/学习/音频路由的受保护状态由 `AuthGuard` 决定；错误码是客户端契约，不可随意改名。
-- `GET /api/learning/textbooks` 返回 `TextbookOverview`，包含用户本阶段教材（小学 14 册：旧版 8 册 `pep-primary-*` + 2024 修订版 6 册 `pep-2024-*`；高中 7 册）的 `TextbookSummary`（每册 `id`、`title`、`totalWords`、`learnedWords`、`progress`）以及 `currentTextbookId`、`todayLearned`、`streakDays`。
-- `PATCH /api/learning/textbooks/current` 接受 `{ textbookId }`，教材 ID 必须在 `TEXTBOOK_ORDER`（pep-primary-3a…6b、pep-2024-3a…6a、b1/b2/b3/x1/x2/x3/x4）中且属于用户当前阶段；切换时关闭当前活动会话。
+- `GET /api/learning/textbooks` 返回 `TextbookOverview`，包含用户本阶段教材（小学可见 8 册：2024 修订版 6 册 `pep-2024-3a…6a` + 旧版 `pep-primary-5b/6b`；高中 7 册）的 `TextbookSummary`（每册 `id`、`title`、`totalWords`、`learnedWords`、`progress`）以及 `currentTextbookId`、`todayLearned`、`streakDays`。旧版 `pep-primary-3a/3b/4a/4b/5a/6a` 被 `DEPRECATED_TEXTBOOKS` 隐藏（数据保留），已选旧册的用户自动映射到对应 2024 册。
+- `PATCH /api/learning/textbooks/current` 接受 `{ textbookId }`，教材 ID 必须在用户阶段的可见教材中（隐藏旧册返回 `TEXTBOOK_NOT_FOUND`）；切换时关闭当前活动会话。
 - `POST /api/events` 当前仅接受 `type: "self_test_toggled"`，其余事件类型由服务端在对应业务流程中自动埋点（`register`/`login`/`stage_selected`/`session_start`/`word_recorded`/`feedback_submitted`/`textbook_selected`）。
 - `GET /api/admin/stats` 需 `x-admin-token` header 匹配 `ADMIN_TOKEN` 环境变量，返回 dau/wau/mau、注册→学习漏斗、次日留存、教材分布和反馈聚合；无 token 或不匹配返回 401。
-- `GET /api/landing`、`GET /api/words`、`GET /api/words/:id` 是公开接口，无需认证；供 SEO 着陆页和词条详情页 SPA 渲染，也供构建期预渲染脚本 [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs) 生成静态 HTML。
+- `GET /api/landing`、`GET /api/words`、`GET /api/words/:id` 是公开接口，无需认证；供 SEO 着陆页和词条详情页 SPA 渲染，也供构建期预渲染脚本 [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs) 生成静态 HTML。`landing` 的教材列表与 `totalWords`（可见册词条之和）同样过滤隐藏旧册；`GET /api/words` 的词条查询不受过滤影响（隐藏册词条仍可检索、静态页仍可访问）。
 - 对外公开文档：`dist/sitemap.xml` 和 `dist/robots.txt` 由 `npm run build:seo` 生成；`robots.txt` 允许 `/` 和 `/words`，禁止 `/api/`、`/admin/`、`/learn`、`/onboarding`。
 
 ## Sources

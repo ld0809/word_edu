@@ -5,22 +5,26 @@ export interface TextbookMeta {
   title: string
 }
 
-/** Recommended learning order: 小学三年级上 → 六年级下, then 2024 修订版, then 必修一 → 选必四. */
+/**
+ * Recommended learning order: 2024 修订版三年级上 → 六年级上, then the legacy
+ * 五下/六下 (no 2024 revision published yet), then 必修一 → 选必四. Hidden
+ * legacy books stay listed so ordering helpers keep working for their words.
+ */
 export const TEXTBOOK_ORDER = [
-  'pep-primary-3a',
-  'pep-primary-3b',
-  'pep-primary-4a',
-  'pep-primary-4b',
-  'pep-primary-5a',
-  'pep-primary-5b',
-  'pep-primary-6a',
-  'pep-primary-6b',
   'pep-2024-3a',
   'pep-2024-3b',
   'pep-2024-4a',
   'pep-2024-4b',
   'pep-2024-5a',
   'pep-2024-6a',
+  'pep-primary-5b',
+  'pep-primary-6b',
+  'pep-primary-3a',
+  'pep-primary-3b',
+  'pep-primary-4a',
+  'pep-primary-4b',
+  'pep-primary-5a',
+  'pep-primary-6a',
   'pep-2019-b1',
   'pep-2019-b2',
   'pep-2019-b3',
@@ -32,6 +36,32 @@ export const TEXTBOOK_ORDER = [
 
 /** Stages that have vocabulary content in the database. */
 export const SUPPORTED_STAGES = ['elementary', 'high'] as const
+
+/**
+ * Legacy primary books hidden from user-facing textbook pickers because the
+ * matching grade already has a published 2024 revision book. Vocabulary data
+ * itself stays in the DB (SEO pages / word lookups keep working); only the
+ * entry points are removed. pep-primary-5b/6b stay visible until the 2024
+ * revision of those two books is published (expected spring 2027).
+ */
+export const DEPRECATED_TEXTBOOKS: Readonly<Record<string, string>> = {
+  'pep-primary-3a': 'pep-2024-3a',
+  'pep-primary-3b': 'pep-2024-3b',
+  'pep-primary-4a': 'pep-2024-4a',
+  'pep-primary-4b': 'pep-2024-4b',
+  'pep-primary-5a': 'pep-2024-5a',
+  'pep-primary-6a': 'pep-2024-6a',
+}
+
+/** True when the book is hidden from user-facing pickers (data is kept). */
+export function isTextbookDeprecated(textbookId: string): boolean {
+  return Object.hasOwn(DEPRECATED_TEXTBOOKS, textbookId)
+}
+
+/** Map a hidden legacy book to its 2024 replacement; unknown ids pass through. */
+export function replaceDeprecatedTextbook(textbookId: string): string {
+  return DEPRECATED_TEXTBOOKS[textbookId] ?? textbookId
+}
 
 const TEXTBOOK_LABELS: Record<string, string> = {
   'pep-primary-3a': '三年级上',
@@ -78,6 +108,11 @@ export function textbookOrderIndex(textbookId: string): number {
   const index = (TEXTBOOK_ORDER as readonly string[]).indexOf(textbookId)
   return index === -1 ? Number.MAX_SAFE_INTEGER : index
 }
+
+/** Recommended order restricted to books visible in user-facing pickers. */
+export const AVAILABLE_TEXTBOOK_ORDER: readonly string[] = (
+  TEXTBOOK_ORDER as readonly string[]
+).filter((id) => !isTextbookDeprecated(id))
 
 /** Learning stage a textbook belongs to; pep-primary-* and pep-2024-* books are elementary, the rest senior high. */
 export function textbookStage(textbookId: string): 'elementary' | 'high' {

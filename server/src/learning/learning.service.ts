@@ -23,8 +23,10 @@ import {
   type UnlearnedWord,
 } from './scheduler.js'
 import {
+  AVAILABLE_TEXTBOOK_ORDER,
   SUPPORTED_STAGES,
-  TEXTBOOK_ORDER,
+  isTextbookDeprecated,
+  replaceDeprecatedTextbook,
   textbookBadge,
   textbookLabel,
   textbookOrderIndex,
@@ -682,9 +684,11 @@ export class LearningService {
     )
   }
 
-  /** Textbooks limited to the user's learning stage (elementary vs senior high). */
+  /** Textbooks limited to the user's learning stage (elementary vs senior high), hiding deprecated legacy books. */
   private listTextbooksForUser(user: AuthenticatedUser): TextbookRow[] {
-    return this.listTextbooks().filter((book) => textbookStage(book.id) === user.learningStage)
+    return this.listTextbooks().filter(
+      (book) => textbookStage(book.id) === user.learningStage && !isTextbookDeprecated(book.id),
+    )
   }
 
   private countWordsByTextbook(): Map<string, number> {
@@ -762,16 +766,18 @@ export class LearningService {
     currentTextbookId: string | null | undefined,
     books: TextbookRow[],
   ): string {
-    if (currentTextbookId && books.some((book) => book.id === currentTextbookId)) {
-      return currentTextbookId
+    // A user still on a hidden legacy book is migrated to its 2024 replacement.
+    const requested = currentTextbookId ? replaceDeprecatedTextbook(currentTextbookId) : null
+    if (requested && books.some((book) => book.id === requested)) {
+      return requested
     }
-    if (
-      this.options.vocabularyTextbookId &&
-      books.some((book) => book.id === this.options.vocabularyTextbookId)
-    ) {
-      return this.options.vocabularyTextbookId
+    const preferred = this.options.vocabularyTextbookId
+      ? replaceDeprecatedTextbook(this.options.vocabularyTextbookId)
+      : null
+    if (preferred && books.some((book) => book.id === preferred)) {
+      return preferred
     }
-    return books[0]?.id ?? (TEXTBOOK_ORDER as readonly string[])[0]
+    return books[0]?.id ?? AVAILABLE_TEXTBOOK_ORDER[0]
   }
 
   /** Consecutive-day learning streak ending today (or yesterday). */
