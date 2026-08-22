@@ -6,7 +6,7 @@
 - 认证由 [`server/src/auth/auth.controller.ts`](../../../server/src/auth/auth.controller.ts)、[`server/src/auth/auth.service.ts`](../../../server/src/auth/auth.service.ts) 和 [`server/src/auth/auth.guard.ts`](../../../server/src/auth/auth.guard.ts) 组成。
 - 会话令牌只以哈希写入学习库 `sessions` 表，客户端 Cookie 名为 `learning_session`；默认有效期 30 天。
 - `users.learning_stage` 支持 `elementary/middle/high` 类型，当前产品接受 `elementary`（小学）与 `high`（高中），`middle` 仍返回 `STAGE_NOT_SUPPORTED`；阶段白名单为 `SUPPORTED_STAGES`（见 [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)），阶段更新由 [`server/src/users/users.controller.ts`](../../../server/src/users/users.controller.ts) 强制校验。
-- `users.current_textbook_id` 记录用户当前选择的教材册别（默认 `pep-2019-b1`）；选册由 `PATCH /api/learning/textbooks/current` 触发，切换时关闭当前活动会话。教材常量和辅助函数见 [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)；服务端通过 `textbookStage()` 按用户阶段过滤教材（小学 → `pep-primary-*` 8 册，高中 → `pep-2019-*` 7 册），跨阶段选册返回 `TEXTBOOK_NOT_FOUND`。
+- `users.current_textbook_id` 记录用户当前选择的教材册别（默认 `pep-2019-b1`）；选册由 `PATCH /api/learning/textbooks/current` 触发，切换时关闭当前活动会话。教材常量和辅助函数见 [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)；服务端通过 `textbookStage()` 按用户阶段过滤教材（小学 → `pep-primary-*` 8 册 + `pep-2024-*` 6 册，高中 → `pep-2019-*` 7 册），跨阶段选册返回 `TEXTBOOK_NOT_FOUND`。
 - 新用户 Onboarding 三步引导：注册 → 阶段选择（`/onboarding/stage`）→ 选册（`/onboarding/book`）→ 学习首页（`/learn`）；阶段选完后自动跳转选册页。
 
 学习调度位于 [`server/src/learning/scheduler.ts`](../../../server/src/learning/scheduler.ts)，会话和记录事务位于 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts)：

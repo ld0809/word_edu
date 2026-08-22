@@ -901,6 +901,50 @@ input:focus-visible,
   color: #5d6962;
 }
 
+.synonym-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.synonym-item {
+  padding: 10px 12px;
+  border: 1px solid #e7ebe9;
+  border-radius: 10px;
+  background: #fafbfa;
+}
+
+.synonym-pair {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.synonym-word {
+  color: #176b4a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.synonym-vs {
+  color: #9aa5a0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.synonym-distinction {
+  margin: 6px 0 0;
+  color: #34433b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
 .details-empty {
   margin: 0;
   color: #7a837e;

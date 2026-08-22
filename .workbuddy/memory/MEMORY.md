@@ -9,18 +9,28 @@
 ## 关键架构约束
 - **双 SQLite 不可跨库 JOIN** — 必须在 JS 层过滤（wordTextbookIndex 方法预加载映射）
 - 学习调度：1/3/7/14/30 天间隔重复，SESSION_WORD_LIMIT=35/REVIEW=30/NEW=10
-- 15 册教材：小学 8 册 pep-primary-3a…6b（846 词，单一"全册单词"单元）+ 高中 7 册 b1/b2/b3/x1/x2/x3/x4（2,612 词）
+- 21 册教材：小学 8 册 pep-primary-3a…6b（846 词，单一"全册单词"单元）+ 2024 新版 6 册 pep-2024-3a…6a（697 词）+ 高中 7 册 b1/b2/b3/x1/x2/x3/x4（2,612 词）
 - 学习阶段：SUPPORTED_STAGES=['elementary','high']（middle 拒绝）；服务端 textbookStage() 按用户阶段过滤教材，跨阶段选册返回 TEXTBOOK_NOT_FOUND
 - 埋点：events 表 + 8 类事件，track() try/catch 吞错不阻塞主流程
 - 管理接口鉴权：x-admin-token header vs ADMIN_TOKEN 环境变量
 - SEO：构建期预渲染静态词条页（scripts/generate-seo-pages.mjs）+ sitemap.xml + robots.txt
 - 小学词库：kajweb/dict 有道词书源（source-kajweb-dict-pep-primary，全 pending）；导入脚本 import_pep_primary_vocabulary.py，词性 = curated/syno/短语规则三层解析；live 库 sources 表 INSERT 必须显式列名（列序与 fresh schema 不同）
 - 已知遗留：test_pep_enrichment.py 2 个测试失败系 HEAD 既有问题（词形富化保留决策），非新引入
+- 近义词辨析：word_synonyms 表（UNIQUE(entry_id, synonym, source_id)），服务端 payload synonyms（try/catch 容错同 formExamples）；2024 册 103 行/96 词条（source-synonyms-curated-2024）
+- Tatoeba 管线坑：capture 脚本 previous_snapshot=None 的 genexp 崩溃已修（守卫先于迭代器求值）；重抓用 --resume-errors 增量模式；快照 sha 变更须同步 SOURCE-MANIFEST.json
+- 文本词表（Python 字符串）内层引号用中文 “ ”，避免 SyntaxError
 
 ## 小学词库扩充完成（2026-08-22）
 - 8 册 846 词条入库 + Edge TTS 全覆盖（managed venv ~/.workbuddy/binaries/python/envs/default，edge-tts 7.2.8）
-- db:check 全库通过（15 册/3458 词条/3482 音频）；lint/typecheck/前端 38/服务端 33 测试全过
-- 未做图片采集（用户明确要求）；小学词未跑 Tatoeba 例句与 memory aids 富化（如需，enrich 脚本会顺带覆盖小学词）
+- db:check 全库通过；lint/typecheck/前端 38/服务端 34 测试全过
+- 未做图片采集（用户明确要求）
+- 小学词 Tatoeba 例句已于 2024 词库会话顺带补齐（import 3450 例句全库覆盖 83.03%）
+
+## 2024 新版词库导入与富化完成（2026-08-22）
+- 6 册 pep-2024-3a…6a 共 697 词条 + Edge TTS 全覆盖；enrich_pep_2024.py 五类富化
+- 最终覆盖：例句 669/697（96%）、词形 1170 行、同义词 103 行/96 词条、构词 28、助记 111（多单词素词属预期）
+- 备份：db/pep_senior_high_english.sqlite.bak-2024enrich、data/raw/pep-tatoeba-examples.json.bak-20260822
+- 全库基线：21 册 / 4155 词条；db:check failures: []
 
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡

@@ -1,10 +1,10 @@
 # 学习词卡组件
-`WordStudyCard` 在一个学习项中直接呈现单词、音标、构词拆解、助记、释义、例句和词形变化；词卡不再展示网络插图，学习导航由页面底部固定栏承载。
+`WordStudyCard` 在一个学习项中直接呈现单词、音标、构词拆解、助记、释义、例句、词形变化和近义词辨析；词卡不再展示网络插图，学习导航由页面底部固定栏承载。
 
 ## Architecture
 
-- 组件实现位于 [`frontend/src/components/WordStudyCard.tsx`](../../../frontend/src/components/WordStudyCard.tsx)，页面状态和记录动作位于 [`frontend/src/pages/LearningPage.tsx`](../../../frontend/src/pages/LearningPage.tsx)（路由 `/learn/session`）；学习首页位于 [`frontend/src/pages/LearnHomePage.tsx`](../../../frontend/src/pages/LearnHomePage.tsx)（路由 `/learn`），展示本阶段教材（小学 8 册或高中 7 册）进度卡和教材切换。
-- `LearningWord` 类型由 [`frontend/src/api/types.ts`](../../../frontend/src/api/types.ts) 定义，后端在 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 组装 `senses/examples/forms/morphology/mnemonic/formExamples/relatedWords/audioUrl/imageUrl/imageAlt`。
+- 组件实现位于 [`frontend/src/components/WordStudyCard.tsx`](../../../frontend/src/components/WordStudyCard.tsx)，页面状态和记录动作位于 [`frontend/src/pages/LearningPage.tsx`](../../../frontend/src/pages/LearningPage.tsx)（路由 `/learn/session`）；学习首页位于 [`frontend/src/pages/LearnHomePage.tsx`](../../../frontend/src/pages/LearnHomePage.tsx)（路由 `/learn`），展示本阶段教材（小学 14 册：旧版 8 册 + 2024 修订版 6 册；高中 7 册）进度卡和教材切换。
+- `LearningWord` 类型由 [`frontend/src/api/types.ts`](../../../frontend/src/api/types.ts) 定义，后端在 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 组装 `senses/examples/forms/morphology/mnemonic/formExamples/synonyms/relatedWords/audioUrl/imageUrl/imageAlt`。
 - 词卡**不再渲染图片**（学习卡聚焦词头、音标与构词线索）；图片数据管线与 `imageUrl/imageAlt` 字段保留（详见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)），`data/word-image-manifest.json` 仍按 mtime 热更新，仅展示层不使用。
 - 构词拆解来自 `word_morphology` 表、中文助记来自 `word_mnemonics` 表，由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成：人工种子为 `reviewed`，词根词缀词库自动拆分标记 `pending`；两者都可能缺失，组件必须显示稳定空状态。服务端对缺失记忆辅助表的旧库做了容错（不返回这两个字段）。
 - 释义区域使用 `definition-area revealed`，不会先隐藏再点击展开；**自测模式**开启后整块详情区替换为“查看释义”揭示面板，默认关闭。
@@ -23,6 +23,7 @@
 - `morphology = { segments: [{ part, glossZh }], glossZh, status } | null`（构词拆解，自动生成部分为 `pending`）
 - `mnemonic = { textZh, status } | null`（中文助记）
 - `formExamples[] = { form, formType, partOfSpeech, sentence, translationZh, source }`（变形词例句，来自 `word_form_examples`，可为空数组）
+- `synonyms[] = { synonym, distinctionZh, status }`（近义词辨析，来自 `word_synonyms`，可为空数组；2024 册词条为主要覆盖对象）
 - `relatedWords[] = { lemma, definitionZh, sentence, translationZh }`（同根词家族及首条例句，可为空数组）
 
 接口字段的权威定义见 [`../public/api-contract.md`](../public/api-contract.md)，后端查询和 pending/reviewed 合并规则见 [`../../../server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts)。
@@ -33,7 +34,7 @@
 - 自测模式开关位于词卡上方（默认关闭，学习页 `selfTest` 状态按词 ID 派生揭示状态）：开启后释义/例句/词形整块替换为“查看释义”揭示面板，面板内展示构词分割（`con·fid·ence`，不含词根释义）作为回忆线索；换词后自动回到未揭示。开关切换时调用 `POST /api/events` 上报 `self_test_toggled` 埋点。
 - 学习页首次完成会话时显示庆祝信息（TrophyOutlined 图标 + 完成统计），仅在用户首次完成会话时出现。
 - 当前教材无可用词时（`NO_WORDS_AVAILABLE`），空状态通过 [`frontend/src/utils/no-words.ts`](../../../frontend/src/utils/no-words.ts) 的 `extractNoWordsDetails()` 从 `ApiError.details` 提取下一册信息，展示切册引导。
-- 词卡按顺序展示“释义 → 构词拆解 → 助记 → 例句 → 词形变化 → 同根词”；构词拆解/助记缺失时跳过，`pending` 状态显示“自动生成，待复核”。词形变化区每个变形词下方展示其专属例句（来自 `word_form_examples`，无匹配则不显示）；同根词区展示共享词根的其他词条及各自首条例句（上限 8 个）。
+- 词卡按顺序展示“释义 → 构词拆解 → 助记 → 例句 → 词形变化 → 近义词辨析 → 同根词”；构词拆解/助记缺失时跳过，`pending` 状态显示“自动生成，待复核”。词形变化区每个变形词下方展示其专属例句（来自 `word_form_examples`，无匹配则不显示）；近义词辨析区展示“词头 vs 近义词”对与中文辨析（`synonyms` 为空时整块隐藏，`pending` 显示“人工整理，待复核”）；同根词区展示共享词根的其他词条及各自首条例句（上限 8 个）。
 - 例句中目标词（词条 lemma）以 `<mark class="example-word-mark">` 高亮。
 - 当前词变化时标题获得焦点并滚动到顶部；尊重 `prefers-reduced-motion`。
 - 学习页在底部固定栏提供“上一个单词”和“下一个单词/记录并继续”；主操作按钮使用浅绿色填充样式（`#e7f1eb` 底 + 深绿文字）而非实心主色，降低 CTA 视觉权重；保存失败时固定栏上方显示重试操作。

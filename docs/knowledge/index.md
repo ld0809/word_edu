@@ -20,7 +20,7 @@
 
 ## Usage
 
-首次阅读建议依次查看架构、业务/API、组件和数据管线，之后按 [`operations/local-development.md`](operations/local-development.md) 启动或验证项目。学习阶段支持小学（`elementary`，8 册 `pep-primary-*`）与高中（`high`，7 册 `pep-2019-*`），新用户默认 `pep-2019-b1`，通过 `PATCH /api/learning/textbooks/current` 在本阶段内切换。
+首次阅读建议依次查看架构、业务/API、组件和数据管线，之后按 [`operations/local-development.md`](operations/local-development.md) 启动或验证项目。学习阶段支持小学（`elementary`，14 册：`pep-primary-*` 8 册 + `pep-2024-*` 6 册）与高中（`high`，7 册 `pep-2019-*`），新用户默认 `pep-2019-b1`，通过 `PATCH /api/learning/textbooks/current` 在本阶段内切换。
 
 ## Constraints
 

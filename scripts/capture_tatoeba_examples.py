@@ -288,8 +288,8 @@ def capture_snapshot(
             "lemma": item.get("lemma"),
             "error": item.get("error"),
         }
-        for item in previous_snapshot.get("queries", [])
-        if previous_snapshot and item.get("status") == "error"
+        for item in (previous_snapshot.get("queries", []) if previous_snapshot else [])
+        if item.get("status") == "error"
     )
     unique_previous_errors = list(
         {

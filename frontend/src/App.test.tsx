@@ -94,6 +94,13 @@ const session = {
             translationZh: '挑战者准备就绪。',
           },
         ],
+        synonyms: [
+          {
+            synonym: 'task',
+            distinctionZh: 'challenge 指具有难度的挑战；task 指一般的工作任务。',
+            status: 'pending',
+          },
+        ],
       },
     },
     {
@@ -113,6 +120,7 @@ const session = {
         imageUrl: '/images/words/pep-2019-b1-welcome-campus.svg',
         imageAlt: '学习单词 campus 的插图',
         formExamples: [],
+        synonyms: [],
         relatedWords: [],
       },
     },
@@ -662,5 +670,13 @@ describe('learning MVP routes', () => {
         element?.textContent === 'The challenger stood ready.',
       ).length,
     ).toBeGreaterThan(0)
+
+    // 近义词辨析区展示 task 与中文辨析
+    const synonymHeading = screen.getByRole('heading', { name: '近义词辨析' })
+    const synonymSection = synonymHeading.closest('section')!
+    expect(within(synonymSection).getAllByText('task').length).toBeGreaterThan(0)
+    expect(
+      within(synonymSection).getByText('challenge 指具有难度的挑战；task 指一般的工作任务。'),
+    ).toBeVisible()
   })
 })

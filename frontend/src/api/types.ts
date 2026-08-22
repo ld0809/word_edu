@@ -89,6 +89,12 @@ export interface LearningRelatedWord {
   translationZh: string | null
 }
 
+export interface LearningSynonym {
+  synonym: string
+  distinctionZh: string
+  status: 'reviewed' | 'pending'
+}
+
 export interface LearningWord {
   id: string
   lemma: string
@@ -111,6 +117,8 @@ export interface LearningWord {
   mnemonic: LearningMnemonic | null
   /** 词形例句（变形词的 Tatoeba 例句），可为空数组 */
   formExamples: LearningFormExample[]
+  /** 同义词/近义词辨析（含中文用法区别），可为空数组 */
+  synonyms: LearningSynonym[]
   /** 同根词家族（共享词根的其它词条及例句），可为空数组 */
   relatedWords: LearningRelatedWord[]
   /** Present only in non-production API responses for local debugging. */

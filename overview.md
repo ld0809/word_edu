@@ -49,3 +49,36 @@
 - `artifacts/wechat-ecosystem/miniprogram-mvp-spec.md` — 小程序 MVP 功能清单（5 页面 + 订阅消息模板）
 - `artifacts/ui-design/gaozhong-english-ui-kit.html` — 9 大功能模块 UI 设计稿
 - 预算更新：总预算 ¥11,850 → ¥12,450（新增公众号+小程序认证 ¥600）
+
+## 2024 新版词库导入与全面富化（2026-08-22）
+
+### 任务
+导入 2024 新版人教小学英语词库（8 册课本 6 个册别），并为每个单词提供构词拆解、例句、词形变化、同义词/近义词区别用法。
+
+### 数据导入
+- 6 册 pep-2024-3a/3b/4a/4b/5a/5b（+6a/6b 并档）共 **697 词条**入库，Edge TTS 音频全覆盖
+- 全库基线：**21 册 / 4,155 词条**（高中 7 册 2,612 + 旧小学 8 册 846 + 2024 新版 697）
+
+### 富化结果（697 词条）
+| 富化项 | 覆盖 | 说明 |
+|---|---|---|
+| Tatoeba 例句 | **669/697（96%）** | 全库导入 3,450 例句（覆盖 83.03%），顺带补齐旧小学词 |
+| 词形变化 | 1,170 行 | 76 行复用旧库 + 1,094 行规则生成 |
+| 同近义词辨析 | 103 行 / 96 词条 | 中文辨析，pending 标"待复核" |
+| 构词拆解 | 28 条 | 三年级多单词素词，自动拆分器有意挡掉垃圾拆解（预期） |
+| 助记 | 111 条 | enrich_memory_aids 全库跑 |
+
+### 关键修复
+- `enrich_pep_2024.py` 3 个 bug：copy_rows_by_lemma 漏 entry_id + 防重恒真；form_enrichments 复用条件反了；JOIN 列名歧义
+- `capture_tatoeba_examples.py` 存量崩溃 bug（previous_snapshot=None 时 genexp 守卫后求值）+ 新增回归测试
+- 全量抓取 2h18m 崩溃后改用 `--resume-errors` 增量模式（51 分钟补抓 1,543 词条）
+
+### 服务端/前端接入
+- `textbooks.ts`：21 册排序、badge 显示"新X"、textbookStage 判 elementary
+- `learning.service.ts`：词条 payload 新增 `synonyms`（word_synonyms 容错查询）
+- 前端：LearningSynonym 类型、WordStudyCard"近义词辨析"区块、样式与测试
+- 8 份知识库文档同步更新
+
+### 验证
+- lint / typecheck / typecheck:server / 前端 38 测试 / 服务端 34 测试 / db:check — **全部通过**（db:test 仅 2 个 HEAD 既有失败）
+- 备份保留：`db/pep_senior_high_english.sqlite.bak-2024enrich`（9.5MB）、`data/raw/pep-tatoeba-examples.json.bak-20260822`（1.7MB）

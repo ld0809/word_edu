@@ -6,6 +6,7 @@ import type {
   LearningMnemonic,
   LearningMorphology,
   LearningSessionItem,
+  LearningSynonym,
   LearningWordFormType,
 } from '../api/types'
 
@@ -120,6 +121,31 @@ function MnemonicSection({ mnemonic }: { mnemonic: LearningMnemonic }) {
         )}
       </div>
       <p className="mnemonic-text">{mnemonic.textZh}</p>
+    </section>
+  )
+}
+
+function SynonymSection({ synonyms, lemma }: { synonyms: LearningSynonym[]; lemma: string }) {
+  return (
+    <section className="detail-section" aria-labelledby="synonym-heading">
+      <div className="detail-heading-row">
+        <h2 id="synonym-heading">近义词辨析</h2>
+        {synonyms.some((synonym) => synonym.status === 'pending') && (
+          <span className="pending-note">人工整理，待复核</span>
+        )}
+      </div>
+      <ul className="synonym-list">
+        {synonyms.map((synonym) => (
+          <li key={synonym.synonym} className="synonym-item">
+            <p className="synonym-pair" lang="en">
+              <span className="synonym-word">{lemma}</span>
+              <span className="synonym-vs">vs</span>
+              <span className="synonym-word">{synonym.synonym}</span>
+            </p>
+            <p className="synonym-distinction">{synonym.distinctionZh}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
@@ -349,6 +375,10 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
                 <p className="details-empty">暂无词形变化</p>
               )}
             </section>
+
+            {word.synonyms.length > 0 && (
+              <SynonymSection synonyms={word.synonyms} lemma={word.lemma} />
+            )}
 
             {word.relatedWords.length > 0 && (
               <section className="detail-section" aria-labelledby="related-heading">

@@ -200,6 +200,11 @@ interface VocabularyDetails {
     sentence: string | null
     translationZh: string | null
   }>
+  synonyms: Array<{
+    synonym: string
+    distinctionZh: string
+    status: 'reviewed' | 'pending'
+  }>
 }
 
 @Injectable()
@@ -911,6 +916,7 @@ export class LearningService {
           morphology: wordDetails.morphology,
           mnemonic: wordDetails.mnemonic,
           formExamples: wordDetails.formExamples,
+          synonyms: wordDetails.synonyms,
           relatedWords: wordDetails.relatedWords,
           ...(includeLastLearnedAt
             ? { lastLearnedAt: lastLearnedAtByWordId.get(item.word_id) ?? null }
@@ -999,6 +1005,7 @@ export class LearningService {
           morphology: null,
           mnemonic: null,
           formExamples: [],
+          synonyms: [],
           relatedWords: [],
         },
       ]),
@@ -1211,6 +1218,34 @@ export class LearningService {
       }
     } catch {
       // word_form_examples missing: leave formExamples empty
+    }
+
+    // Near-synonym distinctions (word_synonyms), tolerating older DBs that
+    // predate the table (created by scripts/enrich_pep_2024.py).
+    try {
+      const synonymRows = this.databases.vocabulary
+        .prepare(
+          `SELECT entry_id, synonym, distinction_zh, verification_status AS status
+           FROM word_synonyms
+           WHERE entry_id IN (${placeholders})
+             AND verification_status IN ('reviewed', 'pending')
+           ORDER BY entry_id, id`,
+        )
+        .all(...uniqueWordIds) as Array<{
+        entry_id: string
+        synonym: string
+        distinction_zh: string
+        status: 'reviewed' | 'pending'
+      }>
+      for (const row of synonymRows) {
+        details.get(row.entry_id)!.synonyms.push({
+          synonym: row.synonym,
+          distinctionZh: row.distinction_zh,
+          status: row.status,
+        })
+      }
+    } catch {
+      // word_synonyms missing: leave synonyms empty
     }
 
     // Same-root family words: derive the root from morphology segments and

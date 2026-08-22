@@ -391,6 +391,45 @@ class TargetedCaptureTests(unittest.TestCase):
             self.assertEqual(snapshot["queries"][1]["example"], {"sentence_id": 2})
             self.assertEqual(snapshot["capture"]["targeted_entry_ids"], ["entry-b"])
 
+    def test_fresh_capture_without_previous_snapshot_does_not_crash(self) -> None:
+        """Regression: a plain capture with no prior snapshot file must assemble the
+        snapshot even when previous_snapshot is None (guard in previous_errors)."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            db_path = root / "vocabulary.sqlite"
+            snapshot_path = root / "snapshot.json"
+            conn = sqlite3.connect(db_path)
+            conn.executescript(
+                """
+                CREATE TABLE word_entries (
+                  id TEXT PRIMARY KEY, lemma TEXT, unit_id TEXT,
+                  display_order INTEGER, normalized_lemma TEXT
+                );
+                INSERT INTO word_entries VALUES
+                  ('entry-a', 'aid', 'unit-a', 1, 'aid');
+                """
+            )
+            conn.close()
+            captured = {
+                "entry_id": "entry-a",
+                "lemma": "aid",
+                "query": "aid",
+                "status": "unmatched",
+                "result_count": 0,
+                "example": None,
+            }
+
+            with patch("scripts.capture_tatoeba_examples._capture_entry", return_value=captured):
+                snapshot = capture_snapshot(db_path, snapshot_path)
+
+            self.assertEqual(len(snapshot["queries"]), 1)
+            self.assertEqual(snapshot["queries"][0]["status"], "unmatched")
+            self.assertEqual(snapshot["capture"]["previous_errors"], [])
+            self.assertEqual(snapshot["capture"]["targeted_entry_ids"], [])
+            # the snapshot file itself is written before returning
+            self.assertTrue(snapshot_path.exists())
+            self.assertEqual(json.loads(snapshot_path.read_text(encoding="utf-8"))["queries"][0]["entry_id"], "entry-a")
+
 
 class FormExampleCaptureTests(unittest.TestCase):
     def test_noise_form_detection(self) -> None:
