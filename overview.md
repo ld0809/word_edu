@@ -82,3 +82,8 @@
 ### 验证
 - lint / typecheck / typecheck:server / 前端 38 测试 / 服务端 34 测试 / db:check — **全部通过**（db:test 仅 2 个 HEAD 既有失败）
 - 备份保留：`db/pep_senior_high_english.sqlite.bak-2024enrich`（9.5MB）、`data/raw/pep-tatoeba-examples.json.bak-20260822`（1.7MB）
+
+### 生产上线（2026-08-23）
+- 提交 6d74ad0（742 文件）→ sync-local-data.sh（DB sha256 一致 + 697 音频）→ deploy-release.sh（release 20260822T223022Z，增量部署）
+- build:seo 生成 **4,155 词条静态页** + sitemap（4,157 URL）+ robots.txt
+- 线上验证全部通过：landing 4,155 词/21 册；2024 词条静态页 200（og:title/canonical 正确）；音频接口鉴权正常（未登录 401，登录态可用）；远端 2024 音频 697 个就位

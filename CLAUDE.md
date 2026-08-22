@@ -55,3 +55,13 @@ npm run db:check
 ```
 
 数据管线和本地启动命令以 [`docs/knowledge/operations/local-development.md`](docs/knowledge/operations/local-development.md) 为准。不要把数据库、浏览器会话、验证码、令牌或未审核外部素材写入知识库。
+
+## 测试账号
+```markdown
+| 账号 | 密码 | 环境 | 年级 |
+| --- | --- | --- | --- |
+| yangyang@tifen.com | Yangyang945 | 生产 | 小学 |
+| lid@fxiaoke.com | Daxiang0809 | 生产 | 高中 |
+| testxx1@tifen.com | My123456 | 测试 | 小学 |
+| lid@fxiaoke.com | Daxiang0809 | 测试 | 高中 |  
+```
