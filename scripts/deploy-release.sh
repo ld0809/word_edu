@@ -122,9 +122,24 @@ echo "[deploy] new_release=$NEW_RELEASE"
 # output, secrets, operational state and the persistent db/data dirs are
 # excluded - the server builds its own node_modules/dist, and runtime data
 # lives under /opt/word_edu/{db,data} outside the release.
+#
+# Incremental transfer: when a previous release exists, pass it as rsync
+# --link-dest so unchanged files (the ~640M of word images etc.) are
+# hard-linked on the server instead of re-transferred; only changed files
+# go over the wire. Releases are treated as read-only after build, so
+# sharing inodes across releases is safe.
 echo "[deploy] rsync local tree -> $SSH_TARGET:$NEW_RELEASE"
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "mkdir -p '$NEW_RELEASE'"
+LINK_DEST_ARGS=()
+PREV_RELEASE_FOR_LINK="$(ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "readlink -f '$APP_ROOT/current' 2>/dev/null || true")"
+if [[ -n "$PREV_RELEASE_FOR_LINK" && "$PREV_RELEASE_FOR_LINK" != "$NEW_RELEASE" ]]; then
+  echo "[deploy] link-dest=$PREV_RELEASE_FOR_LINK (unchanged files hard-linked server-side)"
+  LINK_DEST_ARGS=(--link-dest="$PREV_RELEASE_FOR_LINK")
+else
+  echo "[deploy] no previous release; full transfer"
+fi
 rsync -az --delete \
+  ${LINK_DEST_ARGS[@]+"${LINK_DEST_ARGS[@]}"} \
   --include '.env.example' \
   --exclude '.env' \
   --exclude '.env.*' \
