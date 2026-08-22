@@ -200,6 +200,20 @@ fi
 npm run build:server
 npm run build
 
+# Generate SEO static pages (dist/words/<id>/index.html, sitemap.xml, robots.txt).
+# The vocabulary DB lives outside the release (per VOCABULARY_DB_PATH in .env);
+# the site base URL follows FRONTEND_ORIGIN.
+SEO_VOCAB_DB="$(grep -E '^VOCABULARY_DB_PATH=' .env | head -1 | cut -d= -f2- | tr -d '"' | tr -d "\r" || true)"
+SEO_BASE_URL="$(grep -E '^FRONTEND_ORIGIN=' .env | head -1 | cut -d= -f2- | tr -d '"' | tr -d "\r" || true)"
+if [[ -n "$SEO_VOCAB_DB" ]]; then
+  export VOCABULARY_DB_PATH="$SEO_VOCAB_DB"
+fi
+if [[ -n "$SEO_BASE_URL" ]]; then
+  export SITE_BASE_URL="$SEO_BASE_URL"
+fi
+echo "[deploy] build:seo (vocab_db=${SEO_VOCAB_DB:-default}, base_url=${SEO_BASE_URL:-default})"
+npm run build:seo
+
 ln -sfn "$NEW_RELEASE" "$CURRENT_LINK"
 
 # Bind persistent data into the release so workspaceRoot-relative reads (the

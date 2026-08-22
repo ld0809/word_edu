@@ -41,7 +41,11 @@ function parseArgs() {
       ? args[baseUrlIndex + 1].replace(/\/+$/, '')
       : process.env.SITE_BASE_URL?.replace(/\/+$/, '') || 'https://word.vipke888.com'
   const dbIndex = args.indexOf('--db')
-  const vocabularyDbPath = dbIndex >= 0 && args[dbIndex + 1] ? args[dbIndex + 1] : DEFAULT_VOCABULARY_DB
+  // 优先级：--db 参数 > VOCABULARY_DB_PATH 环境变量（生产 .env）> 本地默认路径
+  const vocabularyDbPath =
+    dbIndex >= 0 && args[dbIndex + 1]
+      ? args[dbIndex + 1]
+      : process.env.VOCABULARY_DB_PATH?.trim() || DEFAULT_VOCABULARY_DB
   return { baseUrl, vocabularyDbPath }
 }
 
