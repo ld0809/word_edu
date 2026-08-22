@@ -26,8 +26,10 @@ export function LoginPage() {
     try {
       const user = await auth.login(values.email, values.password)
       const requestedPath = (location.state as { from?: string } | null)?.from
+      const stageReady =
+        user.learningStage === 'high' || user.learningStage === 'elementary'
       navigate(
-        user.learningStage === 'high'
+        stageReady
           ? requestedPath === '/learn'
             ? requestedPath
             : '/learn'

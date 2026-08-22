@@ -18,6 +18,10 @@ try:
         DEFAULT_TEXTBOOK_ID,
         get_book_config,
     )
+    from scripts.pep_primary_book_config import (
+        SOURCE_ID as PRIMARY_SOURCE_ID,
+        get_primary_book_config,
+    )
 except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py)
     import sys as _sys
     from pathlib import Path as _Path
@@ -27,6 +31,22 @@ except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py
         DEFAULT_TEXTBOOK_ID,
         get_book_config,
     )
+    from pep_primary_book_config import (
+        SOURCE_ID as PRIMARY_SOURCE_ID,
+        get_primary_book_config,
+    )
+
+
+def is_primary_textbook(textbook_id: str) -> bool:
+    return textbook_id.startswith("pep-primary-")
+
+
+def resolve_unit_order(textbook_id: str) -> list[str]:
+    """Expected unit titles: one 全册单词 unit for primary books, config order otherwise."""
+    if is_primary_textbook(textbook_id):
+        get_primary_book_config(textbook_id)  # validates the id
+        return ["全册单词"]
+    return list(get_book_config(textbook_id)["unit_order"])
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -377,7 +397,7 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
         # so "all books' Unit 1" never interleaves.
         unit_order_ok = True
         if textbook_id is not None:
-            expected_units = list(get_book_config(textbook_id)["unit_order"])
+            expected_units = resolve_unit_order(textbook_id)
             units = [
                 row[0]
                 for row in conn.execute(
@@ -391,7 +411,7 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
             units = [row[0] for row in conn.execute("SELECT title FROM units ORDER BY ordinal")]
             for row in conn.execute("SELECT id, title FROM textbooks ORDER BY id"):
                 book_id, book_title = row
-                expected = list(get_book_config(book_id)["unit_order"])
+                expected = resolve_unit_order(book_id)
                 book_units = [
                     r[0]
                     for r in conn.execute(
@@ -544,8 +564,13 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
             official_scope = ""
             official_params: tuple = ()
             if textbook_id is not None:
+                official_source_id = (
+                    PRIMARY_SOURCE_ID
+                    if is_primary_textbook(textbook_id)
+                    else get_book_config(textbook_id)["official_source_id"]
+                )
                 official_scope = " WHERE source_id = ?"
-                official_params = (get_book_config(textbook_id)["official_source_id"],)
+                official_params = (official_source_id,)
             with_ipa_scope = (" WHERE source_id = ? AND ipa IS NOT NULL AND trim(ipa) <> ''"
                               if textbook_id is not None else " WHERE ipa IS NOT NULL AND trim(ipa) <> ''")
             official_counts["rows"] = conn.execute(

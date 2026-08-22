@@ -15,7 +15,7 @@
 - 前端路由包含：公开着陆页 `/`（LandingPage）、词条索引 `/words`（WordsIndexPage）、词条详情 `/words/:wordId`（WordDetailPage）、登录/注册、Onboarding 引导 `/onboarding/stage`+`/onboarding/book`、学习首页 `/learn`（LearnHomePage）、学习会话 `/learn/session`（LearningPage）、管理看板 `/admin/stats`（AdminStatsPage）。
 - NestJS 在 [`server/src/app.module.ts`](../../../server/src/app.module.ts) 注册 `auth`、`users`、`learning`、`analytics`、`public`、`audio` 和 `database` 能力；[`server/src/configure-app.ts`](../../../server/src/configure-app.ts) 设置 `/api` 前缀、Cookie 解析、CORS、校验管道和可信代理。
 - [`server/src/database/database.service.ts`](../../../server/src/database/database.service.ts) 为学习库启用 WAL、忙等待和外键，为词库启用只读/查询模式；学习库启动时执行幂等迁移（含 `users.current_textbook_id` 列、`learning_sessions.textbook_id` 列、`events` 表及索引的 `addColumnIfMissing` 迁移辅助方法）。
-- 七册教材（b1/b2/b3/x1/x2/x3/x4）全部开放学习，用户通过 `PATCH /api/learning/textbooks/current` 选册；`getOrCreateSession` 按用户当前教材从词库取词，先在 vocabulary 库预加载 word→textbook 映射（`wordTextbookIndex`），在 JS 层过滤学习库的 history，**不使用跨库 SQL JOIN**。教材常量和辅助函数见 [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)。
+- 15 册教材全部在词库中：小学 8 册（`pep-primary-3a`…`pep-primary-6b`）+ 高中 7 册（b1/b2/b3/x1/x2/x3/x4）。学习阶段支持 `elementary`（小学）与 `high`（高中），服务端按用户阶段过滤教材（`textbookStage()`，见 [`server/src/learning/textbooks.ts`](../../../server/src/learning/textbooks.ts)）；用户通过 `PATCH /api/learning/textbooks/current` 在本阶段内选册，`getOrCreateSession` 按用户当前教材从词库取词，先在 vocabulary 库预加载 word→textbook 映射（`wordTextbookIndex`），在 JS 层过滤学习库的 history，**不使用跨库 SQL JOIN**。
 - 埋点分析由 [`server/src/analytics/analytics.service.ts`](../../../server/src/analytics/analytics.service.ts) 提供：`events` 表记录 8 类事件（`register`、`login`、`stage_selected`、`session_start`、`word_recorded`、`self_test_toggled`、`feedback_submitted`、`textbook_selected`），`track()` 方法 try/catch 吞错不阻塞主流程；`stats()` 返回 dau/wau/mau/漏斗/留存/教材分布/反馈聚合。管理接口 `GET /api/admin/stats` 通过 `x-admin-token` header 与 `ADMIN_TOKEN` 环境变量校验。
 - SEO 公开接口由 [`server/src/public/public.service.ts`](../../../server/src/public/public.service.ts) 提供：`GET /api/landing`（着陆页数据）、`GET /api/words`（词条列表分页）、`GET /api/words/:id`（词条详情含释义/senses），供 SPA 侧 `/words/:id` 页面动态渲染。
 - SEO 构建脚本 [`scripts/generate-seo-pages.mjs`](../../../scripts/generate-seo-pages.mjs) 以 `dist/index.html` 为模板，从词库读取全部词条，为每个词生成 `dist/words/<id>/index.html`（含 title/description/og/JSON-LD），并生成 `dist/sitemap.xml` 和 `dist/robots.txt`；运行命令 `npm run build:seo`，前置 `npm run build`。
@@ -38,7 +38,7 @@ HTTP 路由按模块暴露：认证 `/api/auth/*`、用户阶段 `/api/users/me/
 ## Constraints
 
 - 词库连接必须存在且保持只读；导入脚本负责写入，API 不得修改词库。
-- 七册教材（b1/b2/b3/x1/x2/x3/x4）全部开放学习；`VOCABULARY_TEXTBOOK_ID` 仅作为新用户默认教材，用户可通过 `PATCH /api/learning/textbooks/current` 切换。学习会话按用户当前教材取词，不跨册混合。
+- 学习阶段支持小学（`elementary`，8 册 `pep-primary-*`）与高中（`high`，7 册 `pep-2019-*`）；`VOCABULARY_TEXTBOOK_ID` 仅作为新用户默认教材，用户可在本阶段内通过 `PATCH /api/learning/textbooks/current` 切换。学习会话按用户当前教材取词，不跨册、不跨阶段混合。
 - 学习库与词库是两个独立的 SQLite 连接，**不可跨库 SQL JOIN**；取词逻辑在 JS 层过滤，先从词库预加载映射再在学习库查询历史。
 - 埋点 `track()` 必须 try/catch 吞错，不得阻塞主业务流程；管理看板 `/api/admin/stats` 必须校验 `x-admin-token` header。
 - SEO 构建脚本依赖 `npm run build` 产出的 `dist/index.html` 作为模板；词库不存在或为空时脚本退出码 1。

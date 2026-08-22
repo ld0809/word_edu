@@ -62,10 +62,9 @@ export function RegisterPage() {
     setErrorMessage('')
     try {
       const user = await auth.register(values.email, values.password, values.code)
-      navigate(
-        user.learningStage === 'high' ? '/learn' : '/onboarding/stage',
-        { replace: true },
-      )
+      const stageReady =
+        user.learningStage === 'high' || user.learningStage === 'elementary'
+      navigate(stageReady ? '/learn' : '/onboarding/stage', { replace: true })
     } catch (error) {
       setErrorMessage(getSafeErrorMessage(error, '注册失败，请稍后重试。'))
     } finally {

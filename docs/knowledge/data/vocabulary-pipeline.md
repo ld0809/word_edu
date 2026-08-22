@@ -7,10 +7,11 @@
 - 初始导入由 [`scripts/import_pep_vocabulary.py`](../../../scripts/import_pep_vocabulary.py) 完成，官方附录和 IPA/候选词形由 [`scripts/enrich_pep_official.py`](../../../scripts/enrich_pep_official.py) 补充。
 - 构词拆解与中文助记由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成并写入 `word_morphology`/`word_mnemonics` 表：`CURATED_SEEDS` 人工种子标记 `reviewed`，内置词根词缀词库（`PREFIXES`/`SUFFIXES`/`ROOTS`/`ROOT_VARIANTS`）自动拆分标记 `pending`；自动行只在无既有行时写入，绝不覆盖人工行。拆分器先试整词作词根、再遍历全部后缀候选并按“整词词根 > 前缀剥离、词根更长、段数更多”择优，因此 `coverage → cover+age`、`version → vers+ion`、`recover → re+cover` 而不是 `co+ver+age`/`ver+sion`/`re+co+ver`；`NO_SPLIT_LEMMAS` 把 `average`/`former` 等无透明词根拆解的词挡在 auto 层之外（由 curated 种子覆盖）。质量门槛是“词根被识别且至少一个词缀被识别”，把 `happy`/`slowly` 这类噪音拆解挡在 pending 层之外。
 - 例句由 [`scripts/capture_tatoeba_examples.py`](../../../scripts/capture_tatoeba_examples.py) 捕获和导入；变形词（词形）例句由 [`scripts/capture_form_examples.py`](../../../scripts/capture_form_examples.py) 按词形从 Tatoeba 捕获写入 `word_form_examples`（复用同一 source 与归属字段，过滤 `addictedest`/双音节以上 `er/est` 等生成噪音），无匹配词形不落库；音频生成由 [`scripts/generate_edge_tts_audio.py`](../../../scripts/generate_edge_tts_audio.py) 完成。
+- 小学词库由 [`scripts/import_pep_primary_vocabulary.py`](../../../scripts/import_pep_primary_vocabulary.py) 导入：PEP 三年级起点 8 册（`pep-primary-3a`…`pep-primary-6b`，配置见 [`scripts/pep_primary_book_config.py`](../../../scripts/pep_primary_book_config.py)），来源为 kajweb/dict 有道词书镜像（`data/raw/pep-primary-wordbooks/PEPXiaoXue*.json`，JSONL）。源数据无单元划分，每册单一 unit（`wordlist`/全册单词），`display_order` 按字母序；词性来自源 syno 映射 + 空格判短语规则 + 132 词人工校订表（`CURATED_POS`）；全部行保持 `pending`，来源记录于 `source-kajweb-dict-pep-primary`。导入报告见 [`reports/pep-primary-import-report.json`](../../../reports/pep-primary-import-report.json)。
 - 逐词图片由 [`scripts/capture_word_images.mjs`](../../../scripts/capture_word_images.mjs) 通过 Wikimedia Commons、Bing 图片搜索和 Flickr/LoremFlickr 检索并缓存到 `frontend/public/images/network/`：优先多候选打分（标题/标签重合、许可元数据、来源可信度），LoremFlickr 仅作低优先级兜底；词条到本地 URL 的映射和来源信息位于 [`data/word-image-manifest.json`](../../../data/word-image-manifest.json)。API 只返回本地缓存 URL，不在学习时向第三方图片站发请求。
 - [`scripts/generate_word_illustrations.mjs`](../../../scripts/generate_word_illustrations.mjs) 仍生成全量按词条 ID 命名的 SVG，作为清单缺失、缓存文件无效或图片加载失败时的稳定回退。`npm run db:images:check` 检查 SVG 覆盖率，`npm run db:images:network:check` 严格检查每个词条的网络缓存、路径、位图签名、来源字段和词条 ID。
 - 人工语义样本的唯一来源是 [`data/semantic-image-samples.json`](../../../data/semantic-image-samples.json)：当前覆盖全部七册 1875 个代表词（必修一 30、必修二 266、必修三 321、选必一 334、选必二 327、选必三 311、选必四 286），除场景和图标定义外还维护精确的 `searchQuery`，供网络检索优先使用。生成器继续检查词条 ID、图标名和重复映射；网络采集器只把带可追溯来源页的位图结果写入清单，并把尚未回读的作者和许可明确标为待审核。
-- 当前数据库基线（见 [`reports/pep-db-check.json`](../../../reports/pep-db-check.json)）：全部七册 2612 个词条、2950 个释义、2613 个基础词形、2214 条官方发音、2636 条音频富化、1984 条 Tatoeba 例句，例句覆盖率 75.96%；另有 1293 条词形（变形词）例句覆盖 905 个词条（`word_form_examples`，捕获报告见 [`reports/pep-b1-form-examples-report.json`](../../../reports/pep-b1-form-examples-report.json)，匹配 1676/3281 词形）；仍有 628 个词未匹配例句。单册基线见各册 `reports/pep-b{1..3}-db-check.json`、`reports/pep-x{1..4}-db-check.json`。
+- 当前数据库基线（见 [`reports/pep-db-check.json`](../../../reports/pep-db-check.json)）：高中七册 2612 个词条、2950 个释义、2613 个基础词形、2214 条官方发音、2636 条音频富化、1984 条 Tatoeba 例句，例句覆盖率 75.96%；另有 1293 条词形（变形词）例句覆盖 905 个词条（`word_form_examples`，捕获报告见 [`reports/pep-b1-form-examples-report.json`](../../../reports/pep-b1-form-examples-report.json)，匹配 1676/3281 词形）；仍有 628 个词未匹配例句。小学八册追加 846 个词条（846 释义/词形、1448 条 UK/US IPA、174 条源数据助记，3 条带尾句点重复项记入 `import_rejections`）。单册基线见各册 `reports/pep-b{1..3}-db-check.json`、`reports/pep-x{1..4}-db-check.json`。
 
 ## API
 
@@ -18,7 +19,7 @@
 
 ## Usage
 
-单一多册库 `db/pep_senior_high_english.sqlite` 承载全部 7 册（必修一至三、选必一至四）。数据脚本按 `--textbook-id` 按册操作：
+单一多册库 `db/pep_senior_high_english.sqlite` 承载全部 15 册（小学 8 册 `pep-primary-*` + 高中 7 册：必修一至三、选必一至四）。高中数据脚本按 `--textbook-id` 按册操作：
 
 ```bash
 # 首次重建：fresh 从空库导入一册（目标库已存在任何教材时会被安全阀拒绝）
@@ -38,15 +39,21 @@ python3 scripts/capture_tatoeba_examples.py capture --db db/pep_senior_high_engl
 python3 scripts/capture_tatoeba_examples.py import --db db/pep_senior_high_english.sqlite
 /tmp/pep-edge-tts-venv/bin/python scripts/generate_edge_tts_audio.py --db db/pep_senior_high_english.sqlite --textbook-id pep-2019-b2 --output-dir data/audio --voice en-US-AvaNeural --rate=-10%
 
+# 小学 8 册导入（kajweb/dict 有道词书，幂等 append）
+python3 scripts/import_pep_primary_vocabulary.py --db db/pep_senior_high_english.sqlite --report reports/pep-primary-import-report.json
+# 小学 8 册 Edge TTS 音频（同高中音色 en-US-AvaNeural）
+python scripts/generate_edge_tts_audio.py --textbook-id pep-primary-3a --output-dir data/audio
+
 node scripts/generate_word_illustrations.mjs --db db/pep_senior_high_english.sqlite
 node scripts/capture_word_images.mjs --db db/pep_senior_high_english.sqlite
 
 python3 scripts/check_pep_database.py --textbook-id pep-2019-b2 --db db/pep_senior_high_english.sqlite --report reports/pep-b2-db-check.json
+python3 scripts/check_pep_database.py --textbook-id pep-primary-3a --db db/pep_senior_high_english.sqlite --report reports/pep-primary-3a-db-check.json
 python3 scripts/check_pep_database.py --db db/pep_senior_high_english.sqlite --report reports/pep-db-check.json
 npm run db:test
 ```
 
-`npm run db:import`/`db:enrich` 保留 b1 默认（fresh/append 到同一库时用显式参数）。官方快照每册一个：`data/raw/pep-b{1..3}-official-pages.json` 与 `data/raw/pep-x{1..4}-official-pages.json`，来源清单位于 [`data/raw/SOURCE-MANIFEST.json`](../../../data/raw/SOURCE-MANIFEST.json)，顶层 `scope` 覆盖全部七册。Tatoeba 快照为全库通用 `data/raw/pep-tatoeba-examples.json`。
+`npm run db:import`/`db:enrich` 保留 b1 默认（fresh/append 到同一库时用显式参数）。高中官方快照每册一个：`data/raw/pep-b{1..3}-official-pages.json` 与 `data/raw/pep-x{1..4}-official-pages.json`；小学词书位于 `data/raw/pep-primary-wordbooks/`。来源清单位于 [`data/raw/SOURCE-MANIFEST.json`](../../../data/raw/SOURCE-MANIFEST.json)，顶层 `scope` 覆盖高中七册与小学八册。Tatoeba 快照为全库通用 `data/raw/pep-tatoeba-examples.json`。
 
 ## Constraints
 

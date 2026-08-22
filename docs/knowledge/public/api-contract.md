@@ -16,8 +16,8 @@
 | `POST` | `/api/auth/register` | 否 | 邮箱、密码、验证码注册并设置会话 Cookie，触发 `register` 埋点 |
 | `POST` | `/api/auth/login` | 否 | 邮箱密码登录并设置会话 Cookie，触发 `login` 埋点 |
 | `POST` | `/api/auth/logout` | 否 | 失效服务端会话并清理 Cookie，HTTP 204 |
-| `PATCH` | `/api/users/me/stage` | 是 | 当前只支持 `{ stage: "high" }`，触发 `stage_selected` 埋点 |
-| `GET` | `/api/learning/textbooks` | 是 | 返回 7 册教材概览（各册进度、今日学习、streak） |
+| `PATCH` | `/api/users/me/stage` | 是 | 支持 `{ stage: "elementary" | "high" }`（`middle` 暂未开放），触发 `stage_selected` 埋点 |
+| `GET` | `/api/learning/textbooks` | 是 | 返回用户本阶段教材概览（小学 8 册或高中 7 册，含各册进度、今日学习、streak） |
 | `PATCH` | `/api/learning/textbooks/current` | 是 | 设置当前教材 `{ textbookId }`，关闭活动会话，触发 `textbook_selected` 埋点 |
 | `GET` | `/api/learning/session` | 是 | 获取/创建会话及完整词卡数据（按用户当前教材取词），触发 `session_start` 埋点 |
 | `POST` | `/api/learning/records` | 是 | 记录 `{ sessionId, wordId, score?, processData? }`，触发 `word_recorded` 埋点 |
@@ -104,7 +104,7 @@ curl -i -b /tmp/learning.cookies http://localhost:3001/api/learning/session
 - 非生产环境会在 `items[].word` 上附加可选字段 `lastLearnedAt`（ISO 时间或 `null`）；生产环境不返回该字段，前端仅在开发构建中展示。
 - 词条反馈 `items[].issueType` 仅允许 `image_mismatch`、`definition_incomplete`、`forms_incomplete`、`example_error`；同一请求可多选，服务端按问题类型去重后各写一条记录。`items[].note` 可选，最多 500 字，用于说明改进方向。默认列表筛选 `status=open`。反馈写入学习库 `word_feedback` 表，供后续按问题类型集中优化。
 - 认证/学习/音频路由的受保护状态由 `AuthGuard` 决定；错误码是客户端契约，不可随意改名。
-- `GET /api/learning/textbooks` 返回 `TextbookOverview`，包含 7 册 `TextbookSummary`（每册 `id`、`title`、`totalWords`、`learnedWords`、`progress`）以及 `currentTextbookId`、`todayLearned`、`streakDays`。
+- `GET /api/learning/textbooks` 返回 `TextbookOverview`，包含用户本阶段教材（小学 8 册或高中 7 册）的 `TextbookSummary`（每册 `id`、`title`、`totalWords`、`learnedWords`、`progress`）以及 `currentTextbookId`、`todayLearned`、`streakDays`。
 - `PATCH /api/learning/textbooks/current` 接受 `{ textbookId }`，教材 ID 必须在 `TEXTBOOK_ORDER`（b1/b2/b3/x1/x2/x3/x4）中；切换时关闭当前活动会话。
 - `POST /api/events` 当前仅接受 `type: "self_test_toggled"`，其余事件类型由服务端在对应业务流程中自动埋点（`register`/`login`/`stage_selected`/`session_start`/`word_recorded`/`feedback_submitted`/`textbook_selected`）。
 - `GET /api/admin/stats` 需 `x-admin-token` header 匹配 `ADMIN_TOKEN` 环境变量，返回 dau/wau/mau、注册→学习漏斗、次日留存、教材分布和反馈聚合；无 token 或不匹配返回 401。

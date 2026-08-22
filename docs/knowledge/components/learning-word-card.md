@@ -3,7 +3,7 @@
 
 ## Architecture
 
-- 组件实现位于 [`frontend/src/components/WordStudyCard.tsx`](../../../frontend/src/components/WordStudyCard.tsx)，页面状态和记录动作位于 [`frontend/src/pages/LearningPage.tsx`](../../../frontend/src/pages/LearningPage.tsx)（路由 `/learn/session`）；学习首页位于 [`frontend/src/pages/LearnHomePage.tsx`](../../../frontend/src/pages/LearnHomePage.tsx)（路由 `/learn`），展示 7 册进度卡和教材切换。
+- 组件实现位于 [`frontend/src/components/WordStudyCard.tsx`](../../../frontend/src/components/WordStudyCard.tsx)，页面状态和记录动作位于 [`frontend/src/pages/LearningPage.tsx`](../../../frontend/src/pages/LearningPage.tsx)（路由 `/learn/session`）；学习首页位于 [`frontend/src/pages/LearnHomePage.tsx`](../../../frontend/src/pages/LearnHomePage.tsx)（路由 `/learn`），展示本阶段教材（小学 8 册或高中 7 册）进度卡和教材切换。
 - `LearningWord` 类型由 [`frontend/src/api/types.ts`](../../../frontend/src/api/types.ts) 定义，后端在 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 组装 `senses/examples/forms/morphology/mnemonic/formExamples/relatedWords/audioUrl/imageUrl/imageAlt`。
 - 词卡**不再渲染图片**（学习卡聚焦词头、音标与构词线索）；图片数据管线与 `imageUrl/imageAlt` 字段保留（详见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)），`data/word-image-manifest.json` 仍按 mtime 热更新，仅展示层不使用。
 - 构词拆解来自 `word_morphology` 表、中文助记来自 `word_mnemonics` 表，由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成：人工种子为 `reviewed`，词根词缀词库自动拆分标记 `pending`；两者都可能缺失，组件必须显示稳定空状态。服务端对缺失记忆辅助表的旧库做了容错（不返回这两个字段）。

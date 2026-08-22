@@ -16,7 +16,7 @@ const stages = [
   {
     value: 'elementary' as const,
     title: '小学',
-    detail: '基础词汇与日常表达',
+    detail: '人教版小学英语词汇（三至六年级）',
     icon: <BookOutlined aria-hidden="true" />,
   },
   {
@@ -33,6 +33,8 @@ const stages = [
   },
 ]
 
+const SUPPORTED_STAGES: LearningStage[] = ['elementary', 'high']
+
 export function StageSelectionPage() {
   useDocumentTitle('选择学习阶段 · 知词')
   const auth = useAuth()
@@ -40,10 +42,11 @@ export function StageSelectionPage() {
   const [selectedStage, setSelectedStage] = useState<LearningStage | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [saving, setSaving] = useState(false)
-  const isUnsupported = selectedStage !== null && selectedStage !== 'high'
+  const isUnsupported =
+    selectedStage !== null && !SUPPORTED_STAGES.includes(selectedStage)
 
   async function handleContinue() {
-    if (selectedStage !== 'high') return
+    if (selectedStage === null || !SUPPORTED_STAGES.includes(selectedStage)) return
     setSaving(true)
     setErrorMessage('')
     try {
@@ -100,8 +103,8 @@ export function StageSelectionPage() {
             <Alert
               type="warning"
               showIcon
-              title="当前仅支持高中阶段学习"
-              description="小学和初中内容正在准备中，请先选择高中阶段。"
+              title="当前仅支持小学与高中阶段学习"
+              description="初中内容正在准备中，请先选择小学或高中阶段。"
             />
           )}
           {errorMessage && <Alert type="error" showIcon title={errorMessage} />}
@@ -112,7 +115,7 @@ export function StageSelectionPage() {
           type="primary"
           size="large"
           block
-          disabled={selectedStage !== 'high'}
+          disabled={isUnsupported || selectedStage === null}
           loading={saving}
           onClick={handleContinue}
         >

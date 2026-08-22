@@ -5,6 +5,7 @@ import { AuthGuard } from '../auth/auth.guard.js'
 import { throwApiError } from '../auth/auth.service.js'
 import type { AuthenticatedRequest } from '../auth/auth.types.js'
 import { DatabaseService } from '../database/database.service.js'
+import { SUPPORTED_STAGES } from '../learning/textbooks.js'
 import { UpdateLearningStageDto } from './users.dto.js'
 
 @Controller('users/me')
@@ -18,9 +19,9 @@ export class UsersController {
 
   @Patch('stage')
   updateStage(@Req() request: AuthenticatedRequest, @Body() body: UpdateLearningStageDto) {
-    if (body.stage !== 'high') {
-      throwApiError(422, 'STAGE_NOT_SUPPORTED', '当前仅支持高中阶段学习', {
-        supportedStages: ['high'],
+    if (!(SUPPORTED_STAGES as readonly string[]).includes(body.stage)) {
+      throwApiError(422, 'STAGE_NOT_SUPPORTED', '当前仅支持小学与高中阶段学习', {
+        supportedStages: SUPPORTED_STAGES,
       })
     }
     this.databases.learning

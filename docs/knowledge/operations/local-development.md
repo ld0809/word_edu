@@ -4,14 +4,14 @@
 ## Architecture
 
 - 前端开发服务器默认监听所有网卡（`host: true`）的 `5173`，本机可用 `http://localhost:5173`，局域网可用 `http://<本机IP>:5173`；NestJS API 默认 `http://0.0.0.0:3001`。联合命令由 [`package.json`](../../../package.json) 的 `dev:all` 提供，前端脚本以 `frontend/` 为项目根。
-- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english.sqlite`、新用户默认教材 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`，七册已全部开放，此值仅作为新用户初始教材）、音频根目录 `data/audio`、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 的 `x-admin-token` 校验）；完整模板见 [`.env.example`](../../../.env.example)。
+- 默认路径由 [`server/src/app-options.ts`](../../../server/src/app-options.ts) 解析：学习库 `db/learning_app.sqlite`、词库 `db/pep_senior_high_english.sqlite`、新用户默认教材 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`，小学 8 册与高中 7 册已全部开放，此值仅作为新用户初始教材）、音频根目录 `data/audio`、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 的 `x-admin-token` 校验）；完整模板见 [`.env.example`](../../../.env.example)。
 - 测试分为 `frontend/` 中的 Vitest 前端、`server/` 中的 NestJS/Vitest 服务端和 Python `unittest` 数据管线。
 
 ## API
 
 开发环境前端应访问 `/api` 相对路径，Vite 代理到本机 `127.0.0.1:3001`；因此用局域网 IP 打开前端时，API 仍走同源代理，不依赖浏览器直连 3001。开发环境 CORS 默认允许 localhost 与私有网段来源（如 `http://172.28.1.188:5173`）；生产必须把 `FRONTEND_ORIGIN` 设为精确浏览器源。健康验证可从 `GET /api/auth/me` 开始，它在无 Cookie 时应返回认证错误而不是泄露内部信息。
 
-环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量（`VOCABULARY_DB_PATH`、`LEARNING_DB_PATH`、`AUDIO_ROOT`）、新用户默认教材变量 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`，七册已全部开放，此值仅作为新用户初始教材）、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 校验），以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
+环境变量包括 `PORT`、`FRONTEND_ORIGIN`、`NODE_ENV`、`TRUST_PROXY_HOPS`、三个数据库/音频路径变量（`VOCABULARY_DB_PATH`、`LEARNING_DB_PATH`、`AUDIO_ROOT`）、新用户默认教材变量 `VOCABULARY_TEXTBOOK_ID`（默认 `pep-2019-b1`，小学 8 册与高中 7 册已全部开放，此值仅作为新用户初始教材）、管理看板 token `ADMIN_TOKEN`（可选，用于 `GET /api/admin/stats` 校验），以及生产验证码邮件所需的 `SMTP_HOST`、`SMTP_PORT`、`SMTP_SECURE`、`SMTP_USER`、`SMTP_PASSWORD`、`SMTP_FROM`；生产环境必须成组配置这六项 SMTP 变量。两个可选项：`SMTP_REQUIRE_TLS`（`true`/`false`，为 `true` 时对 nodemailer 启用 `requireTLS` 强制 STARTTLS 升级，隐式 TLS 的 465 端口保持 `false`）和 `SMTP_VERIFY_SUBJECT`（验证码邮件主题，未配置时回退到 `高中英语学习验证码`）。
 
 ## Usage
 
@@ -72,7 +72,7 @@ npm run db:check
 
 nginx：`/etc/nginx/sites-enabled/word_edu`，`server_name word.vipke888.com`，`root /opt/word_edu/current/dist`，`location /api/` 反代 `http://127.0.0.1:3001`，`location /` 走 `try_files $uri /index.html`；443 SSL 由 Let's Encrypt 签发（证书 `/etc/letsencrypt/live/word.vipke888.com/`，自动续期），80 段 301 跳转 https。健康探针为 `GET /api/auth/me`，未登录应返回 401（`AUTHENTICATION_REQUIRED`）。
 
-生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。`VOCABULARY_TEXTBOOK_ID` 不配置时默认 `pep-2019-b1`，仅作为新用户初始教材（七册已全部开放，用户可在学习首页切换）。`ADMIN_TOKEN` 可选，配置后 `GET /api/admin/stats` 需 `x-admin-token` header 匹配此值。
+生产 `.env`（`configs_backup/.env`）：`PORT=3001`、`NODE_ENV=production`、`FRONTEND_ORIGIN=https://word.vipke888.com`、`TRUST_PROXY_HOPS=1`、`VOCABULARY_DB_PATH`/`LEARNING_DB_PATH`/`AUDIO_ROOT` 指向 `/opt/word_edu/{db,data}` 持久路径，SMTP 六项必填 + 可选 `SMTP_REQUIRE_TLS`/`SMTP_VERIFY_SUBJECT`（见上节）。`VOCABULARY_TEXTBOOK_ID` 不配置时默认 `pep-2019-b1`，仅作为新用户初始教材（小学 8 册与高中 7 册均已开放，用户可在学习首页按阶段切换）。`ADMIN_TOKEN` 可选，配置后 `GET /api/admin/stats` 需 `x-admin-token` header 匹配此值。
 
 部署与同步脚本（均在 `scripts/`）：
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-20T02:24:40Z",
+  "generated_at": "2026-08-22T13:46:51Z",
   "database": "db/pep_senior_high_english.sqlite",
   "textbook_id": null,
   "status": "pass",
@@ -21,22 +21,24 @@
     "official_display_order_strict": true,
     "official_display_order_matches_normalized_lemma": true,
     "edge_tts_audio_complete": true,
-    "tatoeba_examples_auditable": true
+    "tatoeba_examples_auditable": true,
+    "form_examples_auditable": true
   },
   "counts": {
-    "textbooks": 7,
-    "units": 36,
-    "entries": 2612,
-    "senses": 2950,
-    "forms": 2613,
-    "pronunciations": 2214,
-    "audio_enrichments": 2636,
-    "rejections": 62,
+    "textbooks": 15,
+    "units": 44,
+    "entries": 3458,
+    "senses": 3796,
+    "forms": 3459,
+    "pronunciations": 3662,
+    "audio_enrichments": 3482,
+    "rejections": 65,
     "examples": 1984
   },
   "entries_by_unit": {
     "Welcome Unit": 54,
     "Unit 1": 55,
+    "全册单词": 108,
     "Unit 2": 70,
     "Unit 3": 59,
     "Unit 4": 75,
@@ -44,18 +46,18 @@
   },
   "source_coverage": {
     "entries_with_entry_source": {
-      "count": 2612,
-      "total": 2612,
+      "count": 3458,
+      "total": 3458,
       "percent": 100.0
     },
     "senses_with_source": {
-      "count": 2950,
-      "total": 2950,
+      "count": 3796,
+      "total": 3796,
       "percent": 100.0
     },
     "forms_with_source": {
-      "count": 2613,
-      "total": 2613,
+      "count": 3459,
+      "total": 3459,
       "percent": 100.0
     }
   },
@@ -82,9 +84,9 @@
   },
   "edge_tts_audio": {
     "source_present": true,
-    "rows": 2612,
-    "entries_with_audio": 2612,
-    "expected_entries": 2612,
+    "rows": 3458,
+    "entries_with_audio": 3458,
+    "expected_entries": 3458,
     "missing_files": 0,
     "bad_status": 0,
     "source_ids": [
@@ -99,8 +101,8 @@
     "source_valid": true,
     "rows": 1984,
     "entries": 1984,
-    "total_entries": 2612,
-    "coverage_percent": 75.96,
+    "total_entries": 3458,
+    "coverage_percent": 57.37,
     "invalid_rows": 0,
     "missing_owner_rows": 0,
     "missing_translation_owner_rows": 0,
@@ -109,6 +111,18 @@
     "orphan_source_rows": 0,
     "duplicate_rows": 0,
     "null_sense_rows": 1984,
+    "auditable": true
+  },
+  "form_examples": {
+    "table_present": true,
+    "missing_columns": [],
+    "rows": 1293,
+    "entries": 905,
+    "invalid_rows": 0,
+    "missing_owner_rows": 0,
+    "orphan_entry_rows": 0,
+    "orphan_source_rows": 0,
+    "duplicate_rows": 0,
     "auditable": true
   },
   "failures": [],

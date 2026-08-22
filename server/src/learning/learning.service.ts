@@ -22,7 +22,14 @@ import {
   type LearningHistory,
   type UnlearnedWord,
 } from './scheduler.js'
-import { TEXTBOOK_ORDER, textbookBadge, textbookLabel, textbookOrderIndex } from './textbooks.js'
+import {
+  SUPPORTED_STAGES,
+  TEXTBOOK_ORDER,
+  textbookBadge,
+  textbookLabel,
+  textbookOrderIndex,
+  textbookStage,
+} from './textbooks.js'
 import { createWordImageUrlLoader } from './word-image-manifest.js'
 
 interface LearningSessionRow {
@@ -211,7 +218,7 @@ export class LearningService {
   getTextbookOverview(user: AuthenticatedUser) {
     this.assertLearningEnabled(user)
     const now = this.options.now()
-    const books = this.listTextbooks()
+    const books = this.listTextbooksForUser(user)
     const wordCounts = this.countWordsByTextbook()
     const learnedByBook = this.countLearnedWordsByTextbook(user.id)
     const historyByBook = this.getHistoryByTextbook(user.id)
@@ -282,7 +289,7 @@ export class LearningService {
   /** Switch the user's current textbook; closes the active session so the next one draws from the new book. */
   setCurrentTextbook(user: AuthenticatedUser, input: SetCurrentTextbookDto) {
     this.assertLearningEnabled(user)
-    const books = this.listTextbooks()
+    const books = this.listTextbooksForUser(user)
     const book = books.find((item) => item.id === input.textbookId)
     if (!book) {
       throwApiError(404, 'TEXTBOOK_NOT_FOUND', '教材不存在', {
@@ -311,7 +318,7 @@ export class LearningService {
     }
 
     const now = this.options.now()
-    const books = this.listTextbooks()
+    const books = this.listTextbooksForUser(user)
     const textbookId = this.resolveCurrentTextbookId(user.currentTextbookId, books)
     const vocabularyRows = this.databases.vocabulary
       .prepare(
@@ -670,6 +677,11 @@ export class LearningService {
     )
   }
 
+  /** Textbooks limited to the user's learning stage (elementary vs senior high). */
+  private listTextbooksForUser(user: AuthenticatedUser): TextbookRow[] {
+    return this.listTextbooks().filter((book) => textbookStage(book.id) === user.learningStage)
+  }
+
   private countWordsByTextbook(): Map<string, number> {
     const rows = this.databases.vocabulary
       .prepare(
@@ -828,8 +840,8 @@ export class LearningService {
     if (!user.learningStage) {
       throwApiError(409, 'LEARNING_STAGE_REQUIRED', '请先选择学习阶段')
     }
-    if (user.learningStage !== 'high') {
-      throwApiError(422, 'STAGE_NOT_SUPPORTED', '当前仅支持高中阶段学习')
+    if (!(SUPPORTED_STAGES as readonly string[]).includes(user.learningStage)) {
+      throwApiError(422, 'STAGE_NOT_SUPPORTED', '当前仅支持小学与高中阶段学习')
     }
   }
 

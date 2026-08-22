@@ -1,5 +1,5 @@
 {
-  "scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4 (all seven textbooks)",
+  "scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)",
   "retrieved_at": "2026-08-09",
   "sources": [
     {
@@ -211,6 +211,70 @@
       "license_status": "unknown",
       "verification_status": "pending",
       "note": "366 local MP3 files generated with en-US-AvaNeural at -10%. The Edge online service terms do not establish redistribution permission; retain for local study use and review before publishing. No credentials, cookies, or tokens were stored."
+    },
+    {
+      "id": "source-kajweb-dict-pep-primary",
+      "kind": "repository-data",
+      "provider": "kajweb/dict",
+      "title": "PEP primary school English word books, Youdao format (internet-collected)",
+      "repository": "https://github.com/kajweb/dict",
+      "url": "https://github.com/kajweb/dict",
+      "files": [
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue3_1.json",
+          "sha256": "c95b41e2d189f4eb6a52950f4cabd4c03b4153409062fb4ad43c3009a6a8c650",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1521164661774_PEPXiaoXue3_1.zip",
+          "records": 64
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue3_2.json",
+          "sha256": "af729a75dd492863d086649eaf1ac8a8fc7d467ab3e1e89ddf70ce7e9644e484",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1521164656604_PEPXiaoXue3_2.zip",
+          "records": 72
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue4_1.json",
+          "sha256": "e3011b3f156160434436873b8fc5a3ba89d99e83eacafc68d74e4966491ba150",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1521164677447_PEPXiaoXue4_1.zip",
+          "records": 84
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue4_2.json",
+          "sha256": "1a5afeab4bda4e96136727a6e0df31c23e266b77e236417b7f5566822165ed87",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1521164663086_PEPXiaoXue4_2.zip",
+          "records": 104
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue5_1.json",
+          "sha256": "68b8399c58b20be6427893a285e704ab50e943aa3580b27e59bf548f91cfe1ae",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1530101080610_PEPXiaoXue5_1.zip",
+          "records": 131
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue5_2.json",
+          "sha256": "cb6f28f346b6f18ef0ed64149a41b36f3e2d2a0c6eb701fe5da1659627729fbf",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1530101073491_PEPXiaoXue5_2.zip",
+          "records": 156
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue6_1.json",
+          "sha256": "7c326c44e75a44668b3e24b1e07034ccf7192657ce06f2be66eaab61ff753dec",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1530101075331_PEPXiaoXue6_1.zip",
+          "records": 130
+        },
+        {
+          "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue6_2.json",
+          "sha256": "77057e8e8ddd6260639a80ccee2d51118a12cdab51dd9dd3d7f1b80bd40d559d",
+          "upstream_url": "https://raw.githubusercontent.com/kajweb/dict/master/book/1521164632445_PEPXiaoXue6_2.zip",
+          "records": 108
+        }
+      ],
+      "license": null,
+      "license_status": "unavailable",
+      "license_evidence": "GitHub API license=null and repository tree contains no LICENSE file.",
+      "license_evidence_url": "https://api.github.com/repos/kajweb/dict",
+      "verification_status": "pending",
+      "note": "Youdao-format word books (人教版小学英语 PEP, 三年级起点, grades 3-6, 8 books, 849 records) mirrored in kajweb/dict. Internet-collected, not a publisher-issued digital word list. Definitions, phonetics and memory methods come verbatim from the source; POS comes from source synonyms, a form-based phrase rule, or the curated mapping in scripts/import_pep_primary_vocabulary.py. Verify against the printed textbook before marking reviewed."
     }
   ]
 }

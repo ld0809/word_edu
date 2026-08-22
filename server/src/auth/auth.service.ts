@@ -142,15 +142,18 @@ export class AuthService {
     })
     reserveRequest.immediate()
 
-    try {
-      await this.options.verificationCodeSender?.(email, code)
-    } catch {
-      const rollbackDelivery = this.databases.learning.transaction(() => {
-        this.databases.learning.prepare('DELETE FROM auth_throttle_events WHERE request_id = ?').run(requestId)
-        this.databases.learning.prepare('DELETE FROM verification_codes WHERE id = ?').run(requestId)
-      })
-      rollbackDelivery.immediate()
-      throwApiError(HttpStatus.BAD_GATEWAY, 'VERIFICATION_DELIVERY_FAILED', '验证码发送失败')
+    // 开发环境不真正发送邮件：验证码通过响应中的 developmentCode 直接回显到注册界面。
+    if (this.options.nodeEnv !== 'development') {
+      try {
+        await this.options.verificationCodeSender?.(email, code)
+      } catch {
+        const rollbackDelivery = this.databases.learning.transaction(() => {
+          this.databases.learning.prepare('DELETE FROM auth_throttle_events WHERE request_id = ?').run(requestId)
+          this.databases.learning.prepare('DELETE FROM verification_codes WHERE id = ?').run(requestId)
+        })
+        rollbackDelivery.immediate()
+        throwApiError(HttpStatus.BAD_GATEWAY, 'VERIFICATION_DELIVERY_FAILED', '验证码发送失败')
+      }
     }
 
     return {

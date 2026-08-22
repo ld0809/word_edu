@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-08-22T13:46:43Z",
+  "status": "pass",
+  "scope": {
+    "textbook_id": "pep-primary-5b",
+    "voice": "en-US-AvaNeural",
+    "rate": "-10%",
+    "concurrency": 8,
+    "limit": null,
+    "overwrite": false,
+    "dry_run": false
+  },
+  "output_dir": "data/audio",
+  "source": {
+    "id": "source-edge-tts",
+    "voice_source_id": "source-edge-tts",
+    "provider": "edge-tts",
+    "url": "https://github.com/rany2/edge-tts",
+    "wrapper_url": "https://github.com/travisvn/openai-edge-tts",
+    "license": null,
+    "license_status": "unknown",
+    "verification_status": "pending"
+  },
+  "counts": {
+    "selected": 155,
+    "downloaded": 3,
+    "existing_reused": 152,
+    "planned": 0,
+    "failed": 0
+  },
+  "coverage": {
+    "successful_or_reused": {
+      "count": 155,
+      "total": 155,
+      "percent": 100.0
+    },
+    "failed": {
+      "count": 0,
+      "total": 155,
+      "percent": 0.0
+    }
+  },
+  "failures": [],
+  "notes": [
+    "Audio rows use the en-US-AvaNeural voice and remain downloaded_pending/pending.",
+    "The Edge TTS service/license terms are not asserted as redistribution permission; review before publishing audio.",
+    "Official IPA, dictionary pronunciation rows, and generated word forms are not overwritten."
+  ]
+}

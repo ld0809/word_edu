@@ -361,6 +361,29 @@ describe('learning API', () => {
     }
   })
 
+  it('skips email delivery in development and exposes the code instead', async () => {
+    const sender = vi.fn().mockResolvedValue(undefined)
+    const devApp = await createApplication({
+      learningDbPath: join(workspace, 'dev-delivery.sqlite'),
+      vocabularyDbPath,
+      workspaceRoot: workspace,
+      nodeEnv: 'development',
+      now: () => new Date(currentTime),
+      verificationCodeSender: sender,
+    })
+
+    try {
+      const response = await request(devApp.getHttpServer())
+        .post('/api/auth/verification-codes')
+        .send({ email: 'dev-delivery@example.com' })
+        .expect(201)
+      expect(response.body.developmentCode).toMatch(/^\d{6}$/)
+      expect(sender).not.toHaveBeenCalled()
+    } finally {
+      await devApp.close()
+    }
+  })
+
   it('delivers production codes through the configured sender without exposing them', async () => {
     const sender = vi.fn().mockResolvedValue(undefined)
     const productionApp = await createApplication({

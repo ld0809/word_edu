@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-08-22T13:33:16Z",
+  "mode": "append",
+  "source": {
+    "id": "source-kajweb-dict-pep-primary",
+    "provider": "kajweb/dict",
+    "url": "https://github.com/kajweb/dict",
+    "license": null,
+    "license_status": "unavailable",
+    "verification_status": "pending",
+    "manifest_validation": {
+      "verified": true,
+      "reason": "manifest file hashes verified for all 8 primary wordbooks",
+      "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+    }
+  },
+  "books": [
+    {
+      "textbook_id": "pep-primary-3a",
+      "title": "人教版小学英语（PEP）三年级上册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue3_1.json",
+      "source_sha256": "c95b41e2d189f4eb6a52950f4cabd4c03b4153409062fb4ad43c3009a6a8c650",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 64,
+        "imported_entries": 64,
+        "imported_senses": 64,
+        "base_forms": 64,
+        "imported_pronunciations": 125,
+        "imported_mnemonics": 8,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "source-syno": 58,
+        "curated": 5,
+        "form-rule": 1
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-primary-3b",
+      "title": "人教版小学英语（PEP）三年级下册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue3_2.json",
+      "source_sha256": "af729a75dd492863d086649eaf1ac8a8fc7d467ab3e1e89ddf70ce7e9644e484",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 72,
+        "imported_entries": 72,
+        "imported_senses": 72,
+        "base_forms": 72,
+        "imported_pronunciations": 139,
+        "imported_mnemonics": 7,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "source-syno": 59,
+        "curated": 13
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-primary-4a",
+      "title": "人教版小学英语（PEP）四年级上册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue4_1.json",
+      "source_sha256": "e3011b3f156160434436873b8fc5a3ba89d99e83eacafc68d74e4966491ba150",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 84,
+        "imported_entries": 84,
+        "imported_senses": 84,
+        "base_forms": 84,
+        "imported_pronunciations": 150,
+        "imported_mnemonics": 18,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "curated": 9,
+        "form-rule": 9,
+        "source-syno": 66
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-primary-4b",
+      "title": "人教版小学英语（PEP）四年级下册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue4_2.json",
+      "source_sha256": "1a5afeab4bda4e96136727a6e0df31c23e266b77e236417b7f5566822165ed87",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 104,
+        "imported_entries": 104,
+        "imported_senses": 104,
+        "base_forms": 104,
+        "imported_pronunciations": 164,
+        "imported_mnemonics": 25,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "source-syno": 67,
+        "form-rule": 24,
+        "curated": 13
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-primary-5a",
+      "title": "人教版小学英语（PEP）五年级上册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue5_1.json",
+      "source_sha256": "68b8399c58b20be6427893a285e704ab50e943aa3580b27e59bf548f91cfe1ae",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 131,
+        "imported_entries": 130,
+        "imported_senses": 130,
+        "base_forms": 130,
+        "imported_pronunciations": 220,
+        "imported_mnemonics": 35,
+        "skipped_existing": 0,
+        "rejected_records": 1
+      },
+      "pos_provenance": {
+        "source-syno": 91,
+        "curated": 19,
+        "form-rule": 20
+      },
+      "rejections": [
+        {
+          "lemma": "house.",
+          "reason": "duplicate entry id (source variant such as a trailing period)"
+        }
+      ]
+    },
+    {
+      "textbook_id": "pep-primary-5b",
+      "title": "人教版小学英语（PEP）五年级下册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue5_2.json",
+      "source_sha256": "cb6f28f346b6f18ef0ed64149a41b36f3e2d2a0c6eb701fe5da1659627729fbf",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 156,
+        "imported_entries": 155,
+        "imported_senses": 155,
+        "base_forms": 155,
+        "imported_pronunciations": 240,
+        "imported_mnemonics": 22,
+        "skipped_existing": 0,
+        "rejected_records": 1
+      },
+      "pos_provenance": {
+        "form-rule": 28,
+        "curated": 33,
+        "source-syno": 94
+      },
+      "rejections": [
+        {
+          "lemma": "go swimming.",
+          "reason": "duplicate entry id (source variant such as a trailing period)"
+        }
+      ]
+    },
+    {
+      "textbook_id": "pep-primary-6a",
+      "title": "人教版小学英语（PEP）六年级上册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue6_1.json",
+      "source_sha256": "7c326c44e75a44668b3e24b1e07034ccf7192657ce06f2be66eaab61ff753dec",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 130,
+        "imported_entries": 129,
+        "imported_senses": 129,
+        "base_forms": 129,
+        "imported_pronunciations": 223,
+        "imported_mnemonics": 30,
+        "skipped_existing": 0,
+        "rejected_records": 1
+      },
+      "pos_provenance": {
+        "source-syno": 95,
+        "curated": 14,
+        "form-rule": 20
+      },
+      "rejections": [
+        {
+          "lemma": "wear.",
+          "reason": "duplicate entry id (source variant such as a trailing period)"
+        }
+      ]
+    },
+    {
+      "textbook_id": "pep-primary-6b",
+      "title": "人教版小学英语（PEP）六年级下册",
+      "source_file": "data/raw/pep-primary-wordbooks/PEPXiaoXue6_2.json",
+      "source_sha256": "77057e8e8ddd6260639a80ccee2d51118a12cdab51dd9dd3d7f1b80bd40d559d",
+      "manifest_validation": {
+        "verified": true,
+        "reason": "manifest file hashes verified for all 8 primary wordbooks",
+        "manifest_scope": "PEP 2019 ordinary senior high school English, compulsory books 1-3 and selective compulsory books 1-4, and PEP primary school English (three-year start) grades 3-6 (all fifteen textbooks)"
+      },
+      "counts": {
+        "source_records": 108,
+        "imported_entries": 108,
+        "imported_senses": 108,
+        "base_forms": 108,
+        "imported_pronunciations": 187,
+        "imported_mnemonics": 29,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "source-syno": 74,
+        "curated": 26,
+        "form-rule": 8
+      },
+      "rejections": []
+    }
+  ],
+  "totals": {
+    "source_records": 849,
+    "imported_entries": 846,
+    "imported_senses": 846,
+    "base_forms": 846,
+    "imported_pronunciations": 1448,
+    "imported_mnemonics": 174,
+    "skipped_existing": 0,
+    "rejected_records": 3
+  },
+  "gaps": [
+    "All imported primary rows stay pending until checked against the printed PEP primary textbook.",
+    "The source carries no per-unit breakdown, so each book has a single 全册单词 unit and display_order is alphabetical.",
+    "Example sentences from the source are NOT imported (Youdao license is unclear); Tatoeba capture can be run separately.",
+    "Edge-TTS audio for primary words is generated by scripts/generate_edge_tts_audio.py per textbook id."
+  ]
+}

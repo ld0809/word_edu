@@ -6,8 +6,8 @@
 
 - 这是一个位于 `frontend/` 的 React/Vite 前端 + `server/` 的 NestJS 后端组成的高中英语单词学习 MVP；学习卡**不展示图片**，改为聚焦词头、音标、构词拆解与中文助记（`word_morphology`/`word_mnemonics` 表，人工种子 `reviewed`、自动拆分 `pending`，见 `scripts/enrich_memory_aids.py`）。图片数据管线仍保留：按词条缓存的网络实拍图按 Wikimedia Commons、Bing 图片搜索多候选择优，LoremFlickr 仅作低优先级兜底，全部失败时回退到按词条 ID 生成的 SVG；图片来源、作者、许可和审核状态由 `data/word-image-manifest.json` 记录，其中全部七册 1875 个代表词（见 `data/semantic-image-samples.json`）使用人工维护的语义检索短语；学习服务会按清单 mtime 热更新图片映射。
 - 后端统一使用 `/api` 前缀；学习数据写入 `db/learning_app.sqlite`，词库以只读方式读取 `db/pep_senior_high_english.sqlite`；**两个库不可跨库 SQL JOIN**，取词逻辑在 JS 层过滤。
-- 七册教材（必修一至三 b1/b2/b3、选必一至四 x1/x2/x3/x4）全部开放学习；新用户默认 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`），可在学习首页或 Onboarding 选册页切换。
-- 当前产品流程：注册/登录 → Onboarding（阶段选择 → 选册）→ 学习首页（7 册进度/streak）→ 学习会话（按用户当前教材取词，最多 35 词/会话）→ 记录学习结果。
+- 学习阶段支持小学（`elementary`）与高中（`high`）：小学为 PEP 三年级起点 8 册（`pep-primary-3a`…`pep-primary-6b`，源自 kajweb/dict 有道词书，846 词条、单一"全册单词"单元，见 `scripts/import_pep_primary_vocabulary.py`），高中为 7 册（必修一至三 b1/b2/b3、选必一至四 x1/x2/x3/x4）；`SUPPORTED_STAGES` 见 `server/src/learning/textbooks.ts`，服务端按用户阶段过滤教材（`textbookStage()`）。新用户默认 `pep-2019-b1`（`VOCABULARY_TEXTBOOK_ID`），可在学习首页或 Onboarding 选册页切换。
+- 当前产品流程：注册/登录 → Onboarding（阶段选择 → 按阶段选册）→ 学习首页（本阶段教材进度/streak）→ 学习会话（按用户当前教材取词，最多 35 词/会话）→ 记录学习结果。
 - 埋点分析：`events` 表记录 8 类事件（register/login/stage_selected/session_start/word_recorded/self_test_toggled/feedback_submitted/textbook_selected），`track()` 吞错不阻塞主流程；管理看板 `GET /api/admin/stats` 通过 `x-admin-token` header 校验（`ADMIN_TOKEN` 环境变量）。
 - SEO：公开接口 `/api/landing`、`/api/words`、`/api/words/:id` 供 SPA 渲染；`npm run build:seo`（`scripts/generate-seo-pages.mjs`）构建期生成词条静态页 + `sitemap.xml` + `robots.txt` 到 `dist/`。
 - 学习卡默认直接展示构词拆解、助记、释义、例句和词形变化；可选的"自测模式"先隐藏释义/例句、以构词分割为线索，揭示后恢复全部内容；上一个/下一个导航固定在页面底部。权威组件说明见 [`docs/knowledge/components/learning-word-card.md`](docs/knowledge/components/learning-word-card.md)。

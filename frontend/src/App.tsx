@@ -22,8 +22,14 @@ import { StageSelectionPage } from './pages/StageSelectionPage'
 import { WordDetailPage } from './pages/WordDetailPage'
 import { WordsIndexPage } from './pages/WordsIndexPage'
 
+const SUPPORTED_STAGES = ['elementary', 'high']
+
+function isSupportedStage(stage: string | null | undefined): stage is 'elementary' | 'high' {
+  return stage !== null && stage !== undefined && SUPPORTED_STAGES.includes(stage)
+}
+
 function destinationFor(stage: string | null | undefined) {
-  return stage === 'high' ? '/learn' : '/onboarding/stage'
+  return isSupportedStage(stage) ? '/learn' : '/onboarding/stage'
 }
 
 function PublicOnly({ children }: { children: ReactNode }) {
@@ -36,10 +42,10 @@ function PublicOnly({ children }: { children: ReactNode }) {
 
 function ProtectedRoute({
   children,
-  needsHighSchool = false,
+  needsLearningStage = false,
 }: {
   children: ReactNode
-  needsHighSchool?: boolean
+  needsLearningStage?: boolean
 }) {
   const { status, user } = useAuth()
   const location = useLocation()
@@ -53,7 +59,7 @@ function ProtectedRoute({
       />
     )
   }
-  if (needsHighSchool && user?.learningStage !== 'high') {
+  if (needsLearningStage && !isSupportedStage(user?.learningStage)) {
     return <Navigate to="/onboarding/stage" replace />
   }
   return children
@@ -112,7 +118,7 @@ function AppRoutes() {
       <Route
         path="/onboarding/book"
         element={
-          <ProtectedRoute needsHighSchool>
+          <ProtectedRoute needsLearningStage>
             <BookOnboardingPage />
           </ProtectedRoute>
         }
@@ -120,7 +126,7 @@ function AppRoutes() {
       <Route
         path="/learn"
         element={
-          <ProtectedRoute needsHighSchool>
+          <ProtectedRoute needsLearningStage>
             <LearnHomePage />
           </ProtectedRoute>
         }
@@ -128,7 +134,7 @@ function AppRoutes() {
       <Route
         path="/learn/session"
         element={
-          <ProtectedRoute needsHighSchool>
+          <ProtectedRoute needsLearningStage>
             <LearningPage />
           </ProtectedRoute>
         }
