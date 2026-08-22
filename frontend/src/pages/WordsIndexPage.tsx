@@ -15,7 +15,7 @@ const PAGE_SIZE = 60
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz'.split('')
 
 export function WordsIndexPage() {
-  useDocumentTitle('高中英语词库索引 · 知词')
+  useDocumentTitle('英语词库索引 · 知词')
   const { status } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
   const textbookId = searchParams.get('textbookId') ?? ''
@@ -119,12 +119,12 @@ export function WordsIndexPage() {
         <h1>
           {activeTextbook
             ? `${activeTextbook.label}词汇索引`
-            : '高中英语词库索引'}
+            : '英语词库索引'}
         </h1>
         <p className="words-index-sub">
           {activeTextbook
             ? `人教版${activeTextbook.label}共 ${activeTextbook.wordCount} 个词条，点击查看释义与例句。`
-            : '人教版高中英语 7 册教材全部词条，可按教材与首字母筛选。'}
+            : '人教版小学与高中教材全部词条，可按教材与首字母筛选。'}
         </p>
 
         <div className="words-index-filters">

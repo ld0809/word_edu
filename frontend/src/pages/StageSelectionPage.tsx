@@ -28,7 +28,7 @@ const stages = [
   {
     value: 'high' as const,
     title: '高中',
-    detail: '人教版高中英语词汇',
+    detail: '人教版高中英语必修与选择性必修共 7 册',
     icon: <RocketOutlined aria-hidden="true" />,
   },
 ]

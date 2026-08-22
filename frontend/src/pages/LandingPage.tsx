@@ -1,9 +1,9 @@
 import { ArrowRightOutlined, BookOutlined, FireOutlined } from '@ant-design/icons'
 import { Button, Spin, Typography } from 'antd'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
-import type { PublicLanding } from '../api/types'
+import type { PublicLanding, PublicTextbookSummary } from '../api/types'
 import { useAuth } from '../auth/auth-context'
 import { AppLogo } from '../components/AppLogo'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -11,7 +11,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 const features = [
   {
     title: '教材词汇全覆盖',
-    detail: '人教版高中英语必修与选择性必修全部 7 册，按单元编排，与课堂进度同步。',
+    detail: '人教版小学（2024 修订版与旧版）与高中英语教材共 14 册，按单元编排，与课堂进度同步。',
   },
   {
     title: '间隔重复记忆',
@@ -23,8 +23,16 @@ const features = [
   },
 ]
 
+const GRADE_GROUP_ORDER: PublicTextbookSummary['gradeGroupId'][] = [
+  'primary-3',
+  'primary-4',
+  'primary-5',
+  'primary-6',
+  'high',
+]
+
 export function LandingPage() {
-  useDocumentTitle('知词 · 高中英语单词学习，人教版 7 册全覆盖')
+  useDocumentTitle('知词 · 英语单词学习，人教版小学与高中全覆盖')
   const { status } = useAuth()
   const [landing, setLanding] = useState<PublicLanding | null>(null)
   const [loading, setLoading] = useState(true)
@@ -48,6 +56,24 @@ export function LandingPage() {
   }, [])
 
   const authenticated = status === 'authenticated'
+
+  const booksByGrade = useMemo(() => {
+    const groups: Record<PublicTextbookSummary['gradeGroupId'], PublicTextbookSummary[]> = {
+      'primary-3': [],
+      'primary-4': [],
+      'primary-5': [],
+      'primary-6': [],
+      high: [],
+    }
+    for (const book of landing?.textbooks ?? []) {
+      groups[book.gradeGroupId].push(book)
+    }
+    return GRADE_GROUP_ORDER.filter((grade) => groups[grade].length > 0).map((grade) => ({
+      grade,
+      label: groups[grade][0]?.gradeGroupLabel ?? '',
+      books: groups[grade],
+    }))
+  }, [landing])
 
   return (
     <div className="landing-page">
@@ -73,12 +99,12 @@ export function LandingPage() {
       <main>
         <section className="landing-hero">
           <h1>
-            把高中英语单词
+            把英语单词
             <br />
             学进长期记忆
           </h1>
           <p className="landing-hero-sub">
-            人教版 7 册教材词汇全覆盖，间隔重复安排复习，构词拆解帮你理解式记忆。
+            人教版小学与高中英语教材词汇全覆盖，间隔重复安排复习，构词拆解帮你理解式记忆。
           </p>
           <div className="landing-hero-actions">
             {authenticated ? (
@@ -120,7 +146,7 @@ export function LandingPage() {
           )}
         </section>
 
-        {landing && (
+        {landing && booksByGrade.length > 0 && (
           <section className="landing-books" aria-labelledby="landing-books-title">
             <h2 id="landing-books-title">
               <BookOutlined aria-hidden="true" /> 按册学习
@@ -128,20 +154,25 @@ export function LandingPage() {
             <p className="landing-section-sub">
               每一册独立记录进度，随时切换，从任意一册开始。
             </p>
-            <ul className="landing-book-grid">
-              {landing.textbooks.map((book) => (
-                <li key={book.id}>
-                  <Link
-                    to={`/words?textbookId=${encodeURIComponent(book.id)}`}
-                    className="landing-book-card"
-                  >
-                    <span className="landing-book-badge">{book.badge}</span>
-                    <strong>{book.label}</strong>
-                    <small>{book.wordCount} 词</small>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {booksByGrade.map((group) => (
+              <div key={group.grade} className="landing-book-group">
+                <h3 className="landing-book-group-title">{group.label}</h3>
+                <ul className="landing-book-grid">
+                  {group.books.map((book) => (
+                    <li key={book.id}>
+                      <Link
+                        to={`/words?textbookId=${encodeURIComponent(book.id)}`}
+                        className="landing-book-card"
+                      >
+                        <span className="landing-book-badge">{book.badge}</span>
+                        <strong>{book.label}</strong>
+                        <small>{book.wordCount} 词</small>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </section>
         )}
 
@@ -173,7 +204,7 @@ export function LandingPage() {
       </main>
 
       <footer className="landing-footer">
-        <span>知词 · 高中英语学习</span>
+        <span>知词 · 英语单词学习</span>
         <nav aria-label="页脚导航">
           <Link to="/words">词库索引</Link>
         </nav>

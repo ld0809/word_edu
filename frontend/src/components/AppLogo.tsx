@@ -9,7 +9,7 @@ export function AppLogo({ link = true }: { link?: boolean }) {
       </span>
       <span className="app-logo-copy">
         <strong>知词</strong>
-        <small>高中英语学习</small>
+        <small>英语单词学习</small>
       </span>
     </>
   )

@@ -4,6 +4,7 @@ import { DatabaseService } from '../database/database.service.js'
 import {
   isTextbookDeprecated,
   textbookBadge,
+  textbookGradeGroup,
   textbookLabel,
   textbookOrderIndex,
 } from '../learning/textbooks.js'
@@ -64,13 +65,18 @@ export class PublicService {
     return {
       totalWords,
       textbookCount: textbooks.length,
-      textbooks: textbooks.map((book) => ({
-        id: book.id,
-        title: book.title,
-        label: textbookLabel(book.id),
-        badge: textbookBadge(book.id),
-        wordCount: book.word_count,
-      })),
+      textbooks: textbooks.map((book) => {
+        const gradeGroup = textbookGradeGroup(book.id)
+        return {
+          id: book.id,
+          title: book.title,
+          label: textbookLabel(book.id),
+          badge: textbookBadge(book.id),
+          wordCount: book.word_count,
+          gradeGroupId: gradeGroup.id,
+          gradeGroupLabel: gradeGroup.label,
+        }
+      }),
     }
   }
 

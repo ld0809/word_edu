@@ -87,3 +87,18 @@
 - 提交 6d74ad0（742 文件）→ sync-local-data.sh（DB sha256 一致 + 697 音频）→ deploy-release.sh（release 20260822T223022Z，增量部署）
 - build:seo 生成 **4,155 词条静态页** + sitemap（4,157 URL）+ robots.txt
 - 线上验证全部通过：landing 4,155 词/21 册；2024 词条静态页 200（og:title/canonical 正确）；音频接口鉴权正常（未登录 401，登录态可用）；远端 2024 音频 697 个就位
+
+## 隐藏已有 2024 新版对应年级的旧版教材入口（2026-08-23）
+
+### 需求
+新版教材已出版的年级（三上至六上），对应旧版教材从用户入口移除；**词条数据完全保留**。旧版五下/六下保留可见（2024 版尚未出版，预计 2027 春）。
+
+### 实现
+- `textbooks.ts`：新增 `DEPRECATED_TEXTBOOKS`（pep-primary-3a/3b/4a/4b/5a/6a → 对应 2024 册映射）+ 过滤辅助函数；TEXTBOOK_ORDER 调整为 2024 册优先
+- `learning.service.ts`：选册列表过滤隐藏册（学习首页/选册/Onboarding 统一生效）；已选旧册的用户自动迁移到对应 2024 册；默认首册改为 pep-2024-3a
+- `public.service.ts`：landing 教材列表与词库索引筛选器过滤隐藏册；totalWords 改为可见册之和
+
+### 数据保留验证
+- 旧版词条静态页 200（如 /words/pep-primary-3a-wordlist-arm/）、`GET /api/words?textbookId=pep-primary-3a` 查询正常（64 词完整）
+- 线上 landing 现显示 **15 册 / 3,572 词**（2024 六册 + 旧版 5b/6b + 高中七册）
+- 提交 24d4b24，部署 release 20260822T225555Z；lint/typecheck/前端 38/服务端 34 测试全部通过

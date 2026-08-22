@@ -76,10 +76,10 @@ function loadWords(vocabularyDbPath) {
 
 function buildWordHead(word, baseUrl) {
   const ipaSuffix = word.ipa ? `（${word.ipa}）` : ''
-  const definition = word.definition_zh || '高中英语词汇'
+  const definition = word.definition_zh || '英语词汇'
   const posPrefix = word.part_of_speech ? `${word.part_of_speech} ` : ''
   const title = `${word.lemma}是什么意思 ${posPrefix}${definition} · ${SITE_NAME}`
-  const description = `${word.lemma}${ipaSuffix}：${definition}。人教版高中英语${word.textbook_title || ''}词汇，含释义、音标、例句与构词拆解，注册即可开始间隔重复学习。`
+  const description = `${word.lemma}${ipaSuffix}：${definition}。人教版${word.textbook_title || ''}词汇，含释义、音标、例句与构词拆解，注册即可开始间隔重复学习。`
   const url = wordUrl(baseUrl, word.id)
   return { title, description, url }
 }

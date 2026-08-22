@@ -120,3 +120,44 @@ export function textbookStage(textbookId: string): 'elementary' | 'high' {
     ? 'elementary'
     : 'high'
 }
+
+/**
+ * Grade bucket used for grouping on the landing page and in any UI surface that
+ * asks "what year is this book from?" pep-primary-* / pep-2024-* primary books
+ * fall into primary-{3,4,5,6}; pep-2019-* senior high books all share `high`.
+ */
+export interface TextbookGradeGroup {
+  id: 'primary-3' | 'primary-4' | 'primary-5' | 'primary-6' | 'high'
+  label: string
+}
+
+const PRIMARY_GRADE_LABEL: Record<string, TextbookGradeGroup> = {
+  '3': { id: 'primary-3', label: '三年级' },
+  '4': { id: 'primary-4', label: '四年级' },
+  '5': { id: 'primary-5', label: '五年级' },
+  '6': { id: 'primary-6', label: '六年级' },
+}
+
+export function textbookGradeGroup(textbookId: string): TextbookGradeGroup {
+  const match = /^pep-(?:primary|2024)-(\d)([ab])$/.exec(textbookId)
+  if (match && PRIMARY_GRADE_LABEL[match[1]]) return PRIMARY_GRADE_LABEL[match[1]]
+  return { id: 'high', label: '高中' }
+}
+
+/** Display order for grade buckets on landing pages. */
+export const GRADE_GROUP_ORDER: readonly TextbookGradeGroup['id'][] = [
+  'primary-3',
+  'primary-4',
+  'primary-5',
+  'primary-6',
+  'high',
+]
+
+/** Stable lookup table used by the UI to label grade buckets in order. */
+export const GRADE_GROUPS: Record<TextbookGradeGroup['id'], TextbookGradeGroup> = {
+  'primary-3': PRIMARY_GRADE_LABEL['3'],
+  'primary-4': PRIMARY_GRADE_LABEL['4'],
+  'primary-5': PRIMARY_GRADE_LABEL['5'],
+  'primary-6': PRIMARY_GRADE_LABEL['6'],
+  high: { id: 'high', label: '高中' },
+}

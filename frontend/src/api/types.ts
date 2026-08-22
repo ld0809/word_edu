@@ -240,6 +240,8 @@ export interface PublicTextbookSummary {
   label: string
   badge: string
   wordCount: number
+  gradeGroupId: 'primary-3' | 'primary-4' | 'primary-5' | 'primary-6' | 'high'
+  gradeGroupLabel: string
 }
 
 export interface PublicLanding {

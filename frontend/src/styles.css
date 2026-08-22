@@ -1328,6 +1328,20 @@ input:focus-visible,
   padding: 0;
 }
 
+.landing-book-group + .landing-book-group {
+  margin-top: 28px;
+}
+
+.landing-book-group-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2924;
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 3px solid #237a57;
+  line-height: 1.2;
+}
+
 .landing-book-card {
   display: flex;
   flex-direction: column;

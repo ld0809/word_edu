@@ -13,7 +13,7 @@ function useWordMetaTags(word: PublicWordDetail | null) {
   useEffect(() => {
     if (!word) return
     const firstDefinition = word.definitions[0]?.definitionZh ?? ''
-    const description = `${word.lemma}${word.ipa ? `（${word.ipa}）` : ''}：${firstDefinition}。人教版高中英语${word.textbookLabel}词汇详解，含释义、例句与构词拆解。`
+    const description = `${word.lemma}${word.ipa ? `（${word.ipa}）` : ''}：${firstDefinition}。人教版${word.textbookLabel}词汇详解，含释义、例句与构词拆解。`
     const created: HTMLMetaElement[] = []
     const setDescription = (name: string, content: string, attr: 'name' | 'property') => {
       let element = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${name}"]`)
@@ -26,7 +26,7 @@ function useWordMetaTags(word: PublicWordDetail | null) {
       element.setAttribute('content', content)
     }
     setDescription('description', description, 'name')
-    setDescription('og:title', `${word.lemma} · 知词高中英语词库`, 'property')
+    setDescription('og:title', `${word.lemma} · 知词英语词库`, 'property')
     setDescription('og:description', description, 'property')
     setDescription('og:type', 'article', 'property')
     return () => {
@@ -49,7 +49,7 @@ export function WordDetailPage() {
   const error = data?.wordId === wordId ? (data.error ?? '') : ''
 
   useDocumentTitle(
-    word ? `${word.lemma} 是什么意思 · 知词高中英语词库` : '词条详情 · 知词',
+    word ? `${word.lemma} 是什么意思 · 知词英语词库` : '词条详情 · 知词',
   )
   useWordMetaTags(word)
 
