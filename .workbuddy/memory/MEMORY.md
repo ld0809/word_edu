@@ -9,7 +9,7 @@
 ## 关键架构约束
 - **双 SQLite 不可跨库 JOIN** — 必须在 JS 层过滤（wordTextbookIndex 方法预加载映射）
 - 学习调度：1/3/7/14/30 天间隔重复，SESSION_WORD_LIMIT=35/REVIEW=30/NEW=10
-- 21 册教材：小学 8 册 pep-primary-3a…6b（846 词，单一"全册单词"单元）+ 2024 新版 6 册 pep-2024-3a…6a（697 词）+ 高中 7 册 b1/b2/b3/x1/x2/x3/x4（2,612 词）
+- 教材：数据库共 21 册（小学 14 册 = 旧版 8 册 pep-primary-3a..6b 含 846 词 + 2024 修订版 6 册 pep-2024-3a..6a 含 697 词；高中 7 册 pep-2019-b1..x4 含 2612 词）。**用户可见 15 册**：旧版 6 册（pep-primary-3a/3b/4a/4b/5a/6a，对应年级已有 2024 修订版）已从学习选册/Onboarding/landing/词库索引统一隐藏，词条数据与静态页完全保留；pep-primary-5b/6b 保留至 2027 春新版五下/六下出版。隐藏清单见 `DEPRECATED_TEXTBOOKS`（textbooks.ts），`replaceDeprecatedTextbook()` 用于已选旧版用户自动迁移。
 - 学习阶段：SUPPORTED_STAGES=['elementary','high']（middle 拒绝）；服务端 textbookStage() 按用户阶段过滤教材，跨阶段选册返回 TEXTBOOK_NOT_FOUND
 - 埋点：events 表 + 8 类事件，track() try/catch 吞错不阻塞主流程
 - 管理接口鉴权：x-admin-token header vs ADMIN_TOKEN 环境变量
@@ -31,6 +31,8 @@
 - 最终覆盖：例句 669/697（96%）、词形 1170 行、同义词 103 行/96 词条、构词 28、助记 111（多单词素词属预期）
 - 备份：db/pep_senior_high_english.sqlite.bak-2024enrich、data/raw/pep-tatoeba-examples.json.bak-20260822
 - 全库基线：21 册 / 4155 词条；db:check failures: []
+- 隐藏旧版映射 `DEPRECATED_TEXTBOOKS`（textbooks.ts）：旧版有 2024 替换则从入口过滤、`replaceDeprecatedTextbook()` 自动迁移用户；5b/6b 保留至 2027 春新版出版
+- `textbookGradeGroup()` 返回三年级/四年级/五年级/六年级/高中，landing 与后续 UI 分组的事实来源；前端 PublicTextbookSummary 同步含 gradeGroupId/gradeGroupLabel
 - **2024 新版仅 6 册的原因**：新教材按教育部计划逐年替换（2024 秋三上起 → 2026 秋五六年级全面启用），五下、六下尚未出版，预计 2027 年春季学期上市；届时补齐流程 = 采集词表 → pep_2024_book_config.py 加两册 → import_pep_2024_vocabulary.py → Edge TTS → enrich_pep_2024.py（管线现成）。过渡期五下/六下学生仍用旧版 pep-primary-5b/6b（库中已有）
 
 ## Month 1 开发完成（2026-08-22）

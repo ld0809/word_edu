@@ -102,3 +102,25 @@
 - 旧版词条静态页 200（如 /words/pep-primary-3a-wordlist-arm/）、`GET /api/words?textbookId=pep-primary-3a` 查询正常（64 词完整）
 - 线上 landing 现显示 **15 册 / 3,572 词**（2024 六册 + 旧版 5b/6b + 高中七册）
 - 提交 24d4b24，部署 release 20260822T225555Z；lint/typecheck/前端 38/服务端 34 测试全部通过
+
+## SEO 首页品牌定位调整（2026-08-23）
+
+### 任务
+用户截图红框两处——hero 标题去掉"高中"两字、按册学习按年级分组。
+
+### 实现
+- `textbooks.ts`：新增 `textbookGradeGroup()`（primary-3/4/5/6/high）+ `GRADE_GROUP_ORDER`/`GRADE_GROUPS`
+- `public.service.ts`：landing API textbooks 项增加 `gradeGroupId`/`gradeGroupLabel`
+- `LandingPage.tsx`：useMemo 按年级顺序分组渲染 5 个年级块；去"高中"+ features/footer 文案调整
+- `styles.css`：新增 `.landing-book-group` / `.landing-book-group-title`（左侧品牌色边线 + 16px 标题）
+- `index.html` / `WordsIndexPage` / `WordDetailPage` / `generate-seo-pages.mjs`：brand-tag 去"高中"，保留"小学与高中"作为学习阶段名词；keywords meta 也去掉"高中英语"
+- `AppLogo.tsx`：副标题 "高中英语学习" → "英语单词学习"
+
+### 验证与上线
+- lint / typecheck / typecheck:server / 前端 38 / 服务端 34 / db:check — 全过
+- build / build:seo 重新生成 4,155 个静态页
+- 提交 `63e68b5`（15 文件 +166/-47），部署 release `20260822T231120Z`
+- puppeteer 线上抽查：hero 标题"把英语单词 / 学进长期记忆"、5 个年级分组（三年级/四年级/五年级/六年级/高中）全部正确渲染
+
+### 设计权衡
+用户原话"把高中 2 个字去掉"按字面严格执行——删除 brand-tag 用法（如"高中英语单词学习"），但保留"小学与高中"作为学习阶段并列名词（语义上是阶段名而非品牌限定词）；keywords meta 也同步删除"高中英语"关键词以保一致。
