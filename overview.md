@@ -102,6 +102,7 @@
 - 旧版词条静态页 200（如 /words/pep-primary-3a-wordlist-arm/）、`GET /api/words?textbookId=pep-primary-3a` 查询正常（64 词完整）
 - 线上 landing 现显示 **15 册 / 3,572 词**（2024 六册 + 旧版 5b/6b + 高中七册）
 - 提交 24d4b24，部署 release 20260822T225555Z；lint/typecheck/前端 38/服务端 34 测试全部通过
+- 二次优化（2026-08-23 早）：textbookGradeGroup() 收敛为 stage 桶（primary/high），landing 按册学习改为 2 个分组：小学 8 册（3A-6B）+ 高中 7 册（B1-X4）；提交 2658cad，部署 release 20260822T231903Z
 
 ## SEO 首页品牌定位调整（2026-08-23）
 
