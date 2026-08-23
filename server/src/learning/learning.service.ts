@@ -162,7 +162,7 @@ interface VocabularyDetails {
     sentence: string
     translationZh: string | null
     source: {
-      provider: 'Tatoeba'
+      provider: 'Tatoeba' | 'LLM' | 'Exam'
       sentenceId: number
       translationId: number | null
       owner: string | null
@@ -1037,6 +1037,8 @@ export class LearningService {
       })
     }
 
+    const exampleProviderOrder =
+      "CASE s.provider WHEN 'LLM' THEN 0 WHEN 'Exam' THEN 1 ELSE 2 END"
     const examples = this.databases.vocabulary
       .prepare(
         `SELECT
@@ -1047,20 +1049,21 @@ export class LearningService {
          FROM word_examples e
          JOIN sources s ON s.id = e.source_id
          WHERE e.entry_id IN (${placeholders})
-         ORDER BY e.entry_id, e.id`,
+         ORDER BY e.entry_id, ${exampleProviderOrder}, e.id`,
       )
       .all(...uniqueWordIds) as VocabularyExampleRow[]
     for (const example of examples) {
-      if (example.provider !== 'Tatoeba') {
-        continue
-      }
+      const provider =
+        example.provider === 'LLM' || example.provider === 'Exam'
+          ? example.provider
+          : 'Tatoeba'
       details.get(example.entry_id)!.examples.push({
         id: example.id,
         senseId: example.sense_id,
         sentence: example.sentence,
         translationZh: example.translation_zh,
         source: {
-          provider: 'Tatoeba',
+          provider,
           sentenceId: example.sentence_id,
           translationId: example.translation_id,
           owner: example.owner,

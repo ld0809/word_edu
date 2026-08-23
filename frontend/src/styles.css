@@ -649,6 +649,23 @@ input:focus-visible,
   display: block;
 }
 
+.example-groups {
+  display: grid;
+  gap: 14px;
+}
+
+.example-group-label {
+  margin: 0;
+  color: #237a57;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.example-group .example-list {
+  margin-top: 8px;
+}
+
 .detail-section {
   margin-top: 24px;
   padding-top: 22px;

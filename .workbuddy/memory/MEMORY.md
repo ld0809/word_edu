@@ -35,6 +35,14 @@
 - `textbookGradeGroup()` 返回三年级/四年级/五年级/六年级/高中，landing 与后续 UI 分组的事实来源；前端 PublicTextbookSummary 同步含 gradeGroupId/gradeGroupLabel
 - **2024 新版仅 6 册的原因**：新教材按教育部计划逐年替换（2024 秋三上起 → 2026 秋五六年级全面启用），五下、六下尚未出版，预计 2027 年春季学期上市；届时补齐流程 = 采集词表 → pep_2024_book_config.py 加两册 → import_pep_2024_vocabulary.py → Edge TTS → enrich_pep_2024.py（管线现成）。过渡期五下/六下学生仍用旧版 pep-primary-5b/6b（库中已有）
 
+## 小学例句双通道 + 同义词扩充（2026-08-23）
+- 小学 8 册例句升级为 A（LLM仿写）/B（考试真题）双通道，复用 sources.provider 字段（'Tatoeba'|'LLM'|'Exam'），未加列
+- sentence_id 偏移段：真题 950000000+、LLM 960000000+，避开 Tatoeba 7 位数 ID；source id：source-exam-sentences-primary-2026 / source-llm-simulated-primary-2026 / source-synonyms-primary-2026
+- 真题源：hf-mirror.com 下载 dry-melon/Chinese-middle-school-English-exam-questions（CC BY 4.0），huggingface.co 直连被墙
+- 例句展示顺序（学习接口与 SEO 静态页一致）：LLM → Exam → Tatoeba；前端 WordStudyCard 按 provider 分组渲染，LLM 来源无外链
+- 脚本：extract_exam_sentences.py（断句+回填+词形匹配）→ exam-sentences.json；import_primary_enrichment.py（幂等，--dry-run 可预览，自动备份）
+- 坑：executemany 元组比 SQL 占位符多一个值会报 ProgrammingError；既有同义词复制须按 (entry_id, synonym) 跨 source 去重，否则学习接口重复展示
+
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡
 - §3.2 埋点看板：events 表 + 8 类事件 + 管理看板页

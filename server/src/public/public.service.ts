@@ -198,10 +198,11 @@ export class PublicService {
 
     const examples = this.databases.vocabulary
       .prepare(
-        `SELECT sentence, translation_zh, source_url
-         FROM word_examples
-         WHERE entry_id = ? AND verification_status IN ('reviewed', 'pending')
-         ORDER BY id
+        `SELECT e.sentence, e.translation_zh, e.source_url
+         FROM word_examples e
+         JOIN sources s ON s.id = e.source_id
+         WHERE e.entry_id = ? AND e.verification_status IN ('reviewed', 'pending')
+         ORDER BY CASE s.provider WHEN 'LLM' THEN 0 WHEN 'Exam' THEN 1 ELSE 2 END, e.id
          LIMIT 5`,
       )
       .all(wordId) as Array<{ sentence: string; translation_zh: string | null; source_url: string }>

@@ -56,6 +56,12 @@ function HighlightedSentence({
   )
 }
 
+const exampleSourceLabels: Record<LearningExample['source']['provider'], string> = {
+  Tatoeba: 'Tatoeba',
+  LLM: 'LLM 仿写',
+  Exam: '中学考试真题',
+}
+
 function ExampleList({
   examples,
   highlight,
@@ -65,22 +71,48 @@ function ExampleList({
 }) {
   if (examples.length === 0) return null
 
+  const llmExamples = examples.filter((example) => example.source.provider === 'LLM')
+  const examExamples = examples.filter((example) => example.source.provider === 'Exam')
+  const otherExamples = examples.filter(
+    (example) => example.source.provider !== 'LLM' && example.source.provider !== 'Exam',
+  )
+
+  const renderItem = (example: LearningExample) => (
+    <li key={example.id}>
+      <p lang="en">
+        <HighlightedSentence sentence={example.sentence} highlight={highlight} />
+      </p>
+      {example.translationZh && <p>{example.translationZh}</p>}
+      <cite>
+        {example.source.provider === 'LLM' ? (
+          <span>来源：{exampleSourceLabels.LLM}</span>
+        ) : (
+          <a href={example.source.url} target="_blank" rel="noreferrer">
+            来源：{exampleSourceLabels[example.source.provider]}
+          </a>
+        )}
+      </cite>
+    </li>
+  )
+
   return (
-    <ul className="example-list">
-      {examples.map((example) => (
-        <li key={example.id}>
-          <p lang="en">
-            <HighlightedSentence sentence={example.sentence} highlight={highlight} />
-          </p>
-          {example.translationZh && <p>{example.translationZh}</p>}
-          <cite>
-            <a href={example.source.url} target="_blank" rel="noreferrer">
-              来源：Tatoeba
-            </a>
-          </cite>
-        </li>
-      ))}
-    </ul>
+    <div className="example-groups">
+      {llmExamples.length > 0 && (
+        <div className="example-group">
+          <p className="example-group-label">A · LLM仿写例句</p>
+          <ul className="example-list">{llmExamples.map(renderItem)}</ul>
+        </div>
+      )}
+      {examExamples.length > 0 && (
+        <div className="example-group">
+          <p className="example-group-label">B · 考试真题例句</p>
+          <ul className="example-list">{examExamples.map(renderItem)}</ul>
+        </div>
+      )}
+      {otherExamples.length > 0 && (
+        <ul className="example-list">{otherExamples.map(renderItem)}</ul>
+      )}
+    </div>
   )
 }
 

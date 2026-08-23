@@ -56,6 +56,38 @@ const session = {
               url: 'https://tatoeba.org/en/sentences/show/101',
             },
           },
+          {
+            id: 102,
+            senseId: null,
+            sentence: 'Climbing that mountain was a real challenge for us.',
+            translationZh: '爬那座山对我们来说是一个真正的挑战。',
+            source: {
+              provider: 'LLM',
+              sentenceId: 960000001,
+              translationId: null,
+              owner: 'In-house LLM-generated',
+              license: 'In-house LLM-generated',
+              translationOwner: null,
+              translationLicense: null,
+              url: 'data/primary-enrichment/llm-sentences/',
+            },
+          },
+          {
+            id: 103,
+            senseId: null,
+            sentence: 'The final challenge of the competition is to write a short story in English.',
+            translationZh: null,
+            source: {
+              provider: 'Exam',
+              sentenceId: 950000001,
+              translationId: null,
+              owner: 'dry-melon',
+              license: 'CC BY 4.0',
+              translationOwner: null,
+              translationLicense: null,
+              url: 'https://huggingface.co/datasets/dry-melon/Chinese-middle-school-English-exam-questions',
+            },
+          },
         ],
         forms: [
           { type: 'plural', value: 'challenges', status: 'pending' },
@@ -409,6 +441,11 @@ describe('learning MVP routes', () => {
     ).toBeVisible()
     expect(screen.getByText('学习一门语言是一项值得付出的挑战。')).toBeVisible()
     expect(screen.getAllByRole('link', { name: '来源：Tatoeba' }).length).toBeGreaterThan(0)
+    // A：LLM 仿写例句 / B：考试真题例句 分组展示
+    expect(screen.getByText('A · LLM仿写例句')).toBeVisible()
+    expect(screen.getByText('B · 考试真题例句')).toBeVisible()
+    expect(screen.getByText('来源：LLM 仿写')).toBeVisible()
+    expect(screen.getByRole('link', { name: '来源：中学考试真题' })).toBeVisible()
     expect(screen.queryByText(/CC BY 2\.0 FR/)).not.toBeInTheDocument()
     // 词卡不再展示网络插图（图片管线保留）
     expect(

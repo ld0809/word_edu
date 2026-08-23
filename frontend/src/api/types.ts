@@ -24,7 +24,7 @@ export interface LearningSense {
 }
 
 export interface LearningExampleSource {
-  provider: 'Tatoeba'
+  provider: 'Tatoeba' | 'LLM' | 'Exam'
   sentenceId: number
   translationId: number | null
   owner: string | null
