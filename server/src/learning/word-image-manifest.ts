@@ -78,7 +78,7 @@ export function createWordImageUrlLoader(workspaceRoot: string): () => ReadonlyM
  * 额外以「去掉教材/单元前缀后的词 slug」注册共享键（如 pep-2019-b2-unit-3-actually → actually），
  * 调用方用 sharedWordImageKey() 做二级查找即可命中。
  */
-const WORD_UNIT_PREFIX_PATTERN = /^pep-[a-z0-9]+-[a-z0-9]+-(?:unit-\d+|welcome)-/
+const WORD_UNIT_PREFIX_PATTERN = /^pep-[a-z0-9]+-[a-z0-9]+-(?:unit-\d+|welcome|wordlist)-/
 
 export function sharedWordImageKey(wordId: string): string {
   return wordId.replace(WORD_UNIT_PREFIX_PATTERN, '')

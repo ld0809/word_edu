@@ -62,6 +62,16 @@
 - 服务端 `loadAiWordImageUrls` 已支持 {png,jpg,webp} 三种扩展 + sharedWordImageKey 共享键；目录只剩 WebP 时全量命中 .webp
 - 部署：commit 1ce3a1c（manifest + 高中富化）+ 55ab9eb（WebP 资产 + 优化脚本）
 
+## 小学 8 册 AI 助记图生成 + WebP 优化（2026-08-25）
+- 复用高中管线：ImageGen → generated-images/ → `manage_ai_word_images.py rename` → `optimize_ai_word_images.cjs --move-originals`
+- 范围：可见 8 册（2024 版 6 册 pep-2024-3a..6a + 旧版 5b/6b）= 861 unique slug；隐藏旧版 6 册独有 224 词不生成（用户不可见）
+- WORD_UNIT_PREFIX_PATTERN 两处（`manage_ai_word_images.py:30` + `word-image-manifest.ts:81`）扩展加 `wordlist`，否则旧版小学 `pep-primary-5b-wordlist-xxx` 跨册无法去重共享
+- 关键坑：**generated-images/ 78 个高中遗留文件污染**，rename 的截断兜底逻辑把 `Cantonese→can`/`Atlantic→at`/`Mexico→me` 等错误匹配到小学词，15 个小学词被错图覆盖。修复：清空 generated-images 旧文件 + 删 15 个错图 + 删 plan 重建 + 重跑 rename
+- 关键坑：**"the Red Army" 政治敏感词被 ImageGen 内容过滤**（5xx），改用中性 "historical journey" prompt 生成后手动 cp 为 `pep-2024-6a-unit-1-the-red-army.png` 并改 plan.done=true
+- 加速：automation `automation-1787646364734` FREQ=HOURLY 10张/批×10轮/小时，创建后立即运行 ~1 小时完成 780+ 张，效率远超手动逐批
+- 最终：825 张新图入库，WebP 512×512 q=82 转换 1082.9MB → 28.4MB（缩减 97.4%），1998 WebP 全在 ai-words/（1173 高中 + 825 小学）
+- 验证：lint OK / typecheck OK / typecheck:server OK / test 38+38 全过 / slug 覆盖率 861/861 100%
+
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡
 - §3.2 埋点看板：events 表 + 8 类事件 + 管理看板页

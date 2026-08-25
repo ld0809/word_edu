@@ -27,7 +27,7 @@ PLAN_PATH = WORKSPACE_ROOT / 'data' / 'ai-word-image-plan.json'
 
 DEFAULT_TEXTBOOKS = ('pep-2019-b1', 'pep-2019-b2', 'pep-2019-b3')
 IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp'}
-WORD_UNIT_PREFIX_PATTERN = re.compile(r'^pep-[a-z0-9]+-[a-z0-9]+-(?:unit-\d+|welcome)-')
+WORD_UNIT_PREFIX_PATTERN = re.compile(r'^pep-[a-z0-9]+-[a-z0-9]+-(?:unit-\d+|welcome|wordlist)-')
 
 UNIT_SORT_KEY = re.compile(r'^(?:welcome|unit-(\d+))$')
 
