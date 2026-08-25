@@ -52,6 +52,16 @@
 - 同义词仅学习接口返回（pending 一并展示），public words API 按设计不含——与小学一致；public API 例句顺序 LLM→Exam→Tatoeba
 - 部署：release 20260823T061749Z，DB sha256 校验一致；备份 db/…sqlite.bak-high-enrich-20260823-141555
 
+## 高中 b1~b3 AI 助记图生成 + WebP 优化（2026-08-25）
+- 2026-08-24 automation 接力 8 批共 ~1000 张 + 手动补 ~7 张特殊 slug，全部 1173 张入库（pn-2019-b1 366 + b2 364 + b3 443 + b1-welcome 53…实际为 b1 全部 + b2 + b3）；1 张缺失 b3 make-up 通过 `sharedWordImageKey` 共享 b1 同词图，覆盖 1174/1174
+- 流水线：ImageGen 单张 → generated-images/ → `manage_ai_word_images.py rename` 按 prompt slug 落盘 <wordId>.png；命中失败手动兜底（如 at-first-hand 括号、Inner Mongolia Autonomous Region 截断、the-phantom-of-the-opera 改 prompt 第三次成功）
+- 坑：腾讯云 ImageGen 队列上限 250，每批 10 张并行的 100 张任务随机失败 5-7 张，立即重试可恢复无需等待；Python print 100 项输出若未指定 head 可能被显示截断，下次要核对 count 对账
+- **线上格式优化（重要）**：原 1024×1024 PNG 平均 1.08MB，1.2GB 总大小 → 改用 512×512 WebP q=82 (sharp/libwebp) 平均 17KB，总 20.9MB，**缩减 98.3%**；学习卡 CSS max 360×260 显示，2×512=1024 retina 充分覆盖
+- 工具链：managed node 22 + `~/.workbuddy/binaries/node/workspace/node_modules/sharp`；Pillow/ffmpeg libwebp 不可用时 fallback；转换脚本 `scripts/optimize_ai_word_images.cjs`（默认非破坏性，仅当 `--move-originals` 才把 PNG 移到 `data/ai-words-png-original/`，该目录已 gitignore）
+- 兼容性：所有现代浏览器（iOS Safari 14+ / Chrome / Firefox / Edge）原生支持 WebP；display 路径上无旧浏览器兼容诉求，无需 PNG 兜底
+- 服务端 `loadAiWordImageUrls` 已支持 {png,jpg,webp} 三种扩展 + sharedWordImageKey 共享键；目录只剩 WebP 时全量命中 .webp
+- 部署：commit 1ce3a1c（manifest + 高中富化）+ 55ab9eb（WebP 资产 + 优化脚本）
+
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡
 - §3.2 埋点看板：events 表 + 8 类事件 + 管理看板页
