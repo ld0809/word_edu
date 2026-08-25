@@ -22,6 +22,21 @@ db/learning_app.sqlite
 db/learning_app.sqlite-shm
 db/learning_app.sqlite-wal
 
+# Local-only pre-optimization PNG originals of AI mnemonic images.
+# WebP siblings under frontend/public/images/ai-words/ are the deployed assets
+# and stay tracked; the PNGs are kept on the dev box for re-encoding only.
+data/ai-words-png-original/
+
+# One-off full-DB backups from enrichment scripts; never needed in git history.
+db/*.bak-*
+
+# Ad-hoc local image generations from manual experiments (kept on disk only).
+generated-images/
+
+# WorkBuddy runtime state. memory/MEMORY.md and individual daily logs that are
+# intentionally tracked still need `git add -f` to override this rule.
+.workbuddy/automations/
+
 # The knowledge base under docs/ must be tracked. Override the global
 # ~/.gitignore_global `docs` rule for this repo (project gitignore wins).
 !docs/
