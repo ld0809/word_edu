@@ -150,3 +150,33 @@
 - `sync-local-data.sh`：词库 DB 同步，sha256 校验一致（9509934d…），生产端自动留备份
 - `deploy-release.sh`：release `20260823T061749Z`，build:seo 重建 4155 静态页 + sitemap，PM2 重启成功
 - 线上冒烟：public words API 例句顺序 LLM → Exam → Tatoeba 正确；同义词走学习接口（pending 一并展示，与小学一致）
+
+## 高中 b1~b3 AI 助记图完成 + WebP 化上线（2026-08-25）
+
+### 任务
+完成 2026-08-24 自动化批次产出的 1173 张助记图，转换为 WebP 部署到生产环境，覆盖 1174 个 b1-b3 词条。
+
+### 图片格式选型与 size 优化
+- **问题**：原 1024×1024 PNG 平均 1.08MB，1.2GB 总大小，每次首屏请求助记图需 ~1MB 网络传输，移动端体验差；rsync 首次部署也需传输 1.2GB
+- **方案**：512×512 WebP @ quality 82（sharp/libwebp）—— 学习卡 CSS max 360×260 显示，2×512=1024 像素完全覆盖 retina 显示需求
+- **结果**：1.24GB PNG → 20.9MB WebP，**缩减 98.3%**；平均 17KB/图，比 1.1MB 减小 65 倍
+- **浏览器兼容**：所有现代浏览器（iOS Safari 14+ 2020-09 起 / Chrome / Firefox / Edge）原生 WebP，无需 PNG 兜底
+- **工具链**：managed node 22 + `~/.workbuddy/binaries/node/workspace/node_modules/sharp`（Pillow OOM、ffmpeg 无 libwebp、sips 不支持 webp 写入 → 选 sharp 最稳）
+
+### 服务端 manifest 适配
+- 现有 `loadAiWordImageUrls` 已支持 {png,jpg,webp} 三种扩展 + `sharedWordImageKey` 共享键（`pep-2019-b3-unit-1-make-up` 缺图时回退 b1 同词图）
+- 目录只剩 WebP 后，全量命中 .webp；无需代码改动
+
+### 工具与脚本
+- `scripts/optimize_ai_word_images.cjs`：非破坏性默认（仅生成 WebP 副本），`--move-originals` 才把 PNG 移到 `data/ai-words-png-original/`（已 gitignore）作为未来再编码的真相源
+- 27 秒完成 1173 张转换，0 失败，sanity 检查每张 ≤300KB 警告
+
+### Gitignore 规则新增
+- `data/ai-words-png-original/`（1.2GB 本地备份）
+- `db/*.bak-*`（enrichment 脚本的全 DB 备份）
+- `generated-images/`（手动实验产物）
+- `.workbuddy/automations/`（WorkBuddy runtime state）
+
+### 提交与部署
+- 三个干净提交：1ce3a1c（manifest + 高中富化补提）→ 55ab9eb（1173 WebP + 优化脚本）→ 3f7b021（MEMORY.md 文档）
+- 待部署：release 即将发布，DB 不变（仅前端静态资源 + server 代码变更）
