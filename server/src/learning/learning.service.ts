@@ -32,7 +32,7 @@ import {
   textbookOrderIndex,
   textbookStage,
 } from './textbooks.js'
-import { createWordImageUrlLoader } from './word-image-manifest.js'
+import { createAiWordImageUrlLoader, sharedWordImageKey } from './word-image-manifest.js'
 
 interface LearningSessionRow {
   id: string
@@ -61,8 +61,8 @@ interface VocabularyWordRow {
   unit_title: string
   ipa: string | null
   audio_path: string | null
-  image_url: string
-  image_alt: string
+  image_url: string | null
+  image_alt: string | null
 }
 
 interface HistoryRow {
@@ -126,11 +126,6 @@ const FORM_TYPES = [
   'superlative',
   'third_person_singular',
 ] as const
-
-const WORD_IMAGE_DIRECTORY = '/images/words'
-const WORD_IMAGE_URLS: Record<string, string> = {
-  challenge: '/images/challenge-climbing.jpg',
-}
 
 type FormType = (typeof FORM_TYPES)[number]
 
@@ -211,14 +206,14 @@ interface VocabularyDetails {
 
 @Injectable()
 export class LearningService {
-  private readonly getNetworkWordImageUrls: () => ReadonlyMap<string, string>
+  private readonly getAiWordImageUrls: () => ReadonlyMap<string, string>
 
   constructor(
     @Inject(DatabaseService) private readonly databases: DatabaseService,
     @Inject(APP_OPTIONS) private readonly options: AppOptions,
     @Inject(AnalyticsService) private readonly analytics: AnalyticsService,
   ) {
-    this.getNetworkWordImageUrls = createWordImageUrlLoader(this.options.workspaceRoot)
+    this.getAiWordImageUrls = createAiWordImageUrlLoader(this.options.workspaceRoot)
   }
 
   /** Per-book progress overview plus today's learning numbers for the learn home page. */
@@ -988,14 +983,14 @@ export class LearningService {
     if (!word) {
       throwApiError(404, 'WORD_NOT_FOUND', '词库中不存在该单词')
     }
+    // 仅展示 AI 生成的助记图；网络搜索图与 SVG 插图不再返回（无 AI 图时为 null，前端不渲染图片区）
+    const imageUrls = this.getAiWordImageUrls()
     const imageUrl =
-      this.getNetworkWordImageUrls().get(word.id) ??
-      WORD_IMAGE_URLS[word.lemma.trim().toLowerCase()] ??
-      `${WORD_IMAGE_DIRECTORY}/${encodeURIComponent(word.id)}.svg`
+      imageUrls.get(word.id) ?? imageUrls.get(sharedWordImageKey(word.id)) ?? null
     return {
       ...word,
       image_url: imageUrl,
-      image_alt: `学习单词 ${word.lemma} 的插图`,
+      image_alt: imageUrl ? `学习单词 ${word.lemma} 的助记图` : null,
     }
   }
 

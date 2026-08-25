@@ -109,8 +109,9 @@ export interface LearningWord {
   examples: LearningExample[]
   forms: LearningWordForm[]
   audioUrl: string | null
-  imageUrl: string
-  imageAlt: string
+  /** AI 助记图 URL；网络搜索图与 SVG 插图已下线，无 AI 图时为 null */
+  imageUrl: string | null
+  imageAlt: string | null
   /** 构词拆解（词根词缀），缺失时为 null */
   morphology: LearningMorphology | null
   /** 中文助记，缺失时为 null */
@@ -281,7 +282,8 @@ export interface PublicWordDetail {
     glossZh: string | null
   } | null
   mnemonic: string | null
-  imageUrl: string
+  /** AI 助记图 URL；网络搜索图与 SVG 插图已下线，无 AI 图时为 null */
+  imageUrl: string | null
 }
 
 export interface PublicWordDetailResponse {

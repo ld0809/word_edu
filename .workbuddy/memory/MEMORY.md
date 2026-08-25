@@ -43,6 +43,15 @@
 - 脚本：extract_exam_sentences.py（断句+回填+词形匹配）→ exam-sentences.json；import_primary_enrichment.py（幂等，--dry-run 可预览，自动备份）
 - 坑：executemany 元组比 SQL 占位符多一个值会报 ProgrammingError；既有同义词复制须按 (entry_id, synonym) 跨 source 去重，否则学习接口重复展示
 
+## 高中例句双通道 + 同义词全量富化（2026-08-23）
+- 高中 7 册 2612 词条例句覆盖 100%：LLM 2612 行（2606 lemma 全量）+ Exam 1869 行（973 词条，每 lemma≤3）+ Tatoeba 1984 行；同义词 262 行/224 词条（128 组新词对双向 + 6 既有复制）
+- 真题源：RainPPR/gaokao-dataset（2010-2024，无 LICENSE 文件 → sources 记 unknown/pending）；extract_gaokao_sentences.py；翻译 1168 去重句全回填
+- source id：source-{llm-simulated,exam-sentences,synonyms}-high-2026；sentence_id 段 Exam 950100000+ / LLM 960100000+（避开小学段）
+- 导入脚本：import_high_school_enrichment.py（幂等/自动备份/lemma 大小写不敏感匹配）
+- **坑：word_examples.license NOT NULL + INSERT OR IGNORE = 静默吞行**（首跑 Exam 1869 行全被忽略、脚本却报成功）；license 传非空值，并用 conn.total_changes 差值报告真实插入数
+- 同义词仅学习接口返回（pending 一并展示），public words API 按设计不含——与小学一致；public API 例句顺序 LLM→Exam→Tatoeba
+- 部署：release 20260823T061749Z，DB sha256 校验一致；备份 db/…sqlite.bak-high-enrich-20260823-141555
+
 ## Month 1 开发完成（2026-08-22）
 - §3.1 七册教材开放：后端选册 API + 前端学习首页 7 册进度卡
 - §3.2 埋点看板：events 表 + 8 类事件 + 管理看板页

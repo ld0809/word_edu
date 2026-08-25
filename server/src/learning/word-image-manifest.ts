@@ -1,5 +1,8 @@
-import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'node:fs'
-import { relative, resolve } from 'node:path'
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs'
+import { basename, extname, relative, resolve } from 'node:path'
+
+const AI_IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.webp'])
+const AI_IMAGE_URL_PREFIX = '/images/ai-words'
 
 interface WordImageManifestEntry {
   wordId?: unknown
@@ -61,6 +64,66 @@ export function createWordImageUrlLoader(workspaceRoot: string): () => ReadonlyM
     const nextMtime = existsSync(manifestPath) ? statSync(manifestPath).mtimeMs : -1
     if (nextMtime !== mtimeMs) {
       cache = loadWordImageUrls(workspaceRoot)
+      mtimeMs = nextMtime
+    }
+    return cache
+  }
+}
+
+/**
+ * AI 生成的单词助记图：按词条 id 直接映射 `frontend/public/images/ai-words/<wordId>.{png,jpg,webp}`。
+ * 仅当文件存在且二进制签名合法时返回 URL，其余情况词条无图（不回退到网络图/SVG）。
+ *
+ * 同一单词在多个单元/册重复出现时共用一张图：除完整 wordId 外，
+ * 额外以「去掉教材/单元前缀后的词 slug」注册共享键（如 pep-2019-b2-unit-3-actually → actually），
+ * 调用方用 sharedWordImageKey() 做二级查找即可命中。
+ */
+const WORD_UNIT_PREFIX_PATTERN = /^pep-[a-z0-9]+-[a-z0-9]+-(?:unit-\d+|welcome)-/
+
+export function sharedWordImageKey(wordId: string): string {
+  return wordId.replace(WORD_UNIT_PREFIX_PATTERN, '')
+}
+
+export function loadAiWordImageUrls(workspaceRoot: string): ReadonlyMap<string, string> {
+  const aiImageDirectory = resolve(workspaceRoot, 'frontend/public/images/ai-words')
+  if (!existsSync(aiImageDirectory)) return new Map()
+  const urls = new Map<string, string>()
+  let entries: string[]
+  try {
+    entries = readdirSync(aiImageDirectory)
+  } catch {
+    return new Map()
+  }
+  for (const entry of entries) {
+    if (!AI_IMAGE_EXTENSIONS.has(extname(entry).toLowerCase())) continue
+    const localFile = resolve(aiImageDirectory, entry)
+    try {
+      const stats = statSync(localFile)
+      if (!stats.isFile() || stats.size === 0) continue
+      if (!hasImageSignature(localFile, entry)) continue
+    } catch {
+      continue
+    }
+    const stem = basename(entry, extname(entry))
+    urls.set(stem, `${AI_IMAGE_URL_PREFIX}/${entry}`)
+    const sharedKey = sharedWordImageKey(stem)
+    if (sharedKey !== stem && !urls.has(sharedKey)) {
+      urls.set(sharedKey, `${AI_IMAGE_URL_PREFIX}/${entry}`)
+    }
+  }
+  return urls
+}
+
+/** Reload the AI image directory only when its mtime changes so batch generation runs apply without restarting the API. */
+export function createAiWordImageUrlLoader(workspaceRoot: string): () => ReadonlyMap<string, string> {
+  const aiImageDirectory = resolve(workspaceRoot, 'frontend/public/images/ai-words')
+  let cache: ReadonlyMap<string, string> = new Map()
+  let mtimeMs = Number.NaN
+
+  return () => {
+    const nextMtime = existsSync(aiImageDirectory) ? statSync(aiImageDirectory).mtimeMs : -1
+    if (nextMtime !== mtimeMs) {
+      cache = loadAiWordImageUrls(workspaceRoot)
       mtimeMs = nextMtime
     }
     return cache

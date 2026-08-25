@@ -125,3 +125,28 @@
 
 ### 设计权衡
 用户原话"把高中 2 个字去掉"按字面严格执行——删除 brand-tag 用法（如"高中英语单词学习"），但保留"小学与高中"作为学习阶段并列名词（语义上是阶段名而非品牌限定词）；keywords meta 也同步删除"高中英语"关键词以保一致。
+
+## 高中词库例句双通道 + 同义词全量富化（2026-08-23 下午）
+
+### 任务
+为高中 7 册（pep-2019-b1..x4，2612 词条）全部补充例句（LLM 仿写 + 高考真题）和同义词辨析，并部署生产。
+
+### 数据生产
+| 通道 | 数据源 | 产出 |
+|---|---|---|
+| A · LLM 仿写 | 8 个并行 Agent | 2606/2606 lemma 全覆盖，含中文翻译 |
+| B · 高考真题 | RainPPR/gaokao-dataset（2010-2024，78 jsonl） | 1865 句 / 973 词条（每 lemma ≤3），1168 去重句全部人工翻译回填 |
+| 同义词辨析 | 128 组高中易混词对筛选 | part1+part2 各 64 组，双向入库 |
+
+### 入库与验证
+- 新脚本 `scripts/import_high_school_enrichment.py`（幂等 / --dry-run / 自动备份 / lemma 大小写不敏感匹配）
+- source id：`source-{llm-simulated,exam-sentences,synonyms}-high-2026`；sentence_id 段 Exam 950100000+ / LLM 960100000+（避开小学段）
+- 结果：**例句覆盖 2612/2612（100%）**——LLM 2612 + Exam 1869 + Tatoeba 1984；同义词 262 行 / 224 词条
+- db:check failures: []；lint / typecheck / typecheck:server / 前端 38 / 服务端 34 全过
+- 修复关键 bug：`word_examples.license` 为 NOT NULL，真题行传 NULL 时 `INSERT OR IGNORE` 静默吞掉全部 1869 行（首跑 exam=0）；license 改填 'unknown' 并用 `conn.total_changes` 差值报告真实插入数
+- 备份：`db/pep_senior_high_english.sqlite.bak-high-enrich-20260823-141555`
+
+### 生产部署
+- `sync-local-data.sh`：词库 DB 同步，sha256 校验一致（9509934d…），生产端自动留备份
+- `deploy-release.sh`：release `20260823T061749Z`，build:seo 重建 4155 静态页 + sitemap，PM2 重启成功
+- 线上冒烟：public words API 例句顺序 LLM → Exam → Tatoeba 正确；同义词走学习接口（pending 一并展示，与小学一致）

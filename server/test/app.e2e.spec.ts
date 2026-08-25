@@ -109,8 +109,8 @@ describe('learning API', () => {
       senses: [{ id: 1, partOfSpeech: 'n.', definitionZh: '含义 1' }],
       examples: [],
       forms: [],
-      imageUrl: '/images/network/word-1.jpg',
-      imageAlt: '学习单词 word-1 的插图',
+      imageUrl: '/images/ai-words/word-1.png',
+      imageAlt: '学习单词 word-1 的助记图',
       lastLearnedAt: null,
       formExamples: [],
       relatedWords: [],
@@ -738,13 +738,11 @@ async function registerUser(app: INestApplication, email: string) {
 
 function createVocabularyFixture(databasePath: string, workspaceRoot: string) {
   mkdirSync(join(workspaceRoot, 'data'), { recursive: true })
-  mkdirSync(join(workspaceRoot, 'frontend/public/images/network'), { recursive: true })
-  writeFileSync(join(workspaceRoot, 'frontend/public/images/network/word-1.jpg'), Buffer.from([0xff, 0xd8, 0xff, 0xd9]))
+  // 仅 AI 助记图会被返回（word-1 有图、其余词条无图返回 null）
+  mkdirSync(join(workspaceRoot, 'frontend/public/images/ai-words'), { recursive: true })
   writeFileSync(
-    join(workspaceRoot, 'data/word-image-manifest.json'),
-    JSON.stringify({
-      entries: [{ wordId: 'word-1', localPath: '/images/network/word-1.jpg' }],
-    }),
+    join(workspaceRoot, 'frontend/public/images/ai-words/word-1.png'),
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00]),
   )
   const database = new Database(databasePath)
   database.exec(`

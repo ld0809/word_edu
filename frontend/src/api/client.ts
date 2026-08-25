@@ -129,10 +129,8 @@ function normalizeSession(payload: SessionPayload): LearningSession {
         senses: item.word.senses ?? [],
         examples: item.word.examples ?? [],
         forms: item.word.forms ?? [],
-        imageUrl:
-          item.word.imageUrl?.trim() || '/images/word-illustration.svg',
-        imageAlt:
-          item.word.imageAlt?.trim() || `学习单词 ${item.word.lemma} 的插图`,
+        imageUrl: item.word.imageUrl?.trim() || null,
+        imageAlt: item.word.imageAlt?.trim() || null,
       },
     })),
   }

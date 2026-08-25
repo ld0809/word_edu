@@ -466,8 +466,22 @@ input:focus-visible,
   text-align: center;
 }
 
-/* 词卡不再展示网络插图：学习卡聚焦词头、音标与构词线索（图片管线保留，
-   将来如需恢复插图，在 .word-focus 顶部加回 .word-image-frame 容器即可） */
+/* 词卡仅展示 AI 生成的助记图（网络搜索图与 SVG 插图已下线）；
+   图片放在揭示答案后的释义区顶部，自测模式下不剧透 */
+.word-image-frame {
+  margin: 0 0 18px;
+  display: flex;
+  justify-content: center;
+}
+
+.word-image-frame img {
+  max-width: min(360px, 100%);
+  max-height: 260px;
+  border-radius: 12px;
+  border: 1px solid #d8e2dc;
+  object-fit: contain;
+}
+
 .word-focus h1 {
   max-width: 100%;
   margin: 0;

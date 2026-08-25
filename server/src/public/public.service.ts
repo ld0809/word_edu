@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common'
 import { APP_OPTIONS, type AppOptions } from '../app-options.js'
 import { DatabaseService } from '../database/database.service.js'
+import { createAiWordImageUrlLoader, sharedWordImageKey } from '../learning/word-image-manifest.js'
 import {
   isTextbookDeprecated,
   textbookBadge,
@@ -30,7 +31,8 @@ export interface PublicWordDetail {
   forms: Array<{ type: string; value: string }>
   morphology: { segments: Array<{ part: string; glossZh: string | null }>; glossZh: string | null } | null
   mnemonic: string | null
-  imageUrl: string
+  /** AI 助记图 URL；网络搜索图与 SVG 插图已下线，无 AI 图时为 null */
+  imageUrl: string | null
 }
 
 interface PublicTextbookRow {
@@ -54,10 +56,14 @@ const PAGE_SIZE_MAX = 200
 /** Read-only catalog endpoints for SEO landing/index/detail pages; no auth required. */
 @Injectable()
 export class PublicService {
+  private readonly getAiWordImageUrls: () => ReadonlyMap<string, string>
+
   constructor(
     @Inject(DatabaseService) private readonly databases: DatabaseService,
     @Inject(APP_OPTIONS) private readonly options: AppOptions,
-  ) {}
+  ) {
+    this.getAiWordImageUrls = createAiWordImageUrlLoader(this.options.workspaceRoot)
+  }
 
   landing() {
     const textbooks = this.listTextbooks()
@@ -263,6 +269,10 @@ export class PublicService {
       // table missing on older DBs
     }
 
+    const imageUrls = this.getAiWordImageUrls()
+    const imageUrl =
+      imageUrls.get(row.id) ?? imageUrls.get(sharedWordImageKey(row.id)) ?? null
+
     return {
       id: row.id,
       lemma: row.lemma,
@@ -283,7 +293,7 @@ export class PublicService {
       forms: forms.map((form) => ({ type: form.form_type, value: form.form })),
       morphology,
       mnemonic,
-      imageUrl: `/images/words/${encodeURIComponent(row.id)}.svg`,
+      imageUrl,
     }
   }
 

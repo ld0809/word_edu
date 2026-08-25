@@ -76,8 +76,8 @@
         "sentence": "The challenger stood ready.", "translationZh": "挑战者准备就绪。"
       }],
       "audioUrl": null,
-      "imageUrl": "/images/network/<word-id>.jpg",
-      "imageAlt": "学习单词 ... 的插图"
+      "imageUrl": "/images/ai-words/<word-id>.png",
+      "imageAlt": "学习单词 ... 的助记图"
     }
   }]
 }
@@ -101,7 +101,7 @@ curl -i -b /tmp/learning.cookies http://localhost:3001/api/learning/session
 
 - 不得绕过 `/api` 前缀或改变 Cookie 名、属性和 `credentials` 约定而不更新所有客户端。
 - DTO 使用白名单并禁止未知字段；新增字段必须同步更新服务端 DTO、前端类型、客户端归一化和本条目。
-- 学习会话的 `items[].word.imageUrl` 和 `imageAlt` 始终返回非空字符串；当 `data/word-image-manifest.json` 有有效本地缓存时，返回 `/images/network/<word-id>.<ext>`（清单按 mtime 热更新），否则回退 `/images/words/<word-id>.svg`。旧客户端或历史响应缺少图片字段时，[`frontend/src/api/client.ts`](../../../frontend/src/api/client.ts) 才归一化到 `/images/word-illustration.svg`。词卡界面目前不渲染图片，但契约字段保持不变。
+- 学习会话的 `items[].word.imageUrl` 仅展示 AI 生成的助记图：当 `frontend/public/images/ai-words/<word-id>.{png,jpg,webp}` 存在且二进制签名合法时返回 `/images/ai-words/<word-id>.<ext>`（目录按 mtime 热更新，loader 见 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts)），否则为 `null`；`imageAlt` 相应为「学习单词 ... 的助记图」或 `null`。网络搜索图（`data/word-image-manifest.json` + `/images/network/`）与 SVG 插图（`/images/words/`）已停止返回、不再展示。词卡在揭示答案后的释义区顶部渲染 `imageUrl`（自测模式下不显示，防剧透）。
 - `items[].word.morphology`（`{ segments: [{ part, glossZh }], glossZh, status } | null`）与 `items[].word.mnemonic`（`{ textZh, status } | null`）来自词库 `word_morphology`/`word_mnemonics` 表（见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)）；`status` 为 `pending` 时表示自动生成未复核。旧库缺少这两个表时服务端返回 `null`，新增字段不破坏旧客户端。
 - `items[].word.formExamples`（变形词例句数组）来自新表 `word_form_examples`（[脚本](../../../scripts/capture_form_examples.py) 按词形从 Tatoeba 捕获，保留完整句/译文归属，噪音词形如 `addictedest` 已过滤）；旧库缺表或词形无匹配时为空数组。
 - `items[].word.synonyms`（`{ synonym, distinctionZh, status }` 数组）来自词库 `word_synonyms` 表（[`scripts/enrich_pep_2024.py`](../../../scripts/enrich_pep_2024.py) 创建并填充人工近义词辨析，见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)）；旧库缺表时为空数组，新增字段不破坏旧客户端。

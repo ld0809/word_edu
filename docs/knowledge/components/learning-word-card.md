@@ -1,11 +1,11 @@
 # 学习词卡组件
-`WordStudyCard` 在一个学习项中直接呈现单词、音标、构词拆解、助记、释义、例句、词形变化和近义词辨析；词卡不再展示网络插图，学习导航由页面底部固定栏承载。
+`WordStudyCard` 在一个学习项中直接呈现单词、音标、构词拆解、助记、释义、例句、词形变化和近义词辨析；词卡仅展示 AI 生成的助记图（揭示答案后），网络搜索图与 SVG 插图已下线，学习导航由页面底部固定栏承载。
 
 ## Architecture
 
 - 组件实现位于 [`frontend/src/components/WordStudyCard.tsx`](../../../frontend/src/components/WordStudyCard.tsx)，页面状态和记录动作位于 [`frontend/src/pages/LearningPage.tsx`](../../../frontend/src/pages/LearningPage.tsx)（路由 `/learn/session`）；学习首页位于 [`frontend/src/pages/LearnHomePage.tsx`](../../../frontend/src/pages/LearnHomePage.tsx)（路由 `/learn`），展示本阶段教材（小学 14 册：旧版 8 册 + 2024 修订版 6 册；高中 7 册）进度卡和教材切换。
 - `LearningWord` 类型由 [`frontend/src/api/types.ts`](../../../frontend/src/api/types.ts) 定义，后端在 [`server/src/learning/learning.service.ts`](../../../server/src/learning/learning.service.ts) 组装 `senses/examples/forms/morphology/mnemonic/formExamples/synonyms/relatedWords/audioUrl/imageUrl/imageAlt`。
-- 词卡**不再渲染图片**（学习卡聚焦词头、音标与构词线索）；图片数据管线与 `imageUrl/imageAlt` 字段保留（详见 [`../data/vocabulary-pipeline.md`](../data/vocabulary-pipeline.md)），`data/word-image-manifest.json` 仍按 mtime 热更新，仅展示层不使用。
+- 词卡在揭示答案后的释义区顶部渲染 AI 助记图（`.word-image-frame`，`imageUrl` 为 `null` 时整块跳过；自测模式下不显示，防剧透）。`imageUrl` 仅来自 `frontend/public/images/ai-words/<word-id>.{png,jpg,webp}`（loader 见 [`server/src/learning/word-image-manifest.ts`](../../../server/src/learning/word-image-manifest.ts)，目录按 mtime 热更新）；网络搜索图（`/images/network/`）与 SVG 插图（`/images/words/`）已停止返回、不再展示。
 - 构词拆解来自 `word_morphology` 表、中文助记来自 `word_mnemonics` 表，由 [`scripts/enrich_memory_aids.py`](../../../scripts/enrich_memory_aids.py) 生成：人工种子为 `reviewed`，词根词缀词库自动拆分标记 `pending`；两者都可能缺失，组件必须显示稳定空状态。服务端对缺失记忆辅助表的旧库做了容错（不返回这两个字段）。
 - 释义区域使用 `definition-area revealed`，不会先隐藏再点击展开；**自测模式**开启后整块详情区替换为“查看释义”揭示面板，默认关闭。
 - 例句中目标词以 `<mark>` 高亮（大小写不敏感子串匹配），强化“词→句→义”联结。
@@ -48,7 +48,7 @@
 
 - 释义必须默认可见；自测模式是可选的“先回忆后验证”增强，默认关闭，不得恢复为强制“点击后才展示”的交互，也不要为了省空间移除例句或词形。
 - 例句 API 必须保留 Tatoeba 句子 ID、拥有者、许可证和译文归属；卡片只显示清晰的“来源：Tatoeba”链接，避免把机器可读的归属串直接堆到学习内容中。
-- `imageUrl/imageAlt` 字段仍随会话返回（契约不变），但词卡不渲染图片；如需恢复插图，在 `.word-focus` 顶部加回图片容器即可。图片数据仍受数据管线约束：修改词库后先运行 `npm run db:images` 保证 SVG 回退覆盖，再运行 `npm run db:images:network` 和 `npm run db:images:network:check` 更新并校验网络缓存。
+- 词卡仅展示 AI 助记图（`imageUrl` 为 `null` 时不渲染图片区，不得回退到网络图 `/images/network/` 或 SVG 插图 `/images/words/`，也不使用 `/images/word-illustration.svg` 兜底图）。AI 图按 `frontend/public/images/ai-words/<word-id>.{png,jpg,webp}` 命名，批量生成后无需重启 API（目录 mtime 热更新）。
 - 构词拆解与助记的 `pending` 行必须显示“待复核”，不得表述为人工确认内容；人工种子（`reviewed`）的修改走 `scripts/enrich_memory_aids.py` 的 `CURATED_SEEDS`，并同步更新测试。
 - 新增或修改语义样本时，先在清单中写明场景和 `searchQuery`，再检查样本词条、Lucide 图标、网络搜索结果和 SVG 输出是否有效；抽象词和短语应优先使用可理解的学习/生活情境，不能仅凭字面或单个关键词推断图片含义。
 - 后端可能返回空 `examples/forms/senses` 且 `morphology/mnemonic` 可为 `null`；组件必须显示“待补充/暂无词形变化”等稳定空状态并保留 legacy `definitions` 回退。

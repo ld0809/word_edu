@@ -21,7 +21,7 @@ describe('authentication rate-limit messages', () => {
 })
 
 describe('learning session image normalization', () => {
-  it('fills the local image fallback for legacy or empty image fields', async () => {
+  it('keeps empty image fields as null instead of falling back to legacy assets', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue(
@@ -55,7 +55,7 @@ describe('learning session image normalization', () => {
 
     const session = await api.getLearningSession()
 
-    expect(session.items[0].word.imageUrl).toBe('/images/word-illustration.svg')
-    expect(session.items[0].word.imageAlt).toBe('学习单词 campus 的插图')
+    expect(session.items[0].word.imageUrl).toBeNull()
+    expect(session.items[0].word.imageAlt).toBeNull()
   })
 })

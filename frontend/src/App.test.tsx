@@ -97,8 +97,8 @@ const session = {
           { type: 'present_participle', value: 'challenging', status: 'pending' },
         ],
         audioUrl: '/api/audio/challenge.mp3',
-        imageUrl: '/images/challenge-climbing.jpg',
-        imageAlt: '学习单词 challenge 的插图',
+        imageUrl: '/images/ai-words/word-challenge.png',
+        imageAlt: '学习单词 challenge 的助记图',
         formExamples: [
           {
             form: 'challenged',
@@ -149,8 +149,8 @@ const session = {
         examples: [],
         forms: [],
         audioUrl: null,
-        imageUrl: '/images/words/pep-2019-b1-welcome-campus.svg',
-        imageAlt: '学习单词 campus 的插图',
+        imageUrl: null,
+        imageAlt: null,
         formExamples: [],
         synonyms: [],
         relatedWords: [],
@@ -447,9 +447,12 @@ describe('learning MVP routes', () => {
     expect(screen.getByText('来源：LLM 仿写')).toBeVisible()
     expect(screen.getByRole('link', { name: '来源：中学考试真题' })).toBeVisible()
     expect(screen.queryByText(/CC BY 2\.0 FR/)).not.toBeInTheDocument()
-    // 词卡不再展示网络插图（图片管线保留）
+    // 词卡仅展示 AI 助记图（网络图/SVG 图不再返回）；campus 无 AI 图时不渲染图片区
     expect(
-      screen.queryByRole('img', { name: '学习单词 challenge 的插图' }),
+      screen.getByRole('img', { name: '学习单词 challenge 的助记图' }),
+    ).toBeVisible()
+    expect(
+      screen.queryByRole('img', { name: '学习单词 campus 的插图' }),
     ).not.toBeInTheDocument()
     expect(screen.getByText('过去式')).toBeVisible()
     // 过去式/过去分词两个词形 + 词形例句高亮拆分

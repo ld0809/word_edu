@@ -304,6 +304,15 @@ export function WordStudyCard({ item, selfTest = false, revealed = false, onReve
         </div>
       ) : (
         <div className="definition-area revealed">
+          {word.imageUrl && (
+            <figure className="word-image-frame">
+              <img
+                src={word.imageUrl}
+                alt={word.imageAlt ?? `学习单词 ${word.lemma} 的助记图`}
+                loading="lazy"
+              />
+            </figure>
+          )}
           <div className="word-details">
             <section className="sense-section" aria-labelledby="definition-heading">
               <h2 id="definition-heading">释义</h2>
