@@ -1,0 +1,2177 @@
+{
+ "absent": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "缺席的；不在的"
+ },
+ "accordion": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "手风琴"
+ },
+ "act": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "扮演；行动 / (戏剧等)一幕；行动"
+ },
+ "alike": {
+  "cat": "word",
+  "pos": "adj. & adv.",
+  "gloss": "相像的；相似地"
+ },
+ "allergic": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "过敏的"
+ },
+ "analyze": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "分析；剖析"
+ },
+ "apologize": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "道歉 (= apologise)"
+ },
+ "appreciation": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "欣赏；鉴赏"
+ },
+ "arrival": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "到达"
+ },
+ "artwork": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "艺术作品；插图"
+ },
+ "awful": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "糟糕的"
+ },
+ "basic": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "基本的；初步的"
+ },
+ "beautifully": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "漂亮地"
+ },
+ "bedtime": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "就寝时间"
+ },
+ "blessing": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "祝福；福气"
+ },
+ "bruised": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "受了瘀伤的"
+ },
+ "brushwork": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "画法，笔触"
+ },
+ "cactus": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "仙人掌"
+ },
+ "calligrapher": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "书法家"
+ },
+ "calming": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "令人平静的"
+ },
+ "changeable": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "可能变化的；易变的；常变的"
+ },
+ "cheers": {
+  "cat": "word",
+  "pos": "int.",
+  "gloss": "再见；干杯"
+ },
+ "cinnamon": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "肉桂皮；桂皮香料"
+ },
+ "civilization": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "文明 (= civilisation)"
+ },
+ "clause": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "从句；分句"
+ },
+ "cliff": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "悬崖；峭壁"
+ },
+ "climax": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "高潮；极点"
+ },
+ "climber": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "攀登者；登山者"
+ },
+ "connection": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "联系；连接"
+ },
+ "creativity": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "创造力"
+ },
+ "crust": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "糕饼酥皮；面包皮"
+ },
+ "cubic": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "立方的"
+ },
+ "cucumber": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "黄瓜"
+ },
+ "curiosity": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "好奇心；求知欲"
+ },
+ "curry": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "咖喱菜"
+ },
+ "deal": {
+  "cat": "word",
+  "pos": "n. & v.",
+  "gloss": "交易；协议；对付"
+ },
+ "decoration": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "装饰品；装饰"
+ },
+ "diagnose": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "诊断"
+ },
+ "dialogue": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "对话"
+ },
+ "digitalize": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "使(信息)数字化"
+ },
+ "donation": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "捐赠物；捐赠"
+ },
+ "doubt": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "怀疑；疑惑"
+ },
+ "duckling": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "小鸭子"
+ },
+ "eastern": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "东方的；东部的"
+ },
+ "ecosystem": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "生态系统"
+ },
+ "elbow": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "手肘"
+ },
+ "emotional": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "情感的；情绪的"
+ },
+ "exploration": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "探索；勘测"
+ },
+ "explorer": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "探险者；勘探者"
+ },
+ "extinguisher": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "灭火器"
+ },
+ "fair": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "公平的，公正的"
+ },
+ "feather": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "羽毛"
+ },
+ "fighter": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "斗士"
+ },
+ "fireman": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "(pl. firemen) 消防队员"
+ },
+ "firstly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "第一；首先"
+ },
+ "flame": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "火焰"
+ },
+ "floodwater": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "洪水"
+ },
+ "flute": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "长笛"
+ },
+ "focused": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "注意力集中的，目标明确的"
+ },
+ "folding": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "可折叠式的；可折合的"
+ },
+ "force": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "强迫；迫使；力；武力"
+ },
+ "freshly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "刚刚"
+ },
+ "freshwater": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "淡水的；淡水中生长的"
+ },
+ "froth": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "泡；泡沫"
+ },
+ "futurist": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "未来学家"
+ },
+ "genie": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "妖怪；鬼"
+ },
+ "ginkgo": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "银杏"
+ },
+ "goodness": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "美德；营养"
+ },
+ "grandchild": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "(外)孙子；(外)孙女 (pl. grandchildren)"
+ },
+ "gymnast": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "体操运动员"
+ },
+ "hallway": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "走廊；过道"
+ },
+ "heartbeat": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "心跳(声)"
+ },
+ "heatwave": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "热浪"
+ },
+ "height": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "身高；高度"
+ },
+ "helpfulness": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "乐于助人"
+ },
+ "hide": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "躲藏；隐蔽"
+ },
+ "hockey": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "曲棍球"
+ },
+ "honeycomb": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "蜂巢"
+ },
+ "humanitarian": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "人道主义者"
+ },
+ "humour": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "幽默（= humor）"
+ },
+ "hurtful": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "伤感情的"
+ },
+ "impolite": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "不礼貌的；粗鲁的"
+ },
+ "improper": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "不合适的"
+ },
+ "inspiration": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "鼓舞人心的人(或事物)；灵感"
+ },
+ "instructor": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "教练；指导者"
+ },
+ "instrument": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "器械；工具"
+ },
+ "ivory": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "象牙"
+ },
+ "kg": {
+  "cat": "word",
+  "pos": "abbr.",
+  "gloss": "千克；公斤（= kilogram）"
+ },
+ "kiss": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "亲吻；吻"
+ },
+ "knee": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "膝；膝盖"
+ },
+ "lasting": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "持久的"
+ },
+ "lastly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "最后"
+ },
+ "level": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "高度；水平；程度"
+ },
+ "locker": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "有锁存物柜；寄物柜"
+ },
+ "logic": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "逻辑；道理"
+ },
+ "mad": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "发狂的；疯的"
+ },
+ "magical": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "魔法的；神奇的"
+ },
+ "manpower": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "劳动力；人力"
+ },
+ "mash": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "捣烂；捣碎"
+ },
+ "mask": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "口罩"
+ },
+ "masterpiece": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "杰作"
+ },
+ "measurement": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "数量；测量"
+ },
+ "merci": {
+  "cat": "word",
+  "pos": "int.",
+  "gloss": "谢谢（法语）"
+ },
+ "mess": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "脏乱；凌乱"
+ },
+ "midterm": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "期中的"
+ },
+ "misunderstanding": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "误解；误会"
+ },
+ "mm": {
+  "cat": "word",
+  "pos": "int.",
+  "gloss": "嗯（表示喜欢、同意等）"
+ },
+ "moss": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "苔藓"
+ },
+ "namaste": {
+  "cat": "word",
+  "pos": "int.",
+  "gloss": "有礼了 (印度合十礼用语)"
+ },
+ "naughty": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "淘气的"
+ },
+ "nervously": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "紧张不安地"
+ },
+ "nicely": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "漂亮地；令人愉快地"
+ },
+ "nod": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "点（头）"
+ },
+ "nor": {
+  "cat": "word",
+  "pos": "conj.",
+  "gloss": "也不"
+ },
+ "northeastern": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "东北的；东北方向的"
+ },
+ "nosebleed": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "鼻出血"
+ },
+ "outing": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "出外游玩；远足"
+ },
+ "oven": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "烤箱；烤炉"
+ },
+ "overtourism": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "过度旅游"
+ },
+ "overweight": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "超重的"
+ },
+ "palm": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "手掌"
+ },
+ "passport": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "护照"
+ },
+ "pauper": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "贫民；乞丐"
+ },
+ "pea": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "豌豆"
+ },
+ "peacefully": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "平静地"
+ },
+ "peanut": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "花生"
+ },
+ "peony": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "牡丹；芍药"
+ },
+ "pie": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "果馅饼；肉馅饼"
+ },
+ "pity": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "遗憾"
+ },
+ "playful": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "爱嬉戏的；爱玩的"
+ },
+ "plenty": {
+  "cat": "word",
+  "pos": "pron.",
+  "gloss": "充足；丰富；大量"
+ },
+ "pollen": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "花粉"
+ },
+ "pollination": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "授粉"
+ },
+ "pool": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "池塘；水坑"
+ },
+ "possibly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "可能；或许"
+ },
+ "princess": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "公主"
+ },
+ "proper": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "恰当的"
+ },
+ "rapid": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "快速的"
+ },
+ "recommendation": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "推荐；提议"
+ },
+ "redwood": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "红杉；红木"
+ },
+ "reef": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "礁；礁脉"
+ },
+ "referee": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "裁判"
+ },
+ "reflection": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "反思；感悟"
+ },
+ "regret": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "懊悔"
+ },
+ "rehearsal": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "排练；排演"
+ },
+ "remain": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "继续存在；保持不变"
+ },
+ "review": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "复习；回顾；审查"
+ },
+ "risk": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "使……冒风险；危险；风险"
+ },
+ "risky": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "有危险(或风险)的"
+ },
+ "rob": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "掠夺"
+ },
+ "role": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "作用；职能；角色"
+ },
+ "runny": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "流鼻涕的；流眼泪的"
+ },
+ "sadly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "伤心地；令人遗憾"
+ },
+ "safeguard": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "保护；捍卫；安全设施"
+ },
+ "score": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "得分；比分"
+ },
+ "script": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "剧本；脚本"
+ },
+ "scriptwriter": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "编剧"
+ },
+ "sculpt": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "雕刻"
+ },
+ "self": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "自我；本来面目"
+ },
+ "similarity": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "相似之处"
+ },
+ "sincere": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "真诚的；诚实的"
+ },
+ "snorkel": {
+  "cat": "word",
+  "pos": "v. & n.",
+  "gloss": "使用呼吸管潜泳；(浮潜用的)呼吸管"
+ },
+ "snowstorm": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "雪暴；暴风雪"
+ },
+ "social": {
+  "cat": "word",
+  "pos": "adj. & n.",
+  "gloss": "adj. 社会的；社交的 n. 联谊会；联欢会"
+ },
+ "solve": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "解决；解答"
+ },
+ "sore": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "疼痛的；酸痛的"
+ },
+ "soundly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "(睡觉)酣畅地；可靠地"
+ },
+ "southwestern": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "西南的；西南方向的"
+ },
+ "spaghetti": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "意大利细面条"
+ },
+ "spare": {
+  "cat": "word",
+  "pos": "adj. & v.",
+  "gloss": "adj. 空闲的；备用的 v. 抽出；拨出"
+ },
+ "standard": {
+  "cat": "word",
+  "pos": "n. & adj.",
+  "gloss": "标准；水平；标准的"
+ },
+ "starter": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "过渡单元"
+ },
+ "stomachache": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "胃痛；肚子疼"
+ },
+ "stormy": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "有暴风雨的"
+ },
+ "storyteller": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "故事(或小说)作者"
+ },
+ "stroke": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "笔画；击球"
+ },
+ "supporting": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "次要的，配角的"
+ },
+ "sweetness": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "甜；芬芳；愉悦"
+ },
+ "tablespoon": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "一汤匙（的量）；餐匙；汤匙"
+ },
+ "task": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "任务；工作"
+ },
+ "teamwork": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "团队合作"
+ },
+ "technological": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "科技的"
+ },
+ "terribly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "非常糟地；非常"
+ },
+ "text": {
+  "cat": "word",
+  "pos": "n. & v.",
+  "gloss": "n. 正文；文本 v. (用手机给某人)发短信"
+ },
+ "thankfully": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "幸亏；感激地"
+ },
+ "thick": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "厚的；浓密的"
+ },
+ "throne": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "宝座；王位"
+ },
+ "tiny": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "极小的；微小的"
+ },
+ "tireless": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "不知疲倦的"
+ },
+ "tiring": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "令人疲倦的"
+ },
+ "tofu": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "豆腐"
+ },
+ "toothache": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "牙痛"
+ },
+ "tour": {
+  "cat": "word",
+  "pos": "n. & v.",
+  "gloss": "旅行；旅游"
+ },
+ "turtle": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "海龟；龟"
+ },
+ "undoubtedly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "无疑地"
+ },
+ "unfamiliar": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "不熟悉的"
+ },
+ "unit": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "单元"
+ },
+ "unlock": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "开……的锁；发现；揭开"
+ },
+ "unsafe": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "不安全的；危险的"
+ },
+ "unused": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "未用过的"
+ },
+ "upon": {
+  "cat": "word",
+  "pos": "prep.",
+  "gloss": "在……上"
+ },
+ "value": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "重要作用；价值"
+ },
+ "vessel": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "大船；轮船"
+ },
+ "viewpoint": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "观点；视角"
+ },
+ "voluntary": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "自愿的；无偿的"
+ },
+ "vs": {
+  "cat": "word",
+  "pos": "prep.",
+  "gloss": "对；对抗（= versus）"
+ },
+ "wallet": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "钱包；皮夹"
+ },
+ "warmly": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "热情地；温暖地"
+ },
+ "warn": {
+  "cat": "word",
+  "pos": "v.",
+  "gloss": "警告；提醒注意"
+ },
+ "wasteful": {
+  "cat": "word",
+  "pos": "adj.",
+  "gloss": "浪费的"
+ },
+ "wastewater": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "废水"
+ },
+ "whiteboard": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "白板；白色书写板"
+ },
+ "wildfire": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "野火"
+ },
+ "wisely": {
+  "cat": "word",
+  "pos": "adv.",
+  "gloss": "聪明地；明智地"
+ },
+ "yoga": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "瑜伽"
+ },
+ "yogurt": {
+  "cat": "word",
+  "pos": "n.",
+  "gloss": "酸奶 (=yoghurt)"
+ },
+ "A Dream of Red Mansions": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《红楼梦》"
+ },
+ "Alexander Garden": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "亚历山大花园"
+ },
+ "Alice's Adventures in Wonderland": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《爱丽丝梦游仙境》"
+ },
+ "Angel Falls": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "天使瀑布"
+ },
+ "Around the World in Eighty Days": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《八十天环游世界》"
+ },
+ "Beijing roast duck": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "北京烤鸭"
+ },
+ "Blue Sky Rescue": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "蓝天救援队"
+ },
+ "CPC Founding Day": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "中国共产党建党纪念日"
+ },
+ "Chinese chess": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "中国象棋"
+ },
+ "Congratulations (on...)!": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "（对……）表示祝贺！"
+ },
+ "East African Rift Valley": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "东非大裂谷"
+ },
+ "Ernest Hemingway": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "欧内斯特·海明威"
+ },
+ "Frances Hodgson Burnett": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "弗朗西斯·霍奇森·伯内特"
+ },
+ "George Mallory": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "乔治·马洛里"
+ },
+ "Great Barrier Reef": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "大堡礁"
+ },
+ "Guest-Greeting Pine": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "迎客松"
+ },
+ "Guoqiao Rice Noodles": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "过桥米线"
+ },
+ "Inga Falls": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "印加瀑布"
+ },
+ "Ji-Hoon": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "智勋"
+ },
+ "Lake Baikal": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "贝加尔湖"
+ },
+ "Lewis Carroll": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "刘易斯·卡罗尔"
+ },
+ "Mapo tofu": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "麻婆豆腐"
+ },
+ "Mariana Trench": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "马里亚纳海沟"
+ },
+ "Mogao Caves": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "莫高窟"
+ },
+ "Moscow Metro": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "莫斯科地铁"
+ },
+ "Mount Kilimanjaro": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "乞力马扎罗山"
+ },
+ "Nile River": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "尼罗河"
+ },
+ "Oliver Twist": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《雾都孤儿》"
+ },
+ "Outlaws of the Marsh": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《水浒传》"
+ },
+ "PLA Day": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "中国人民解放军建军节"
+ },
+ "Pete Roberts": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "皮特·罗伯茨"
+ },
+ "Pulitzer Prize": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "普利策奖"
+ },
+ "Red Square": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "红场"
+ },
+ "Red Star over China": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《红星照耀中国》"
+ },
+ "Sea of Clouds": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "云海"
+ },
+ "Sherlock Holmes": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "夏洛克·福尔摩斯"
+ },
+ "Taklimakan Desert": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "塔克拉玛干沙漠"
+ },
+ "The Adventures of Tom Sawyer": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《汤姆·索亚历险记》"
+ },
+ "The Final Problem": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《最后一案》"
+ },
+ "The Little Match Girl": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《卖火柴的小女孩》"
+ },
+ "The Little Prince": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《小王子》"
+ },
+ "The Old Man and the Sea": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《老人与海》"
+ },
+ "The Romance of the Three Kingdoms": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《三国演义》"
+ },
+ "The Secret Garden": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《秘密花园》"
+ },
+ "The Three-Body Problem": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《三体》"
+ },
+ "The Time Machine": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《时间机器》"
+ },
+ "The Wonderful Wizard of Oz": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《绿野仙踪》"
+ },
+ "Treasure Island": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "《金银岛》"
+ },
+ "United Nations Peacekeeping": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "联合国维和部队"
+ },
+ "Victoria Falls": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "维多利亚瀑布"
+ },
+ "William Shakespeare": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "威廉·莎士比亚"
+ },
+ "X-ray": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "X光照片；X射线"
+ },
+ "a good read": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "好的读物；好书（或文章等）"
+ },
+ "act out": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "表演"
+ },
+ "add sth to sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "把……加入……"
+ },
+ "all smiles": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "笑容满面"
+ },
+ "all-time": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "空前的，一向的"
+ },
+ "argue with sb": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "与某人争论"
+ },
+ "at the back (of)": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "在(……)后面"
+ },
+ "au revoir": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "再见（法语）"
+ },
+ "base on": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "以……为基础；以……为根据"
+ },
+ "be about to": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "即将；正要(做某事)"
+ },
+ "be connected with/to": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "与……相连；与……有关联"
+ },
+ "be hard on": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "对……苛刻或过分严厉"
+ },
+ "be home to": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "有……栖息；是……的家乡"
+ },
+ "be tired of": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "对……感到厌倦"
+ },
+ "be/get used to": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "习惯于"
+ },
+ "best-selling": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "畅销的"
+ },
+ "build-up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "准备期；准备过程"
+ },
+ "bye for now": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "再见"
+ },
+ "clear the air": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "尽释前嫌"
+ },
+ "come to life": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "有了生命，活了过来"
+ },
+ "cut sth in/into sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "将……切成……"
+ },
+ "cut up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "切碎；剁碎"
+ },
+ "date back": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "追溯到"
+ },
+ "day by day": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "一天天；逐日"
+ },
+ "depend on/upon": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "取决于；依靠"
+ },
+ "dig out": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "挖掘出；发掘"
+ },
+ "dig up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "挖掘出"
+ },
+ "do chores": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "做家务"
+ },
+ "draw to a close": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "即将结束；即将完成"
+ },
+ "drop sb a line": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "给……写信"
+ },
+ "eco-friendly": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "环保的"
+ },
+ "emotional intelligence": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "情绪智力"
+ },
+ "face to face": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "面对面"
+ },
+ "feel blue": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "感到忧郁的"
+ },
+ "fight against sb/sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "与……作战；与……作斗争"
+ },
+ "fill ... with ...": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "（使）充满；（使）填满"
+ },
+ "folding fan": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "折扇"
+ },
+ "for this reason": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "出于这个原因"
+ },
+ "get across": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "解释清楚；传达"
+ },
+ "get dressed": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "穿衣服"
+ },
+ "get to one's feet": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "站起身来"
+ },
+ "give it a go": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "试一试某事"
+ },
+ "give sb a lift": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "开车顺便送某人"
+ },
+ "go on an outing": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "出外游玩"
+ },
+ "hang out": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "闲逛；常去某处"
+ },
+ "hang up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "挂起；挂断电话"
+ },
+ "have (...) to do with": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "与……有关系"
+ },
+ "help sb with": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "帮助某人做(某事)"
+ },
+ "home economics": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "家事经济"
+ },
+ "hot and sour soup": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "酸辣汤"
+ },
+ "hot pot": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "火锅"
+ },
+ "household name": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "家喻户晓的人物"
+ },
+ "ice hockey": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "冰球运动；冰上曲棍球"
+ },
+ "in future": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "今后；从今以后"
+ },
+ "in low spirits": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "情绪低落；精神不振"
+ },
+ "in need": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "处于贫困中；生活困难"
+ },
+ "in one's forties": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "四十多岁"
+ },
+ "jump the queue": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "插队"
+ },
+ "keep ... off": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "使不碰到；使避开"
+ },
+ "keep on doing sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "继续做；反复做"
+ },
+ "kick oneself": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "(因干了蠢事等)自责或懊恼"
+ },
+ "kung fu": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "功夫"
+ },
+ "lend (sb) a hand": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "帮助（某人）"
+ },
+ "let down": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "使失望"
+ },
+ "life-saving": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "救命的；救生的"
+ },
+ "live up to": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "达到；符合"
+ },
+ "lock up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "锁好（建筑物的）门"
+ },
+ "look on the bright side": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "从好的方面想；抱乐观态度"
+ },
+ "make a wish": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "许愿"
+ },
+ "make preparations": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "作准备"
+ },
+ "mini-goal": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "小目标"
+ },
+ "mix ... with ...": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "（使）……和……混合"
+ },
+ "most of all": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "最主要的是"
+ },
+ "move on": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "换话题；开始做（别的事）"
+ },
+ "musical instrument": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "乐器"
+ },
+ "not only ... but also ...": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "不但……而且……"
+ },
+ "old-fashioned": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "过时的；守旧的"
+ },
+ "on the go": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "忙碌的"
+ },
+ "once in a while": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "偶尔地；间或"
+ },
+ "out of breath": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "上气不接下气"
+ },
+ "pack up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "打包"
+ },
+ "paper cutting": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "剪纸"
+ },
+ "pay off": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "成功，奏效"
+ },
+ "ping-pong bat": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "乒乓球拍"
+ },
+ "play Chinese chess": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "下中国象棋"
+ },
+ "play a part": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "参与某事"
+ },
+ "play a role": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "在……中发挥作用；扮演角色"
+ },
+ "point out": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "指出"
+ },
+ "post-production": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "后期制作"
+ },
+ "pour sth into sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "将……倒入……"
+ },
+ "pull together": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "齐心协力；通力合作"
+ },
+ "put oneself in sb's shoes": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "设身处地；处于某人的境地"
+ },
+ "put sth back": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "将……放回"
+ },
+ "ready to do sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "马上要（做某事）；愿意做（某事）"
+ },
+ "reduce by half": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "减少一半"
+ },
+ "scared of": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "害怕；恐惧"
+ },
+ "sci-fi": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "科幻小说（或影片等）（= science fiction）"
+ },
+ "security guard": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "保安人员"
+ },
+ "self-improvement": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "自我改进；自我提高"
+ },
+ "serving chopsticks": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "公筷"
+ },
+ "share sth with sb": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "把……与……分享"
+ },
+ "shout at sb": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "冲某人喊叫"
+ },
+ "show interest in sth": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "对……表现出兴趣"
+ },
+ "show sb around": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "领某人参观"
+ },
+ "show up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "出现，露面"
+ },
+ "shut sb/sth away": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "把……关（藏）起来；隔离"
+ },
+ "sign up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "报名"
+ },
+ "sign-off": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "结束写信"
+ },
+ "silver lining": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "一线光明"
+ },
+ "so ... that": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "如此……以至于"
+ },
+ "social media": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "社交媒体"
+ },
+ "square kilometre": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "平方千米"
+ },
+ "steal the show": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "吸引更多的注意，抢风头"
+ },
+ "steamed chicken soup": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "汽锅鸡"
+ },
+ "steamed fish": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "清蒸鱼"
+ },
+ "stir-fry": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "翻炒；炒；爆"
+ },
+ "stop ... from doing": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "防止……；阻止……"
+ },
+ "stop short": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "突然停住"
+ },
+ "take a seat": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "坐下"
+ },
+ "take one's temperature": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "给某人量体温"
+ },
+ "take photos": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "拍照"
+ },
+ "the Arctic Ocean": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "北冰洋"
+ },
+ "the Victory Museum": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "胜利博物馆"
+ },
+ "the elderly": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "老；上了年纪的人"
+ },
+ "try one's best": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "尽最大努力"
+ },
+ "up close": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "很近地，在近处"
+ },
+ "warm up": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "（使）活跃起来；热身；预热"
+ },
+ "world-class": {
+  "cat": "phrase",
+  "pos": "短语",
+  "gloss": "世界级的，世界一流的"
+ },
+ "AI": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "人工智能（= artificial intelligence）"
+ },
+ "Asian": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "亚洲的；亚洲人"
+ },
+ "Asimov": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "阿西莫夫"
+ },
+ "Badal": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "巴达尔"
+ },
+ "Belgium": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "比利时"
+ },
+ "Coco": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "科科"
+ },
+ "Craven": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "克雷文"
+ },
+ "Davis": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "戴维斯"
+ },
+ "Dickon": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "迪康"
+ },
+ "Ella": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "埃拉"
+ },
+ "Finnish": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "芬兰语 / 芬兰的；芬兰人的；芬兰语的"
+ },
+ "Flora": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "弗洛拉"
+ },
+ "Halla": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "哈拉"
+ },
+ "Helsinki": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "赫尔辛基(芬兰首都)"
+ },
+ "Ireland": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "爱尔兰"
+ },
+ "Jeffrey": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "杰弗里"
+ },
+ "Julie": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "朱莉"
+ },
+ "Kaito": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "海斗"
+ },
+ "Lennox": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "伦诺克斯"
+ },
+ "Luca": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "卢卡"
+ },
+ "Mandy": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "曼迪"
+ },
+ "Marie": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "玛丽"
+ },
+ "Matt": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "马特"
+ },
+ "Maya": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "马娅"
+ },
+ "Nazi": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "纳粹党人；纳粹分子"
+ },
+ "PLA": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "中国人民解放军"
+ },
+ "PM": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "下午；午后"
+ },
+ "PRC": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "中华人民共和国"
+ },
+ "Pauline": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "保利娜"
+ },
+ "Philippines": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "菲律宾"
+ },
+ "Thai": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "泰国的"
+ },
+ "Thompson": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "汤普森"
+ },
+ "Tilly": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "蒂莉"
+ },
+ "Timo": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "蒂莫"
+ },
+ "Titanic": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "泰坦尼克号"
+ },
+ "Türkiye": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "土耳其"
+ },
+ "UN": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "联合国"
+ },
+ "VR": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "虚拟现实"
+ },
+ "Vincent": {
+  "cat": "proper",
+  "pos": "专有名词",
+  "gloss": "文森特"
+ }
+}

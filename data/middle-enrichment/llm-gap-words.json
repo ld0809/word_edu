@@ -1,0 +1,3044 @@
+{
+ "words": [
+  {
+   "id": "pep-2024-7b-unit-2-absent",
+   "lemma": "absent",
+   "gloss": "缺席的；不在的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-1-accordion",
+   "lemma": "accordion",
+   "gloss": "手风琴",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-8-act",
+   "lemma": "act",
+   "gloss": "扮演；行动 / (戏剧等)一幕；行动",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-9a-unit-8-act",
+   "lemma": "act",
+   "gloss": "(戏剧等)一幕；行为；表演",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-alike",
+   "lemma": "alike",
+   "gloss": "相像的；相似地",
+   "pos": "adj. & adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-allergic",
+   "lemma": "allergic",
+   "gloss": "过敏的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-analyze",
+   "lemma": "analyze",
+   "gloss": "分析；剖析",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-apologize",
+   "lemma": "apologize",
+   "gloss": "道歉 (= apologise)",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-9b-unit-2-appreciation",
+   "lemma": "appreciation",
+   "gloss": "欣赏；鉴赏",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-2-arrival",
+   "lemma": "arrival",
+   "gloss": "到达",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-1-artwork",
+   "lemma": "artwork",
+   "gloss": "艺术作品；插图",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-2-awful",
+   "lemma": "awful",
+   "gloss": "糟糕的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-basic",
+   "lemma": "basic",
+   "gloss": "基本的；初步的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-beautifully",
+   "lemma": "beautifully",
+   "gloss": "漂亮地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-bedtime",
+   "lemma": "bedtime",
+   "gloss": "就寝时间",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-1-blessing",
+   "lemma": "blessing",
+   "gloss": "祝福；福气",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-bruised",
+   "lemma": "bruised",
+   "gloss": "受了瘀伤的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-brushwork",
+   "lemma": "brushwork",
+   "gloss": "画法，笔触",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-cactus",
+   "lemma": "cactus",
+   "gloss": "仙人掌",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-calligrapher",
+   "lemma": "calligrapher",
+   "gloss": "书法家",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-5-calming",
+   "lemma": "calming",
+   "gloss": "令人平静的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-changeable",
+   "lemma": "changeable",
+   "gloss": "可能变化的；易变的；常变的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-cheers",
+   "lemma": "cheers",
+   "gloss": "再见；干杯",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-cheers",
+   "lemma": "cheers",
+   "gloss": "再见；干杯",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-cinnamon",
+   "lemma": "cinnamon",
+   "gloss": "肉桂皮；桂皮香料",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-civilization",
+   "lemma": "civilization",
+   "gloss": "文明 (= civilisation)",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-clause",
+   "lemma": "clause",
+   "gloss": "从句；分句",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-cliff",
+   "lemma": "cliff",
+   "gloss": "悬崖；峭壁",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-climax",
+   "lemma": "climax",
+   "gloss": "高潮；极点",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-climber",
+   "lemma": "climber",
+   "gloss": "攀登者；登山者",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-connection",
+   "lemma": "connection",
+   "gloss": "联系；连接",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-1-connection",
+   "lemma": "connection",
+   "gloss": "关联；联结",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-creativity",
+   "lemma": "creativity",
+   "gloss": "创造力",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-2-creativity",
+   "lemma": "creativity",
+   "gloss": "创造力；创意",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-crust",
+   "lemma": "crust",
+   "gloss": "糕饼酥皮；面包皮",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-cubic",
+   "lemma": "cubic",
+   "gloss": "立方的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-7-cucumber",
+   "lemma": "cucumber",
+   "gloss": "黄瓜",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-curiosity",
+   "lemma": "curiosity",
+   "gloss": "好奇心；求知欲",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-curry",
+   "lemma": "curry",
+   "gloss": "咖喱菜",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-1-deal",
+   "lemma": "deal",
+   "gloss": "交易；协议；对付",
+   "pos": "n. & v."
+  },
+  {
+   "id": "pep-2024-9b-unit-1-decoration",
+   "lemma": "decoration",
+   "gloss": "装饰品；装饰",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-diagnose",
+   "lemma": "diagnose",
+   "gloss": "诊断",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-dialogue",
+   "lemma": "dialogue",
+   "gloss": "对话",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-digitalize",
+   "lemma": "digitalize",
+   "gloss": "使(信息)数字化",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-donation",
+   "lemma": "donation",
+   "gloss": "捐赠物；捐赠",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-doubt",
+   "lemma": "doubt",
+   "gloss": "怀疑；疑惑",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-7b-unit-8-duckling",
+   "lemma": "duckling",
+   "gloss": "小鸭子",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-5-eastern",
+   "lemma": "eastern",
+   "gloss": "东方的；东部的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-ecosystem",
+   "lemma": "ecosystem",
+   "gloss": "生态系统",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-elbow",
+   "lemma": "elbow",
+   "gloss": "手肘",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-emotional",
+   "lemma": "emotional",
+   "gloss": "情感的；情绪的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9b-unit-3-exploration",
+   "lemma": "exploration",
+   "gloss": "探索；勘测",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-explorer",
+   "lemma": "explorer",
+   "gloss": "探险者；勘探者",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-extinguisher",
+   "lemma": "extinguisher",
+   "gloss": "灭火器",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-fair",
+   "lemma": "fair",
+   "gloss": "公平的，公正的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-8-feather",
+   "lemma": "feather",
+   "gloss": "羽毛",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-fighter",
+   "lemma": "fighter",
+   "gloss": "斗士",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-6-fireman",
+   "lemma": "fireman",
+   "gloss": "(pl. firemen) 消防队员",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-firstly",
+   "lemma": "firstly",
+   "gloss": "第一；首先",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-flame",
+   "lemma": "flame",
+   "gloss": "火焰",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-1-flame",
+   "lemma": "flame",
+   "gloss": "火焰；火苗",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-floodwater",
+   "lemma": "floodwater",
+   "gloss": "洪水",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-flute",
+   "lemma": "flute",
+   "gloss": "长笛",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-5-flute",
+   "lemma": "flute",
+   "gloss": "长笛",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-focused",
+   "lemma": "focused",
+   "gloss": "注意力集中的，目标明确的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-folding",
+   "lemma": "folding",
+   "gloss": "可折叠式的；可折合的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-force",
+   "lemma": "force",
+   "gloss": "强迫；迫使；力；武力",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-8a-unit-2-freshly",
+   "lemma": "freshly",
+   "gloss": "刚刚",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-freshwater",
+   "lemma": "freshwater",
+   "gloss": "淡水的；淡水中生长的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-froth",
+   "lemma": "froth",
+   "gloss": "泡；泡沫",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-futurist",
+   "lemma": "futurist",
+   "gloss": "未来学家",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-8-genie",
+   "lemma": "genie",
+   "gloss": "妖怪；鬼",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-ginkgo",
+   "lemma": "ginkgo",
+   "gloss": "银杏",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-goodness",
+   "lemma": "goodness",
+   "gloss": "美德；营养",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-5-grandchild",
+   "lemma": "grandchild",
+   "gloss": "(外)孙子；(外)孙女 (pl. grandchildren)",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-gymnast",
+   "lemma": "gymnast",
+   "gloss": "体操运动员",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-2-hallway",
+   "lemma": "hallway",
+   "gloss": "走廊；过道",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-heartbeat",
+   "lemma": "heartbeat",
+   "gloss": "心跳(声)",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-heatwave",
+   "lemma": "heatwave",
+   "gloss": "热浪",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-10-height",
+   "lemma": "height",
+   "gloss": "身高；高度",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-helpfulness",
+   "lemma": "helpfulness",
+   "gloss": "乐于助人",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-hide",
+   "lemma": "hide",
+   "gloss": "躲藏；隐蔽",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-7a-unit-9-hockey",
+   "lemma": "hockey",
+   "gloss": "曲棍球",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-honeycomb",
+   "lemma": "honeycomb",
+   "gloss": "蜂巢",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-humanitarian",
+   "lemma": "humanitarian",
+   "gloss": "人道主义者",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-humour",
+   "lemma": "humour",
+   "gloss": "幽默（= humor）",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-hurtful",
+   "lemma": "hurtful",
+   "gloss": "伤感情的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-impolite",
+   "lemma": "impolite",
+   "gloss": "不礼貌的；粗鲁的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-improper",
+   "lemma": "improper",
+   "gloss": "不合适的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-inspiration",
+   "lemma": "inspiration",
+   "gloss": "鼓舞人心的人(或事物)；灵感",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-inspiration",
+   "lemma": "inspiration",
+   "gloss": "灵感；鼓舞人心的人/事",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-1-instructor",
+   "lemma": "instructor",
+   "gloss": "教练；指导者",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-7-instrument",
+   "lemma": "instrument",
+   "gloss": "器械；工具",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-5-instrument",
+   "lemma": "instrument",
+   "gloss": "乐器；仪器",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-1-ivory",
+   "lemma": "ivory",
+   "gloss": "象牙",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-kg",
+   "lemma": "kg",
+   "gloss": "千克；公斤（= kilogram）",
+   "pos": "abbr."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-kiss",
+   "lemma": "kiss",
+   "gloss": "亲吻；吻",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-7a-unit-5-knee",
+   "lemma": "knee",
+   "gloss": "膝；膝盖",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-knee",
+   "lemma": "knee",
+   "gloss": "膝，膝盖",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-8-lasting",
+   "lemma": "lasting",
+   "gloss": "持久的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-lastly",
+   "lemma": "lastly",
+   "gloss": "最后",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-level",
+   "lemma": "level",
+   "gloss": "高度；水平；程度",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-6-locker",
+   "lemma": "locker",
+   "gloss": "有锁存物柜；寄物柜",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-logic",
+   "lemma": "logic",
+   "gloss": "逻辑；道理",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-mad",
+   "lemma": "mad",
+   "gloss": "发狂的；疯的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-mad",
+   "lemma": "mad",
+   "gloss": "气愤；疯的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-6-magical",
+   "lemma": "magical",
+   "gloss": "魔法的；神奇的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-manpower",
+   "lemma": "manpower",
+   "gloss": "劳动力；人力",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-mash",
+   "lemma": "mash",
+   "gloss": "捣烂；捣碎",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-mask",
+   "lemma": "mask",
+   "gloss": "口罩",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-8-masterpiece",
+   "lemma": "masterpiece",
+   "gloss": "杰作",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-measurement",
+   "lemma": "measurement",
+   "gloss": "数量；测量",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-merci",
+   "lemma": "merci",
+   "gloss": "谢谢（法语）",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-mess",
+   "lemma": "mess",
+   "gloss": "脏乱；凌乱",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-midterm",
+   "lemma": "midterm",
+   "gloss": "期中的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-misunderstanding",
+   "lemma": "misunderstanding",
+   "gloss": "误解；误会",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-2-mm",
+   "lemma": "mm",
+   "gloss": "嗯（表示喜欢、同意等）",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-moss",
+   "lemma": "moss",
+   "gloss": "苔藓",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-namaste",
+   "lemma": "namaste",
+   "gloss": "有礼了 (印度合十礼用语)",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-naughty",
+   "lemma": "naughty",
+   "gloss": "淘气的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-nervously",
+   "lemma": "nervously",
+   "gloss": "紧张不安地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-nicely",
+   "lemma": "nicely",
+   "gloss": "漂亮地；令人愉快地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8a-unit-2-nod",
+   "lemma": "nod",
+   "gloss": "点（头）",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-9a-unit-1-nor",
+   "lemma": "nor",
+   "gloss": "也不",
+   "pos": "conj."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-northeastern",
+   "lemma": "northeastern",
+   "gloss": "东北的；东北方向的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-nosebleed",
+   "lemma": "nosebleed",
+   "gloss": "鼻出血",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-1-outing",
+   "lemma": "outing",
+   "gloss": "出外游玩；远足",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-oven",
+   "lemma": "oven",
+   "gloss": "烤箱；烤炉",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-overtourism",
+   "lemma": "overtourism",
+   "gloss": "过度旅游",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-overweight",
+   "lemma": "overweight",
+   "gloss": "超重的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-palm",
+   "lemma": "palm",
+   "gloss": "手掌",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-1-passport",
+   "lemma": "passport",
+   "gloss": "护照",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-pauper",
+   "lemma": "pauper",
+   "gloss": "贫民；乞丐",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-pea",
+   "lemma": "pea",
+   "gloss": "豌豆",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-peacefully",
+   "lemma": "peacefully",
+   "gloss": "平静地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-peanut",
+   "lemma": "peanut",
+   "gloss": "花生",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-peanut",
+   "lemma": "peanut",
+   "gloss": "花生",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-peony",
+   "lemma": "peony",
+   "gloss": "牡丹；芍药",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-pie",
+   "lemma": "pie",
+   "gloss": "果馅饼；肉馅饼",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-pity",
+   "lemma": "pity",
+   "gloss": "遗憾",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-1-playful",
+   "lemma": "playful",
+   "gloss": "爱嬉戏的；爱玩的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-plenty",
+   "lemma": "plenty",
+   "gloss": "充足；丰富；大量",
+   "pos": "pron."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-pollen",
+   "lemma": "pollen",
+   "gloss": "花粉",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-pollination",
+   "lemma": "pollination",
+   "gloss": "授粉",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-pool",
+   "lemma": "pool",
+   "gloss": "池塘；水坑",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-possibly",
+   "lemma": "possibly",
+   "gloss": "可能；或许",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-princess",
+   "lemma": "princess",
+   "gloss": "公主",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-proper",
+   "lemma": "proper",
+   "gloss": "恰当的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-rapid",
+   "lemma": "rapid",
+   "gloss": "快速的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-recommendation",
+   "lemma": "recommendation",
+   "gloss": "推荐；提议",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-redwood",
+   "lemma": "redwood",
+   "gloss": "红杉；红木",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-reef",
+   "lemma": "reef",
+   "gloss": "礁；礁脉",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-referee",
+   "lemma": "referee",
+   "gloss": "裁判",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-reflection",
+   "lemma": "reflection",
+   "gloss": "反思；感悟",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-regret",
+   "lemma": "regret",
+   "gloss": "懊悔",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-rehearsal",
+   "lemma": "rehearsal",
+   "gloss": "排练；排演",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-remain",
+   "lemma": "remain",
+   "gloss": "继续存在；保持不变",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-9a-unit-1-remain",
+   "lemma": "remain",
+   "gloss": "保持不变，仍然是",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-review",
+   "lemma": "review",
+   "gloss": "复习；回顾；审查",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-risk",
+   "lemma": "risk",
+   "gloss": "使……冒风险；危险；风险",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-9a-unit-2-risk",
+   "lemma": "risk",
+   "gloss": "冒…的风险；冒险",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-risky",
+   "lemma": "risky",
+   "gloss": "有危险(或风险)的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-3-rob",
+   "lemma": "rob",
+   "gloss": "掠夺",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-role",
+   "lemma": "role",
+   "gloss": "作用；职能；角色",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-runny",
+   "lemma": "runny",
+   "gloss": "流鼻涕的；流眼泪的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-sadly",
+   "lemma": "sadly",
+   "gloss": "伤心地；令人遗憾",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-safeguard",
+   "lemma": "safeguard",
+   "gloss": "保护；捍卫；安全设施",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-score",
+   "lemma": "score",
+   "gloss": "得分；比分",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-script",
+   "lemma": "script",
+   "gloss": "剧本；脚本",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-scriptwriter",
+   "lemma": "scriptwriter",
+   "gloss": "编剧",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-2-sculpt",
+   "lemma": "sculpt",
+   "gloss": "雕刻",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-self",
+   "lemma": "self",
+   "gloss": "自我；本来面目",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-similarity",
+   "lemma": "similarity",
+   "gloss": "相似之处",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-similarity",
+   "lemma": "similarity",
+   "gloss": "相似性",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-sincere",
+   "lemma": "sincere",
+   "gloss": "真诚的；诚实的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-snorkel",
+   "lemma": "snorkel",
+   "gloss": "使用呼吸管潜泳；(浮潜用的)呼吸管",
+   "pos": "v. & n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-snowstorm",
+   "lemma": "snowstorm",
+   "gloss": "雪暴；暴风雪",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-social",
+   "lemma": "social",
+   "gloss": "adj. 社会的；社交的 n. 联谊会；联欢会",
+   "pos": "adj. & n."
+  },
+  {
+   "id": "pep-2024-9a-unit-1-social",
+   "lemma": "social",
+   "gloss": "好交际的；社交的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-solve",
+   "lemma": "solve",
+   "gloss": "解决；解答",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-sore",
+   "lemma": "sore",
+   "gloss": "疼痛的；酸痛的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-soundly",
+   "lemma": "soundly",
+   "gloss": "(睡觉)酣畅地；可靠地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-southwestern",
+   "lemma": "southwestern",
+   "gloss": "西南的；西南方向的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-spaghetti",
+   "lemma": "spaghetti",
+   "gloss": "意大利细面条",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-spare",
+   "lemma": "spare",
+   "gloss": "adj. 空闲的；备用的 v. 抽出；拨出",
+   "pos": "adj. & v."
+  },
+  {
+   "id": "pep-2024-8b-unit-3-standard",
+   "lemma": "standard",
+   "gloss": "标准；水平；标准的",
+   "pos": "n. & adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-1-standard",
+   "lemma": "standard",
+   "gloss": "标准；标准的",
+   "pos": "n. & adj."
+  },
+  {
+   "id": "pep-2024-7a-unit-1-starter",
+   "lemma": "starter",
+   "gloss": "过渡单元",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-stomachache",
+   "lemma": "stomachache",
+   "gloss": "胃痛；肚子疼",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-6-stormy",
+   "lemma": "stormy",
+   "gloss": "有暴风雨的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-storyteller",
+   "lemma": "storyteller",
+   "gloss": "故事(或小说)作者",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-1-stroke",
+   "lemma": "stroke",
+   "gloss": "笔画；击球",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-stroke",
+   "lemma": "stroke",
+   "gloss": "笔画",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-supporting",
+   "lemma": "supporting",
+   "gloss": "次要的，配角的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-sweetness",
+   "lemma": "sweetness",
+   "gloss": "甜；芬芳；愉悦",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-tablespoon",
+   "lemma": "tablespoon",
+   "gloss": "一汤匙（的量）；餐匙；汤匙",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-task",
+   "lemma": "task",
+   "gloss": "任务；工作",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-teamwork",
+   "lemma": "teamwork",
+   "gloss": "团队合作",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-3-technological",
+   "lemma": "technological",
+   "gloss": "科技的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-terribly",
+   "lemma": "terribly",
+   "gloss": "非常糟地；非常",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8a-unit-2-text",
+   "lemma": "text",
+   "gloss": "n. 正文；文本 v. (用手机给某人)发短信",
+   "pos": "n. & v."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-thankfully",
+   "lemma": "thankfully",
+   "gloss": "幸亏；感激地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-thick",
+   "lemma": "thick",
+   "gloss": "厚的；浓密的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-8-throne",
+   "lemma": "throne",
+   "gloss": "宝座；王位",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-tiny",
+   "lemma": "tiny",
+   "gloss": "极小的；微小的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-tireless",
+   "lemma": "tireless",
+   "gloss": "不知疲倦的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-6-tiring",
+   "lemma": "tiring",
+   "gloss": "令人疲倦的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7a-unit-4-tofu",
+   "lemma": "tofu",
+   "gloss": "豆腐",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-toothache",
+   "lemma": "toothache",
+   "gloss": "牙痛",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7b-unit-5-tour",
+   "lemma": "tour",
+   "gloss": "旅行；旅游",
+   "pos": "n. & v."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-turtle",
+   "lemma": "turtle",
+   "gloss": "海龟；龟",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-undoubtedly",
+   "lemma": "undoubtedly",
+   "gloss": "无疑地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-9a-unit-6-unfamiliar",
+   "lemma": "unfamiliar",
+   "gloss": "不熟悉的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7a-unit-1-unit",
+   "lemma": "unit",
+   "gloss": "单元",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-unlock",
+   "lemma": "unlock",
+   "gloss": "开……的锁；发现；揭开",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-unsafe",
+   "lemma": "unsafe",
+   "gloss": "不安全的；危险的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-9a-unit-4-unused",
+   "lemma": "unused",
+   "gloss": "未用过的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-8-upon",
+   "lemma": "upon",
+   "gloss": "在……上",
+   "pos": "prep."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-value",
+   "lemma": "value",
+   "gloss": "重要作用；价值",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-value",
+   "lemma": "value",
+   "gloss": "价值；珍视",
+   "pos": "n. & v."
+  },
+  {
+   "id": "pep-2024-8b-unit-4-vessel",
+   "lemma": "vessel",
+   "gloss": "大船；轮船",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9b-unit-5-viewpoint",
+   "lemma": "viewpoint",
+   "gloss": "观点；视角",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-voluntary",
+   "lemma": "voluntary",
+   "gloss": "自愿的；无偿的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-vs",
+   "lemma": "vs",
+   "gloss": "对；对抗（= versus）",
+   "pos": "prep."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-wallet",
+   "lemma": "wallet",
+   "gloss": "钱包；皮夹",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-warmly",
+   "lemma": "warmly",
+   "gloss": "热情地；温暖地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-warn",
+   "lemma": "warn",
+   "gloss": "警告；提醒注意",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-9b-unit-4-wasteful",
+   "lemma": "wasteful",
+   "gloss": "浪费的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-7b-unit-7-wastewater",
+   "lemma": "wastewater",
+   "gloss": "废水",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-6-whiteboard",
+   "lemma": "whiteboard",
+   "gloss": "白板；白色书写板",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-wildfire",
+   "lemma": "wildfire",
+   "gloss": "野火",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-6-wisely",
+   "lemma": "wisely",
+   "gloss": "聪明地；明智地",
+   "pos": "adv."
+  },
+  {
+   "id": "pep-2024-8b-unit-1-yoga",
+   "lemma": "yoga",
+   "gloss": "瑜伽",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-10-yogurt",
+   "lemma": "yogurt",
+   "gloss": "酸奶 (=yoghurt)",
+   "pos": "n."
+  }
+ ],
+ "phrases": [
+  {
+   "id": "pep-2024-8b-unit-7-a-dream-of-red-mansions",
+   "lemma": "A Dream of Red Mansions",
+   "gloss": "《红楼梦》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-alexander-garden",
+   "lemma": "Alexander Garden",
+   "gloss": "亚历山大花园",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-alice-s-adventures-in-wonderland",
+   "lemma": "Alice's Adventures in Wonderland",
+   "gloss": "《爱丽丝梦游仙境》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-angel-falls",
+   "lemma": "Angel Falls",
+   "gloss": "天使瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-around-the-world-in-eighty-days",
+   "lemma": "Around the World in Eighty Days",
+   "gloss": "《八十天环游世界》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-beijing-roast-duck",
+   "lemma": "Beijing roast duck",
+   "gloss": "北京烤鸭",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-blue-sky-rescue",
+   "lemma": "Blue Sky Rescue",
+   "gloss": "蓝天救援队",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-cpc-founding-day",
+   "lemma": "CPC Founding Day",
+   "gloss": "中国共产党建党纪念日",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-5-chinese-chess",
+   "lemma": "Chinese chess",
+   "gloss": "中国象棋",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-3-congratulations-on",
+   "lemma": "Congratulations (on...)!",
+   "gloss": "（对……）表示祝贺！",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-east-african-rift-valley",
+   "lemma": "East African Rift Valley",
+   "gloss": "东非大裂谷",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-ernest-hemingway",
+   "lemma": "Ernest Hemingway",
+   "gloss": "欧内斯特·海明威",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-frances-hodgson-burnett",
+   "lemma": "Frances Hodgson Burnett",
+   "gloss": "弗朗西斯·霍奇森·伯内特",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-george-mallory",
+   "lemma": "George Mallory",
+   "gloss": "乔治·马洛里",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-great-barrier-reef",
+   "lemma": "Great Barrier Reef",
+   "gloss": "大堡礁",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-guest-greeting-pine",
+   "lemma": "Guest-Greeting Pine",
+   "gloss": "迎客松",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-guoqiao-rice-noodles",
+   "lemma": "Guoqiao Rice Noodles",
+   "gloss": "过桥米线",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-inga-falls",
+   "lemma": "Inga Falls",
+   "gloss": "印加瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-ji-hoon",
+   "lemma": "Ji-Hoon",
+   "gloss": "智勋",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-lake-baikal",
+   "lemma": "Lake Baikal",
+   "gloss": "贝加尔湖",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-lewis-carroll",
+   "lemma": "Lewis Carroll",
+   "gloss": "刘易斯·卡罗尔",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-mapo-tofu",
+   "lemma": "Mapo tofu",
+   "gloss": "麻婆豆腐",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-mariana-trench",
+   "lemma": "Mariana Trench",
+   "gloss": "马里亚纳海沟",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-mogao-caves",
+   "lemma": "Mogao Caves",
+   "gloss": "莫高窟",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-moscow-metro",
+   "lemma": "Moscow Metro",
+   "gloss": "莫斯科地铁",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-mount-kilimanjaro",
+   "lemma": "Mount Kilimanjaro",
+   "gloss": "乞力马扎罗山",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-nile-river",
+   "lemma": "Nile River",
+   "gloss": "尼罗河",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-oliver-twist",
+   "lemma": "Oliver Twist",
+   "gloss": "《雾都孤儿》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-outlaws-of-the-marsh",
+   "lemma": "Outlaws of the Marsh",
+   "gloss": "《水浒传》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-pla-day",
+   "lemma": "PLA Day",
+   "gloss": "中国人民解放军建军节",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-pete-roberts",
+   "lemma": "Pete Roberts",
+   "gloss": "皮特·罗伯茨",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-pulitzer-prize",
+   "lemma": "Pulitzer Prize",
+   "gloss": "普利策奖",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-red-square",
+   "lemma": "Red Square",
+   "gloss": "红场",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-red-star-over-china",
+   "lemma": "Red Star over China",
+   "gloss": "《红星照耀中国》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-sea-of-clouds",
+   "lemma": "Sea of Clouds",
+   "gloss": "云海",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-sherlock-holmes",
+   "lemma": "Sherlock Holmes",
+   "gloss": "夏洛克·福尔摩斯",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-taklimakan-desert",
+   "lemma": "Taklimakan Desert",
+   "gloss": "塔克拉玛干沙漠",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-adventures-of-tom-sawyer",
+   "lemma": "The Adventures of Tom Sawyer",
+   "gloss": "《汤姆·索亚历险记》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-final-problem",
+   "lemma": "The Final Problem",
+   "gloss": "《最后一案》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-little-match-girl",
+   "lemma": "The Little Match Girl",
+   "gloss": "《卖火柴的小女孩》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-little-prince",
+   "lemma": "The Little Prince",
+   "gloss": "《小王子》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-old-man-and-the-sea",
+   "lemma": "The Old Man and the Sea",
+   "gloss": "《老人与海》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-romance-of-the-three-kingdoms",
+   "lemma": "The Romance of the Three Kingdoms",
+   "gloss": "《三国演义》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-secret-garden",
+   "lemma": "The Secret Garden",
+   "gloss": "《秘密花园》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-three-body-problem",
+   "lemma": "The Three-Body Problem",
+   "gloss": "《三体》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-time-machine",
+   "lemma": "The Time Machine",
+   "gloss": "《时间机器》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-wonderful-wizard-of-oz",
+   "lemma": "The Wonderful Wizard of Oz",
+   "gloss": "《绿野仙踪》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-treasure-island",
+   "lemma": "Treasure Island",
+   "gloss": "《金银岛》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-united-nations-peacekeeping",
+   "lemma": "United Nations Peacekeeping",
+   "gloss": "联合国维和部队",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-victoria-falls",
+   "lemma": "Victoria Falls",
+   "gloss": "维多利亚瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-william-shakespeare",
+   "lemma": "William Shakespeare",
+   "gloss": "威廉·莎士比亚",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-x-ray",
+   "lemma": "X-ray",
+   "gloss": "X光照片；X射线",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-a-good-read",
+   "lemma": "a good read",
+   "gloss": "好的读物；好书（或文章等）",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-8-act-out",
+   "lemma": "act out",
+   "gloss": "表演",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-add-sth-to-sth",
+   "lemma": "add sth to sth",
+   "gloss": "把……加入……",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-all-smiles",
+   "lemma": "all smiles",
+   "gloss": "笑容满面",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-7-all-time",
+   "lemma": "all-time",
+   "gloss": "空前的，一向的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-8-argue-with-sb",
+   "lemma": "argue with sb",
+   "gloss": "与某人争论",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-6-at-the-back-of",
+   "lemma": "at the back (of)",
+   "gloss": "在(……)后面",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-au-revoir",
+   "lemma": "au revoir",
+   "gloss": "再见（法语）",
+   "pos": "int."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-base-on",
+   "lemma": "base on",
+   "gloss": "以……为基础；以……为根据",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-be-about-to",
+   "lemma": "be about to",
+   "gloss": "即将；正要(做某事)",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-be-connected-with-to",
+   "lemma": "be connected with/to",
+   "gloss": "与……相连；与……有关联",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-be-hard-on",
+   "lemma": "be hard on",
+   "gloss": "对……苛刻或过分严厉",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-be-home-to",
+   "lemma": "be home to",
+   "gloss": "有……栖息；是……的家乡",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-be-tired-of",
+   "lemma": "be tired of",
+   "gloss": "对……感到厌倦",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-be-get-used-to",
+   "lemma": "be/get used to",
+   "gloss": "习惯于",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-best-selling",
+   "lemma": "best-selling",
+   "gloss": "畅销的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-build-up",
+   "lemma": "build-up",
+   "gloss": "准备期；准备过程",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-6-bye-for-now",
+   "lemma": "bye for now",
+   "gloss": "再见",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-clear-the-air",
+   "lemma": "clear the air",
+   "gloss": "尽释前嫌",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-7-come-to-life",
+   "lemma": "come to life",
+   "gloss": "有了生命，活了过来",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-cut-sth-in-into-sth",
+   "lemma": "cut sth in/into sth",
+   "gloss": "将……切成……",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-cut-up",
+   "lemma": "cut up",
+   "gloss": "切碎；剁碎",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-6-date-back",
+   "lemma": "date back",
+   "gloss": "追溯到",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-day-by-day",
+   "lemma": "day by day",
+   "gloss": "一天天；逐日",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-depend-on-upon",
+   "lemma": "depend on/upon",
+   "gloss": "取决于；依靠",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-4-dig-out",
+   "lemma": "dig out",
+   "gloss": "挖掘出；发掘",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-4-dig-up",
+   "lemma": "dig up",
+   "gloss": "挖掘出",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-5-do-chores",
+   "lemma": "do chores",
+   "gloss": "做家务",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-draw-to-a-close",
+   "lemma": "draw to a close",
+   "gloss": "即将结束；即将完成",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-drop-sb-a-line",
+   "lemma": "drop sb a line",
+   "gloss": "给……写信",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9b-unit-4-eco-friendly",
+   "lemma": "eco-friendly",
+   "gloss": "环保的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-emotional-intelligence",
+   "lemma": "emotional intelligence",
+   "gloss": "情绪智力",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-face-to-face",
+   "lemma": "face to face",
+   "gloss": "面对面",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-feel-blue",
+   "lemma": "feel blue",
+   "gloss": "感到忧郁的",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-fight-against-sb-sth",
+   "lemma": "fight against sb/sth",
+   "gloss": "与……作战；与……作斗争",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-fill-with",
+   "lemma": "fill ... with ...",
+   "gloss": "（使）充满；（使）填满",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-folding-fan",
+   "lemma": "folding fan",
+   "gloss": "折扇",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-for-this-reason",
+   "lemma": "for this reason",
+   "gloss": "出于这个原因",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-get-across",
+   "lemma": "get across",
+   "gloss": "解释清楚；传达",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-get-dressed",
+   "lemma": "get dressed",
+   "gloss": "穿衣服",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-get-to-one-s-feet",
+   "lemma": "get to one's feet",
+   "gloss": "站起身来",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-give-it-a-go",
+   "lemma": "give it a go",
+   "gloss": "试一试某事",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-give-sb-a-lift",
+   "lemma": "give sb a lift",
+   "gloss": "开车顺便送某人",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-go-on-an-outing",
+   "lemma": "go on an outing",
+   "gloss": "出外游玩",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7b-unit-2-hang-out",
+   "lemma": "hang out",
+   "gloss": "闲逛；常去某处",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-hang-up",
+   "lemma": "hang up",
+   "gloss": "挂起；挂断电话",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-have-to-do-with",
+   "lemma": "have (...) to do with",
+   "gloss": "与……有关系",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-7-help-sb-with",
+   "lemma": "help sb with",
+   "gloss": "帮助某人做(某事)",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-home-economics",
+   "lemma": "home economics",
+   "gloss": "家事经济",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-hot-and-sour-soup",
+   "lemma": "hot and sour soup",
+   "gloss": "酸辣汤",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-hot-pot",
+   "lemma": "hot pot",
+   "gloss": "火锅",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-9a-unit-3-household-name",
+   "lemma": "household name",
+   "gloss": "家喻户晓的人物",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-7a-unit-9-ice-hockey",
+   "lemma": "ice hockey",
+   "gloss": "冰球运动；冰上曲棍球",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-in-future",
+   "lemma": "in future",
+   "gloss": "今后；从今以后",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-in-low-spirits",
+   "lemma": "in low spirits",
+   "gloss": "情绪低落；精神不振",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-in-need",
+   "lemma": "in need",
+   "gloss": "处于贫困中；生活困难",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-in-one-s-forties",
+   "lemma": "in one's forties",
+   "gloss": "四十多岁",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7b-unit-2-jump-the-queue",
+   "lemma": "jump the queue",
+   "gloss": "插队",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-keep-off",
+   "lemma": "keep ... off",
+   "gloss": "使不碰到；使避开",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-keep-on-doing-sth",
+   "lemma": "keep on doing sth",
+   "gloss": "继续做；反复做",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-kick-oneself",
+   "lemma": "kick oneself",
+   "gloss": "(因干了蠢事等)自责或懊恼",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-kung-fu",
+   "lemma": "kung fu",
+   "gloss": "功夫",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-9a-unit-7-kung-fu",
+   "lemma": "kung fu",
+   "gloss": "功夫",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-lend-sb-a-hand",
+   "lemma": "lend (sb) a hand",
+   "gloss": "帮助（某人）",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-let-down",
+   "lemma": "let down",
+   "gloss": "使失望",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-life-saving",
+   "lemma": "life-saving",
+   "gloss": "救命的；救生的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8a-unit-4-live-up-to",
+   "lemma": "live up to",
+   "gloss": "达到；符合",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-lock-up",
+   "lemma": "lock up",
+   "gloss": "锁好（建筑物的）门",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-look-on-the-bright-side",
+   "lemma": "look on the bright side",
+   "gloss": "从好的方面想；抱乐观态度",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-make-a-wish",
+   "lemma": "make a wish",
+   "gloss": "许愿",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-5-make-preparations",
+   "lemma": "make preparations",
+   "gloss": "作准备",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-mini-goal",
+   "lemma": "mini-goal",
+   "gloss": "小目标",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-mix-with",
+   "lemma": "mix ... with ...",
+   "gloss": "（使）……和……混合",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-most-of-all",
+   "lemma": "most of all",
+   "gloss": "最主要的是",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-move-on",
+   "lemma": "move on",
+   "gloss": "换话题；开始做（别的事）",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-8-musical-instrument",
+   "lemma": "musical instrument",
+   "gloss": "乐器",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-not-only-but-also",
+   "lemma": "not only ... but also ...",
+   "gloss": "不但……而且……",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-old-fashioned",
+   "lemma": "old-fashioned",
+   "gloss": "过时的；守旧的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-8-on-the-go",
+   "lemma": "on the go",
+   "gloss": "忙碌的",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-once-in-a-while",
+   "lemma": "once in a while",
+   "gloss": "偶尔地；间或",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-5-out-of-breath",
+   "lemma": "out of breath",
+   "gloss": "上气不接下气",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-pack-up",
+   "lemma": "pack up",
+   "gloss": "打包",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-paper-cutting",
+   "lemma": "paper cutting",
+   "gloss": "剪纸",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-1-pay-off",
+   "lemma": "pay off",
+   "gloss": "成功，奏效",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-5-ping-pong-bat",
+   "lemma": "ping-pong bat",
+   "gloss": "乒乓球拍",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-8-play-chinese-chess",
+   "lemma": "play Chinese chess",
+   "gloss": "下中国象棋",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-play-a-part",
+   "lemma": "play a part",
+   "gloss": "参与某事",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-play-a-role",
+   "lemma": "play a role",
+   "gloss": "在……中发挥作用；扮演角色",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-1-point-out",
+   "lemma": "point out",
+   "gloss": "指出",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-7-post-production",
+   "lemma": "post-production",
+   "gloss": "后期制作",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-5-pour-sth-into-sth",
+   "lemma": "pour sth into sth",
+   "gloss": "将……倒入……",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-pull-together",
+   "lemma": "pull together",
+   "gloss": "齐心协力；通力合作",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-put-oneself-in-sb-s-shoes",
+   "lemma": "put oneself in sb's shoes",
+   "gloss": "设身处地；处于某人的境地",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-put-sth-back",
+   "lemma": "put sth back",
+   "gloss": "将……放回",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-ready-to-do-sth",
+   "lemma": "ready to do sth",
+   "gloss": "马上要（做某事）；愿意做（某事）",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-reduce-by-half",
+   "lemma": "reduce by half",
+   "gloss": "减少一半",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-scared-of",
+   "lemma": "scared of",
+   "gloss": "害怕；恐惧",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-sci-fi",
+   "lemma": "sci-fi",
+   "gloss": "科幻小说（或影片等）（= science fiction）",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-5-security-guard",
+   "lemma": "security guard",
+   "gloss": "保安人员",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-self-improvement",
+   "lemma": "self-improvement",
+   "gloss": "自我改进；自我提高",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8b-unit-6-serving-chopsticks",
+   "lemma": "serving chopsticks",
+   "gloss": "公筷",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-2-share-sth-with-sb",
+   "lemma": "share sth with sb",
+   "gloss": "把……与……分享",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-shout-at-sb",
+   "lemma": "shout at sb",
+   "gloss": "冲某人喊叫",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-show-interest-in-sth",
+   "lemma": "show interest in sth",
+   "gloss": "对……表现出兴趣",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-show-sb-around",
+   "lemma": "show sb around",
+   "gloss": "领某人参观",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-8-show-up",
+   "lemma": "show up",
+   "gloss": "出现，露面",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-shut-sb-sth-away",
+   "lemma": "shut sb/sth away",
+   "gloss": "把……关（藏）起来；隔离",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-sign-up",
+   "lemma": "sign up",
+   "gloss": "报名",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-sign-off",
+   "lemma": "sign-off",
+   "gloss": "结束写信",
+   "pos": "n."
+  },
+  {
+   "id": "pep-2024-8a-unit-3-silver-lining",
+   "lemma": "silver lining",
+   "gloss": "一线光明",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-so-that",
+   "lemma": "so ... that",
+   "gloss": "如此……以至于",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-8-social-media",
+   "lemma": "social media",
+   "gloss": "社交媒体",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-square-kilometre",
+   "lemma": "square kilometre",
+   "gloss": "平方千米",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-7-steal-the-show",
+   "lemma": "steal the show",
+   "gloss": "吸引更多的注意，抢风头",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-steamed-chicken-soup",
+   "lemma": "steamed chicken soup",
+   "gloss": "汽锅鸡",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-steamed-fish",
+   "lemma": "steamed fish",
+   "gloss": "清蒸鱼",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-stir-fry",
+   "lemma": "stir-fry",
+   "gloss": "翻炒；炒；爆",
+   "pos": "v."
+  },
+  {
+   "id": "pep-2024-8b-unit-2-stop-from-doing",
+   "lemma": "stop ... from doing",
+   "gloss": "防止……；阻止……",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-stop-short",
+   "lemma": "stop short",
+   "gloss": "突然停住",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-take-a-seat",
+   "lemma": "take a seat",
+   "gloss": "坐下",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-take-one-s-temperature",
+   "lemma": "take one's temperature",
+   "gloss": "给某人量体温",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-8-take-photos",
+   "lemma": "take photos",
+   "gloss": "拍照",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-4-the-arctic-ocean",
+   "lemma": "the Arctic Ocean",
+   "gloss": "北冰洋",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-the-victory-museum",
+   "lemma": "the Victory Museum",
+   "gloss": "胜利博物馆",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-the-elderly",
+   "lemma": "the elderly",
+   "gloss": "老；上了年纪的人",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-try-one-s-best",
+   "lemma": "try one's best",
+   "gloss": "尽最大努力",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-6-up-close",
+   "lemma": "up close",
+   "gloss": "很近地，在近处",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-warm-up",
+   "lemma": "warm up",
+   "gloss": "（使）活跃起来；热身；预热",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-9a-unit-7-world-class",
+   "lemma": "world-class",
+   "gloss": "世界级的，世界一流的",
+   "pos": "adj."
+  }
+ ],
+ "proper_nouns": [
+  {
+   "id": "pep-2024-8b-unit-7-a-dream-of-red-mansions",
+   "lemma": "A Dream of Red Mansions",
+   "gloss": "《红楼梦》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-6-ai",
+   "lemma": "AI",
+   "gloss": "人工智能（= artificial intelligence）",
+   "pos": "abbr."
+  },
+  {
+   "id": "pep-2024-8a-unit-1-alexander-garden",
+   "lemma": "Alexander Garden",
+   "gloss": "亚历山大花园",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-alice-s-adventures-in-wonderland",
+   "lemma": "Alice's Adventures in Wonderland",
+   "gloss": "《爱丽丝梦游仙境》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-angel-falls",
+   "lemma": "Angel Falls",
+   "gloss": "天使瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-around-the-world-in-eighty-days",
+   "lemma": "Around the World in Eighty Days",
+   "gloss": "《八十天环游世界》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-asian",
+   "lemma": "Asian",
+   "gloss": "亚洲的；亚洲人",
+   "pos": "adj. & n."
+  },
+  {
+   "id": "pep-2024-8a-unit-7-asimov",
+   "lemma": "Asimov",
+   "gloss": "阿西莫夫",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-badal",
+   "lemma": "Badal",
+   "gloss": "巴达尔",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-beijing-roast-duck",
+   "lemma": "Beijing roast duck",
+   "gloss": "北京烤鸭",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-belgium",
+   "lemma": "Belgium",
+   "gloss": "比利时",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-blue-sky-rescue",
+   "lemma": "Blue Sky Rescue",
+   "gloss": "蓝天救援队",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-cpc-founding-day",
+   "lemma": "CPC Founding Day",
+   "gloss": "中国共产党建党纪念日",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-5-chinese-chess",
+   "lemma": "Chinese chess",
+   "gloss": "中国象棋",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-coco",
+   "lemma": "Coco",
+   "gloss": "科科",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-3-congratulations-on",
+   "lemma": "Congratulations (on...)!",
+   "gloss": "（对……）表示祝贺！",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-craven",
+   "lemma": "Craven",
+   "gloss": "克雷文",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-7-davis",
+   "lemma": "Davis",
+   "gloss": "戴维斯",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-dickon",
+   "lemma": "Dickon",
+   "gloss": "迪康",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-east-african-rift-valley",
+   "lemma": "East African Rift Valley",
+   "gloss": "东非大裂谷",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-1-ella",
+   "lemma": "Ella",
+   "gloss": "埃拉",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-ernest-hemingway",
+   "lemma": "Ernest Hemingway",
+   "gloss": "欧内斯特·海明威",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-finnish",
+   "lemma": "Finnish",
+   "gloss": "芬兰语 / 芬兰的；芬兰人的；芬兰语的",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-6-flora",
+   "lemma": "Flora",
+   "gloss": "弗洛拉",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-frances-hodgson-burnett",
+   "lemma": "Frances Hodgson Burnett",
+   "gloss": "弗朗西斯·霍奇森·伯内特",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-george-mallory",
+   "lemma": "George Mallory",
+   "gloss": "乔治·马洛里",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-great-barrier-reef",
+   "lemma": "Great Barrier Reef",
+   "gloss": "大堡礁",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-guest-greeting-pine",
+   "lemma": "Guest-Greeting Pine",
+   "gloss": "迎客松",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-5-guoqiao-rice-noodles",
+   "lemma": "Guoqiao Rice Noodles",
+   "gloss": "过桥米线",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-halla",
+   "lemma": "Halla",
+   "gloss": "哈拉",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-helsinki",
+   "lemma": "Helsinki",
+   "gloss": "赫尔辛基(芬兰首都)",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-inga-falls",
+   "lemma": "Inga Falls",
+   "gloss": "印加瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-5-ireland",
+   "lemma": "Ireland",
+   "gloss": "爱尔兰",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-jeffrey",
+   "lemma": "Jeffrey",
+   "gloss": "杰弗里",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-ji-hoon",
+   "lemma": "Ji-Hoon",
+   "gloss": "智勋",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-3-julie",
+   "lemma": "Julie",
+   "gloss": "朱莉",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-kaito",
+   "lemma": "Kaito",
+   "gloss": "海斗",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-lake-baikal",
+   "lemma": "Lake Baikal",
+   "gloss": "贝加尔湖",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-lennox",
+   "lemma": "Lennox",
+   "gloss": "伦诺克斯",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-lewis-carroll",
+   "lemma": "Lewis Carroll",
+   "gloss": "刘易斯·卡罗尔",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-luca",
+   "lemma": "Luca",
+   "gloss": "卢卡",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-mandy",
+   "lemma": "Mandy",
+   "gloss": "曼迪",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-mapo-tofu",
+   "lemma": "Mapo tofu",
+   "gloss": "麻婆豆腐",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-mariana-trench",
+   "lemma": "Mariana Trench",
+   "gloss": "马里亚纳海沟",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-marie",
+   "lemma": "Marie",
+   "gloss": "玛丽",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-3-matt",
+   "lemma": "Matt",
+   "gloss": "马特",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-maya",
+   "lemma": "Maya",
+   "gloss": "马娅",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-1-mogao-caves",
+   "lemma": "Mogao Caves",
+   "gloss": "莫高窟",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-moscow-metro",
+   "lemma": "Moscow Metro",
+   "gloss": "莫斯科地铁",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-mount-kilimanjaro",
+   "lemma": "Mount Kilimanjaro",
+   "gloss": "乞力马扎罗山",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-nazi",
+   "lemma": "Nazi",
+   "gloss": "纳粹党人；纳粹分子",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-nile-river",
+   "lemma": "Nile River",
+   "gloss": "尼罗河",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-oliver-twist",
+   "lemma": "Oliver Twist",
+   "gloss": "《雾都孤儿》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-outlaws-of-the-marsh",
+   "lemma": "Outlaws of the Marsh",
+   "gloss": "《水浒传》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-1-pla",
+   "lemma": "PLA",
+   "gloss": "中国人民解放军",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-pla-day",
+   "lemma": "PLA Day",
+   "gloss": "中国人民解放军建军节",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-7-pm",
+   "lemma": "PM",
+   "gloss": "下午；午后",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-1-prc",
+   "lemma": "PRC",
+   "gloss": "中华人民共和国",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-4-pauline",
+   "lemma": "Pauline",
+   "gloss": "保利娜",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8a-unit-7-pete-roberts",
+   "lemma": "Pete Roberts",
+   "gloss": "皮特·罗伯茨",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-philippines",
+   "lemma": "Philippines",
+   "gloss": "菲律宾",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-pulitzer-prize",
+   "lemma": "Pulitzer Prize",
+   "gloss": "普利策奖",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-red-square",
+   "lemma": "Red Square",
+   "gloss": "红场",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-red-star-over-china",
+   "lemma": "Red Star over China",
+   "gloss": "《红星照耀中国》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-sea-of-clouds",
+   "lemma": "Sea of Clouds",
+   "gloss": "云海",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-sherlock-holmes",
+   "lemma": "Sherlock Holmes",
+   "gloss": "夏洛克·福尔摩斯",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-taklimakan-desert",
+   "lemma": "Taklimakan Desert",
+   "gloss": "塔克拉玛干沙漠",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7b-unit-1-thai",
+   "lemma": "Thai",
+   "gloss": "泰国的",
+   "pos": "adj."
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-adventures-of-tom-sawyer",
+   "lemma": "The Adventures of Tom Sawyer",
+   "gloss": "《汤姆·索亚历险记》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-final-problem",
+   "lemma": "The Final Problem",
+   "gloss": "《最后一案》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-little-match-girl",
+   "lemma": "The Little Match Girl",
+   "gloss": "《卖火柴的小女孩》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-little-prince",
+   "lemma": "The Little Prince",
+   "gloss": "《小王子》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-old-man-and-the-sea",
+   "lemma": "The Old Man and the Sea",
+   "gloss": "《老人与海》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-romance-of-the-three-kingdoms",
+   "lemma": "The Romance of the Three Kingdoms",
+   "gloss": "《三国演义》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-secret-garden",
+   "lemma": "The Secret Garden",
+   "gloss": "《秘密花园》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-three-body-problem",
+   "lemma": "The Three-Body Problem",
+   "gloss": "《三体》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-time-machine",
+   "lemma": "The Time Machine",
+   "gloss": "《时间机器》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-the-wonderful-wizard-of-oz",
+   "lemma": "The Wonderful Wizard of Oz",
+   "gloss": "《绿野仙踪》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-3-thompson",
+   "lemma": "Thompson",
+   "gloss": "汤普森",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-5-tilly",
+   "lemma": "Tilly",
+   "gloss": "蒂莉",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-9-timo",
+   "lemma": "Timo",
+   "gloss": "蒂莫",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-titanic",
+   "lemma": "Titanic",
+   "gloss": "泰坦尼克号",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-7-treasure-island",
+   "lemma": "Treasure Island",
+   "gloss": "《金银岛》",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8b-unit-6-t-rkiye",
+   "lemma": "Türkiye",
+   "gloss": "土耳其",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-1-un",
+   "lemma": "UN",
+   "gloss": "联合国",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-8-united-nations-peacekeeping",
+   "lemma": "United Nations Peacekeeping",
+   "gloss": "联合国维和部队",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-7a-unit-1-vr",
+   "lemma": "VR",
+   "gloss": "虚拟现实",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-4-victoria-falls",
+   "lemma": "Victoria Falls",
+   "gloss": "维多利亚瀑布",
+   "pos": "短语"
+  },
+  {
+   "id": "pep-2024-8a-unit-1-vincent",
+   "lemma": "Vincent",
+   "gloss": "文森特",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-7a-unit-10-william-shakespeare",
+   "lemma": "William Shakespeare",
+   "gloss": "威廉·莎士比亚",
+   "pos": "专有名词"
+  },
+  {
+   "id": "pep-2024-8b-unit-2-x-ray",
+   "lemma": "X-ray",
+   "gloss": "X光照片；X射线",
+   "pos": "n."
+  }
+ ]
+}

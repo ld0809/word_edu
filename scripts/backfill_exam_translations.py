@@ -20,18 +20,19 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, "db", "pep_senior_high_english.sqlite")
-TRANSLATION_DIR = os.path.join(ROOT, "data", "primary-enrichment", "exam-translations")
+DEFAULT_DIR = os.path.join(ROOT, "data", "primary-enrichment", "exam-translations")
 
 
-def load_pairs() -> dict[str, str]:
-    """Return sentence -> translation mapping from batch files."""
+def load_pairs(translation_dir: str) -> dict[str, str]:
+    """Return sentence -> translation mapping from batch files in a directory."""
     pairs: dict[str, str] = {}
-    batches = sorted(glob.glob(os.path.join(TRANSLATION_DIR, "batch-*.json")))
+    batches = sorted(glob.glob(os.path.join(translation_dir, "batch-*.json")))
     batches = [b for b in batches if not b.endswith(".zh.json")]
     for batch_path in batches:
         zh_path = batch_path.replace(".json", ".zh.json")
         if not os.path.exists(zh_path):
-            sys.exit(f"missing translation file: {zh_path}")
+            # skip incomplete batches so translations can be applied incrementally
+            continue
         sentences = json.load(open(batch_path))
         translations = json.load(open(zh_path))
         if len(sentences) != len(translations):
@@ -52,10 +53,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="overwrite existing translations")
+    parser.add_argument("--dir", default=DEFAULT_DIR, help="translation batch directory")
     args = parser.parse_args()
 
-    pairs = load_pairs()
-    print(f"loaded {len(pairs)} sentence translations")
+    pairs = load_pairs(args.dir)
+    print(f"loaded {len(pairs)} sentence translations (dir={args.dir})")
 
     conn = sqlite3.connect(DB_PATH)
     exam_rows = conn.execute(

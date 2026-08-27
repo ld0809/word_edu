@@ -29,6 +29,10 @@ data/ai-words-png-original/
 
 # One-off full-DB backups from enrichment scripts; never needed in git history.
 db/*.bak-*
+data/backups/
+
+# TTS audio assets — pushed to prod via scripts/sync-local-data.sh, not git.
+data/audio/
 
 # Ad-hoc local image generations from manual experiments (kept on disk only).
 generated-images/
