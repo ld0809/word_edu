@@ -26,6 +26,11 @@ try:
         SOURCE_ID as PEP_2024_SOURCE_ID,
         get_2024_book_config,
     )
+    from scripts.pep_2024_middle_book_config import (
+        SOURCE_ID as MIDDLE_SOURCE_ID,
+        PEP_2024_MIDDLE_ORDER,
+        get_middle_book_config,
+    )
 except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py)
     import sys as _sys
     from pathlib import Path as _Path
@@ -43,22 +48,37 @@ except ModuleNotFoundError:  # running the script directly (python3 scripts/x.py
         SOURCE_ID as PEP_2024_SOURCE_ID,
         get_2024_book_config,
     )
+    from pep_2024_middle_book_config import (
+        SOURCE_ID as MIDDLE_SOURCE_ID,
+        PEP_2024_MIDDLE_ORDER,
+        get_middle_book_config,
+    )
 
 
 def is_primary_textbook(textbook_id: str) -> bool:
     return textbook_id.startswith("pep-primary-")
 
 
+def is_middle_textbook(textbook_id: str) -> bool:
+    return textbook_id in PEP_2024_MIDDLE_ORDER
+
+
 def is_2024_textbook(textbook_id: str) -> bool:
-    return textbook_id.startswith("pep-2024-")
+    """True for 2024 revision elementary books (3a..6a); middle school books
+    are handled separately by is_middle_textbook()."""
+    return textbook_id.startswith("pep-2024-") and not is_middle_textbook(textbook_id)
 
 
 def resolve_unit_order(textbook_id: str) -> list[str]:
     """Expected unit titles: one 全册单词 unit for legacy primary books, the
-    six configured themed units for 2024 revision books, config order otherwise."""
+    configured themed units for 2024 revision elementary or middle school books,
+    config order otherwise."""
     if is_primary_textbook(textbook_id):
         get_primary_book_config(textbook_id)  # validates the id
         return ["全册单词"]
+    if is_middle_textbook(textbook_id):
+        config = get_middle_book_config(textbook_id)  # validates the id
+        return [config["units"][number] for number in sorted(config["units"])]
     if is_2024_textbook(textbook_id):
         config = get_2024_book_config(textbook_id)  # validates the id
         return [config["units"][number] for number in sorted(config["units"])]
@@ -581,7 +601,9 @@ def run_checks(db_path: Path, report_path: Path, textbook_id: str | None = None)
             official_params: tuple = ()
             if textbook_id is not None:
                 official_source_id = (
-                    PEP_2024_SOURCE_ID
+                    MIDDLE_SOURCE_ID
+                    if is_middle_textbook(textbook_id)
+                    else PEP_2024_SOURCE_ID
                     if is_2024_textbook(textbook_id)
                     else PRIMARY_SOURCE_ID
                     if is_primary_textbook(textbook_id)
