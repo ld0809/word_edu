@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-08-26T02:39:32Z",
+  "mode": "append",
+  "source": {
+    "id": "source-21cnjy-pep-2024-middle",
+    "provider": "21世纪教育网 (zy.21cnjy.com)",
+    "url": "https://zy.21cnjy.com/",
+    "license": null,
+    "license_status": "unavailable",
+    "verification_status": "pending"
+  },
+  "books": [
+    {
+      "textbook_id": "pep-2024-7b",
+      "title": "人教版初中英语（PEP）七年级下册（2024）",
+      "source_file": "data/raw/pep-2024-middle-wordbooks/pep-2024-7b.json",
+      "source_sha256": "c98476faaf4d23c1ffb61195b9985d2fd33d8812bffc8ac502024af080a8180f",
+      "counts": {
+        "source_records": 314,
+        "imported_entries": 314,
+        "imported_senses": 314,
+        "base_forms": 314,
+        "imported_pronunciations": 195,
+        "reused_pronunciations": 195,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "wordbook": 314
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-2024-9a",
+      "title": "人教版初中英语（PEP）九年级上册（2024）",
+      "source_file": "data/raw/pep-2024-middle-wordbooks/pep-2024-9a.json",
+      "source_sha256": "a9eb40b3976e5e6c2937d458d8efa2deb1365b7e1967a5cf7461f8594a84971b",
+      "counts": {
+        "source_records": 330,
+        "imported_entries": 330,
+        "imported_senses": 330,
+        "base_forms": 330,
+        "imported_pronunciations": 140,
+        "reused_pronunciations": 140,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "wordbook": 330
+      },
+      "rejections": []
+    },
+    {
+      "textbook_id": "pep-2024-9b",
+      "title": "人教版初中英语（PEP）九年级下册（2024）",
+      "source_file": "data/raw/pep-2024-middle-wordbooks/pep-2024-9b.json",
+      "source_sha256": "1eb8ada9ed586d64edc1bd3756977f214d51e42443327c0af044f191a59497e2",
+      "counts": {
+        "source_records": 98,
+        "imported_entries": 98,
+        "imported_senses": 98,
+        "base_forms": 98,
+        "imported_pronunciations": 58,
+        "reused_pronunciations": 58,
+        "skipped_existing": 0,
+        "rejected_records": 0
+      },
+      "pos_provenance": {
+        "wordbook": 98
+      },
+      "rejections": []
+    }
+  ],
+  "totals": {
+    "source_records": 742,
+    "imported_entries": 742,
+    "imported_senses": 742,
+    "base_forms": 742,
+    "imported_pronunciations": 393,
+    "reused_pronunciations": 393,
+    "skipped_existing": 0,
+    "rejected_records": 0
+  }
+}

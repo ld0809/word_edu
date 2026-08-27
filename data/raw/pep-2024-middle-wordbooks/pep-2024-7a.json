@@ -1,0 +1,318 @@
+{"headWord": "unit", "unit": 1, "glossZh": "单元", "pos": "n."}
+{"headWord": "starter", "unit": 1, "glossZh": "过渡单元", "pos": "n."}
+{"headWord": "section", "unit": 1, "glossZh": "部分；地区", "pos": "n."}
+{"headWord": "greet", "unit": 1, "glossZh": "招呼；问候", "pos": "v."}
+{"headWord": "spell", "unit": 1, "glossZh": "用字母拼；拼写", "pos": "v."}
+{"headWord": "start", "unit": 1, "glossZh": "开始；着手", "pos": "v."}
+{"headWord": "conversation", "unit": 1, "glossZh": "谈话；交谈", "pos": "n."}
+{"headWord": "oh", "unit": 1, "glossZh": "哦；啊", "pos": "int."}
+{"headWord": "bell", "unit": 1, "glossZh": "铃(声)；钟(声)", "pos": "n."}
+{"headWord": "Helen", "unit": 1, "glossZh": "海伦", "pos": ""}
+{"headWord": "Ella", "unit": 1, "glossZh": "埃拉", "pos": ""}
+{"headWord": "Emma", "unit": 1, "glossZh": "埃玛", "pos": ""}
+{"headWord": "Peter", "unit": 1, "glossZh": "彼得", "pos": ""}
+{"headWord": "Brown", "unit": 1, "glossZh": "布朗", "pos": ""}
+{"headWord": "PLA", "unit": 1, "glossZh": "中国人民解放军", "pos": "abbr."}
+{"headWord": "VR", "unit": 1, "glossZh": "虚拟现实", "pos": "abbr."}
+{"headWord": "CD", "unit": 1, "glossZh": "光盘", "pos": "abbr."}
+{"headWord": "PRC", "unit": 1, "glossZh": "中华人民共和国", "pos": "abbr."}
+{"headWord": "UN", "unit": 1, "glossZh": "联合国", "pos": "abbr."}
+{"headWord": "Miller", "unit": 1, "glossZh": "米勒", "pos": ""}
+{"headWord": "bottle", "unit": 2, "glossZh": "瓶子", "pos": "n."}
+{"headWord": "eraser", "unit": 2, "glossZh": "橡皮", "pos": "n."}
+{"headWord": "key", "unit": 2, "glossZh": "钥匙；关键", "pos": "n."}
+{"headWord": "thing", "unit": 2, "glossZh": "东西；事情", "pos": "n."}
+{"headWord": "need", "unit": 2, "glossZh": "需要", "pos": "v. & n."}
+{"headWord": "you're welcome", "unit": 2, "glossZh": "别客气；不用谢", "pos": ""}
+{"headWord": "fun", "unit": 3, "glossZh": "乐趣；快乐 / 有趣的；使人快乐的", "pos": "n. & adj."}
+{"headWord": "yard", "unit": 3, "glossZh": "院子；园圃", "pos": "n."}
+{"headWord": "carrot", "unit": 3, "glossZh": "胡萝卜", "pos": "n."}
+{"headWord": "goose", "unit": 3, "glossZh": "鹅 (pl. geese)", "pos": "n."}
+{"headWord": "count", "unit": 3, "glossZh": "数数", "pos": "v."}
+{"headWord": "another", "unit": 3, "glossZh": "另一；又一(人或事物)", "pos": "adj. & pron."}
+{"headWord": "else", "unit": 3, "glossZh": "其他的；别的", "pos": "adv."}
+{"headWord": "look at", "unit": 3, "glossZh": "看；瞧", "pos": ""}
+{"headWord": "make friends", "unit": 4, "glossZh": "交朋友", "pos": ""}
+{"headWord": "get to know", "unit": 4, "glossZh": "认识；了解", "pos": ""}
+{"headWord": "each", "unit": 4, "glossZh": "每个；各自", "pos": "adj. & pron."}
+{"headWord": "other", "unit": 4, "glossZh": "另外的人(或物) / 另外的；其他的", "pos": "pron. & adj."}
+{"headWord": "each other", "unit": 4, "glossZh": "互相；彼此", "pos": ""}
+{"headWord": "full", "unit": 4, "glossZh": "完整的；满的", "pos": "adj."}
+{"headWord": "full name", "unit": 4, "glossZh": "全名", "pos": ""}
+{"headWord": "grade", "unit": 4, "glossZh": "年级；等级", "pos": "n."}
+{"headWord": "last name", "unit": 4, "glossZh": "姓氏", "pos": ""}
+{"headWord": "classmate", "unit": 4, "glossZh": "同班同学", "pos": "n."}
+{"headWord": "class teacher", "unit": 4, "glossZh": "班主任", "pos": ""}
+{"headWord": "first name", "unit": 4, "glossZh": "名字", "pos": ""}
+{"headWord": "mistake", "unit": 4, "glossZh": "错误；失误", "pos": "n."}
+{"headWord": "country", "unit": 4, "glossZh": "国家", "pos": "n."}
+{"headWord": "same", "unit": 4, "glossZh": "相同的", "pos": "adj."}
+{"headWord": "twin", "unit": 4, "glossZh": "双胞胎之一 / 双胞胎之一的", "pos": "n. & adj."}
+{"headWord": "both", "unit": 4, "glossZh": "两个；两个都", "pos": "adj. & pron."}
+{"headWord": "band", "unit": 4, "glossZh": "乐队", "pos": "n."}
+{"headWord": "pot", "unit": 4, "glossZh": "锅", "pos": "n."}
+{"headWord": "a lot", "unit": 4, "glossZh": "很；非常", "pos": ""}
+{"headWord": "tofu", "unit": 4, "glossZh": "豆腐", "pos": "n."}
+{"headWord": "parrot", "unit": 4, "glossZh": "鹦鹉", "pos": "n."}
+{"headWord": "guitar", "unit": 4, "glossZh": "吉他", "pos": "n."}
+{"headWord": "tennis", "unit": 4, "glossZh": "网球", "pos": "n."}
+{"headWord": "post", "unit": 4, "glossZh": "帖子；邮政 / 邮寄；发布", "pos": "n. & v."}
+{"headWord": "even", "unit": 4, "glossZh": "甚至；连；愈加", "pos": "adv."}
+{"headWord": "hey", "unit": 4, "glossZh": "嘿；喂", "pos": "int."}
+{"headWord": "play the guitar", "unit": 4, "glossZh": "弹吉他", "pos": ""}
+{"headWord": "would", "unit": 4, "glossZh": "想；将会", "pos": "modal v."}
+{"headWord": "would like to", "unit": 4, "glossZh": "表示愿意、喜欢", "pos": ""}
+{"headWord": "information", "unit": 4, "glossZh": "信息；消息", "pos": "n."}
+{"headWord": "hobby", "unit": 4, "glossZh": "业余爱好", "pos": "n."}
+{"headWord": "Green", "unit": 4, "glossZh": "格林", "pos": ""}
+{"headWord": "UK", "unit": 4, "glossZh": "英国", "pos": ""}
+{"headWord": "US", "unit": 4, "glossZh": "美国", "pos": ""}
+{"headWord": "Smith", "unit": 4, "glossZh": "史密斯", "pos": ""}
+{"headWord": "Lisa", "unit": 4, "glossZh": "莉萨", "pos": ""}
+{"headWord": "Tom", "unit": 4, "glossZh": "汤姆", "pos": ""}
+{"headWord": "hot pot", "unit": 4, "glossZh": "火锅", "pos": ""}
+{"headWord": "Sally", "unit": 4, "glossZh": "萨莉", "pos": ""}
+{"headWord": "Wood", "unit": 4, "glossZh": "伍德", "pos": ""}
+{"headWord": "Sydney", "unit": 4, "glossZh": "悉尼(澳大利亚城市)", "pos": ""}
+{"headWord": "Australia", "unit": 4, "glossZh": "澳大利亚", "pos": ""}
+{"headWord": "Mapo tofu", "unit": 4, "glossZh": "麻婆豆腐", "pos": ""}
+{"headWord": "Beijing roast duck", "unit": 4, "glossZh": "北京烤鸭", "pos": ""}
+{"headWord": "Singapore", "unit": 4, "glossZh": "新加坡", "pos": ""}
+{"headWord": "Pauline", "unit": 4, "glossZh": "保利娜", "pos": ""}
+{"headWord": "Lee", "unit": 4, "glossZh": "李", "pos": ""}
+{"headWord": "Coco", "unit": 4, "glossZh": "科科", "pos": ""}
+{"headWord": "London", "unit": 4, "glossZh": "伦敦(英国首都)", "pos": ""}
+{"headWord": "mean", "unit": 5, "glossZh": "意思是；打算", "pos": "v."}
+{"headWord": "husband", "unit": 5, "glossZh": "丈夫", "pos": "n."}
+{"headWord": "bat", "unit": 5, "glossZh": "球棒；球拍", "pos": "n."}
+{"headWord": "ping-pong bat", "unit": 5, "glossZh": "乒乓球拍", "pos": ""}
+{"headWord": "play ping-pong", "unit": 5, "glossZh": "打乒乓球", "pos": ""}
+{"headWord": "every day", "unit": 5, "glossZh": "每天", "pos": ""}
+{"headWord": "together", "unit": 5, "glossZh": "在一起；共同", "pos": "adv."}
+{"headWord": "fishing rod", "unit": 5, "glossZh": "钓竿", "pos": ""}
+{"headWord": "spend", "unit": 5, "glossZh": "花(时间、钱等)", "pos": "v."}
+{"headWord": "a lot of", "unit": 5, "glossZh": "大量；许多", "pos": ""}
+{"headWord": "really", "unit": 5, "glossZh": "非常；确实；真正地", "pos": "adv."}
+{"headWord": "activity", "unit": 5, "glossZh": "活动", "pos": "n."}
+{"headWord": "chess", "unit": 5, "glossZh": "国际象棋", "pos": "n."}
+{"headWord": "Chinese chess", "unit": 5, "glossZh": "中国象棋", "pos": ""}
+{"headWord": "funny", "unit": 5, "glossZh": "好笑的；奇怪的", "pos": "adj."}
+{"headWord": "laugh", "unit": 5, "glossZh": "笑；发笑 / 笑声", "pos": "v. & n."}
+{"headWord": "different", "unit": 5, "glossZh": "不同的", "pos": "adj."}
+{"headWord": "violin", "unit": 5, "glossZh": "小提琴", "pos": "n."}
+{"headWord": "have fun", "unit": 5, "glossZh": "玩得高兴", "pos": ""}
+{"headWord": "pink", "unit": 5, "glossZh": "粉红色(的)", "pos": "adj. & n."}
+{"headWord": "hat", "unit": 5, "glossZh": "帽子", "pos": "n."}
+{"headWord": "handsome", "unit": 5, "glossZh": "英俊的", "pos": "adj."}
+{"headWord": "knee", "unit": 5, "glossZh": "膝；膝盖", "pos": "n."}
+{"headWord": "at night", "unit": 5, "glossZh": "在夜晚", "pos": ""}
+{"headWord": "in the middle", "unit": 5, "glossZh": "中间；中部", "pos": ""}
+{"headWord": "grandchild", "unit": 5, "glossZh": "(外)孙子；(外)孙女 (pl. grandchildren)", "pos": "n."}
+{"headWord": "son", "unit": 5, "glossZh": "儿子", "pos": "n."}
+{"headWord": "next to", "unit": 5, "glossZh": "紧邻；在……近旁", "pos": ""}
+{"headWord": "hike", "unit": 5, "glossZh": "远足；徒步旅行", "pos": "v. & n."}
+{"headWord": "go hiking", "unit": 5, "glossZh": "远足；徒步旅行", "pos": ""}
+{"headWord": "David", "unit": 5, "glossZh": "戴维", "pos": ""}
+{"headWord": "Jim", "unit": 5, "glossZh": "吉姆", "pos": ""}
+{"headWord": "Kate", "unit": 5, "glossZh": "凯特", "pos": ""}
+{"headWord": "Lily", "unit": 5, "glossZh": "莉莉", "pos": ""}
+{"headWord": "Ireland", "unit": 5, "glossZh": "爱尔兰", "pos": ""}
+{"headWord": "Fred", "unit": 5, "glossZh": "弗雷德", "pos": ""}
+{"headWord": "Sam", "unit": 5, "glossZh": "萨姆", "pos": ""}
+{"headWord": "Jane", "unit": 5, "glossZh": "简", "pos": ""}
+{"headWord": "Jack", "unit": 5, "glossZh": "杰克", "pos": ""}
+{"headWord": "Sarah", "unit": 5, "glossZh": "萨拉", "pos": ""}
+{"headWord": "Oscar", "unit": 5, "glossZh": "奥斯卡", "pos": ""}
+{"headWord": "Lucy", "unit": 5, "glossZh": "露西", "pos": ""}
+{"headWord": "sports field", "unit": 6, "glossZh": "运动场", "pos": ""}
+{"headWord": "gym", "unit": 6, "glossZh": "体育馆；健身房 (gymnasium)", "pos": "n."}
+{"headWord": "office", "unit": 6, "glossZh": "办公室", "pos": "n."}
+{"headWord": "large", "unit": 6, "glossZh": "大的；大号的", "pos": "adj."}
+{"headWord": "special", "unit": 6, "glossZh": "特别的；特殊的", "pos": "adj."}
+{"headWord": "smart", "unit": 6, "glossZh": "智能的；聪明的", "pos": "adj."}
+{"headWord": "whiteboard", "unit": 6, "glossZh": "白板；白色书写板", "pos": "n."}
+{"headWord": "put up", "unit": 6, "glossZh": "张贴；搭建", "pos": ""}
+{"headWord": "important", "unit": 6, "glossZh": "重要的", "pos": "adj."}
+{"headWord": "notice", "unit": 6, "glossZh": "通知；注意 / 注意到；意识到", "pos": "n. & v."}
+{"headWord": "locker", "unit": 6, "glossZh": "有锁存物柜；寄物柜", "pos": "n."}
+{"headWord": "drawer", "unit": 6, "glossZh": "抽屉", "pos": "n."}
+{"headWord": "at the back (of)", "unit": 6, "glossZh": "在(……)后面", "pos": ""}
+{"headWord": "corner", "unit": 6, "glossZh": "角；墙角；街角", "pos": "n."}
+{"headWord": "bookcase", "unit": 6, "glossZh": "书架；书柜", "pos": "n."}
+{"headWord": "screen", "unit": 6, "glossZh": "屏幕；银幕", "pos": "n."}
+{"headWord": "at school", "unit": 6, "glossZh": "在学校", "pos": ""}
+{"headWord": "modern", "unit": 6, "glossZh": "现代的；当代的", "pos": "adj."}
+{"headWord": "do exercises", "unit": 6, "glossZh": "做体操", "pos": ""}
+{"headWord": "amazing", "unit": 6, "glossZh": "令人惊奇(惊喜或惊叹)的", "pos": "adj."}
+{"headWord": "raise", "unit": 6, "glossZh": "使升高；提高", "pos": "v."}
+{"headWord": "hall", "unit": 6, "glossZh": "礼堂；大厅", "pos": "n."}
+{"headWord": "flag", "unit": 6, "glossZh": "旗；旗帜", "pos": "n."}
+{"headWord": "dining hall", "unit": 6, "glossZh": "餐厅", "pos": ""}
+{"headWord": "in front of", "unit": 6, "glossZh": "在……前面", "pos": ""}
+{"headWord": "building", "unit": 6, "glossZh": "建筑物；房子", "pos": "n."}
+{"headWord": "across", "unit": 6, "glossZh": "过；穿过", "pos": "prep. & adv."}
+{"headWord": "across from", "unit": 6, "glossZh": "在对面", "pos": ""}
+{"headWord": "field", "unit": 6, "glossZh": "场地；田地", "pos": "n."}
+{"headWord": "most", "unit": 6, "glossZh": "大多数；最多；最大 / 最", "pos": "adj. & pron. & adv."}
+{"headWord": "change", "unit": 6, "glossZh": "改变；变化", "pos": "v. & n."}
+{"headWord": "seat", "unit": 6, "glossZh": "座位", "pos": "n."}
+{"headWord": "delicious", "unit": 6, "glossZh": "美味的；可口的", "pos": "adj."}
+{"headWord": "How about", "unit": 6, "glossZh": "……怎么样；如何", "pos": ""}
+{"headWord": "yours", "unit": 6, "glossZh": "你的；您的", "pos": "pron."}
+{"headWord": "similar", "unit": 6, "glossZh": "类似的；相像的", "pos": "adj."}
+{"headWord": "similar to", "unit": 6, "glossZh": "类似的；相像的", "pos": ""}
+{"headWord": "sound", "unit": 6, "glossZh": "听起来；好像 / 声音；响声", "pos": "v. & n."}
+{"headWord": "bye for now", "unit": 6, "glossZh": "再见", "pos": ""}
+{"headWord": "Flora", "unit": 6, "glossZh": "弗洛拉", "pos": ""}
+{"headWord": "biology", "unit": 7, "glossZh": "生物学", "pos": "n."}
+{"headWord": "IT", "unit": 7, "glossZh": "信息技术", "pos": "abbr."}
+{"headWord": "geography", "unit": 7, "glossZh": "地理(学)", "pos": "n."}
+{"headWord": "history", "unit": 7, "glossZh": "历史；历史课", "pos": "n."}
+{"headWord": "boring", "unit": 7, "glossZh": "乏味的；令人生厌的", "pos": "adj."}
+{"headWord": "useful", "unit": 7, "glossZh": "有用的；有益的", "pos": "adj."}
+{"headWord": "exciting", "unit": 7, "glossZh": "令人激动的；使人兴奋的", "pos": "adj."}
+{"headWord": "past", "unit": 7, "glossZh": "过去；过去的事情 / 过去的 / 在……之后", "pos": "n. & adj. & prep."}
+{"headWord": "good with", "unit": 7, "glossZh": "灵巧的；善于应付……的", "pos": ""}
+{"headWord": "number", "unit": 7, "glossZh": "数字；号码", "pos": "n."}
+{"headWord": "help sb with", "unit": 7, "glossZh": "帮助某人做(某事)", "pos": ""}
+{"headWord": "reason", "unit": 7, "glossZh": "原因；理由", "pos": "n."}
+{"headWord": "listen to", "unit": 7, "glossZh": "听；倾听", "pos": ""}
+{"headWord": "good at", "unit": 7, "glossZh": "擅长", "pos": ""}
+{"headWord": "remember", "unit": 7, "glossZh": "记住；记起", "pos": "v."}
+{"headWord": "everyone", "unit": 7, "glossZh": "每人；所有人", "pos": "pron."}
+{"headWord": "as", "unit": 7, "glossZh": "如同；作为 / 当……时；由于", "pos": "prep. & conj."}
+{"headWord": "AM", "unit": 7, "glossZh": "上午", "pos": ""}
+{"headWord": "PM", "unit": 7, "glossZh": "下午；午后", "pos": ""}
+{"headWord": "French", "unit": 7, "glossZh": "法语 / 法国的；法国人的", "pos": "n. & adj."}
+{"headWord": "excellent", "unit": 7, "glossZh": "优秀的；极好的", "pos": "adj."}
+{"headWord": "instrument", "unit": 7, "glossZh": "器械；工具", "pos": "n."}
+{"headWord": "singer", "unit": 7, "glossZh": "歌手", "pos": "n."}
+{"headWord": "future", "unit": 7, "glossZh": "将来；未来", "pos": "n."}
+{"headWord": "in the future", "unit": 7, "glossZh": "将来；未来", "pos": ""}
+{"headWord": "term", "unit": 7, "glossZh": "学期", "pos": "n."}
+{"headWord": "work out", "unit": 7, "glossZh": "计算出；解决", "pos": ""}
+{"headWord": "problem", "unit": 7, "glossZh": "难题；困难", "pos": "n."}
+{"headWord": "in class", "unit": 7, "glossZh": "课堂上", "pos": ""}
+{"headWord": "magic", "unit": 7, "glossZh": "魔法；魔力；魔术 / 有魔力的；有神奇力量的", "pos": "n. & adj."}
+{"headWord": "life", "unit": 7, "glossZh": "生活；生命", "pos": "n."}
+{"headWord": "scientist", "unit": 7, "glossZh": "科学家", "pos": "n."}
+{"headWord": "Baker", "unit": 7, "glossZh": "贝克", "pos": ""}
+{"headWord": "Mike", "unit": 7, "glossZh": "迈克", "pos": ""}
+{"headWord": "Davis", "unit": 7, "glossZh": "戴维斯", "pos": ""}
+{"headWord": "Canada", "unit": 7, "glossZh": "加拿大", "pos": ""}
+{"headWord": "club", "unit": 8, "glossZh": "俱乐部；社团", "pos": "n."}
+{"headWord": "join", "unit": 8, "glossZh": "参加；加入", "pos": "v."}
+{"headWord": "choose", "unit": 8, "glossZh": "选择；挑选", "pos": "v."}
+{"headWord": "drama", "unit": 8, "glossZh": "戏剧；戏剧表演", "pos": "n."}
+{"headWord": "play Chinese chess", "unit": 8, "glossZh": "下中国象棋", "pos": ""}
+{"headWord": "feeling", "unit": 8, "glossZh": "感觉；情感", "pos": "n."}
+{"headWord": "news", "unit": 8, "glossZh": "消息；新闻", "pos": "n."}
+{"headWord": "musical", "unit": 8, "glossZh": "音乐的；有音乐天赋的", "pos": "adj."}
+{"headWord": "musical instrument", "unit": 8, "glossZh": "乐器", "pos": ""}
+{"headWord": "exactly", "unit": 8, "glossZh": "正是如此；准确地", "pos": "adv."}
+{"headWord": "drum", "unit": 8, "glossZh": "鼓", "pos": "n."}
+{"headWord": "ability", "unit": 8, "glossZh": "能力；才能", "pos": "n."}
+{"headWord": "paint", "unit": 8, "glossZh": "用颜料画；在……上刷油漆 / 油漆；涂料", "pos": "v. & n."}
+{"headWord": "climb", "unit": 8, "glossZh": "攀登；爬", "pos": "v."}
+{"headWord": "more", "unit": 8, "glossZh": "更多(的)", "pos": "adj. & pron."}
+{"headWord": "act", "unit": 8, "glossZh": "扮演；行动 / (戏剧等)一幕；行动", "pos": "v. & n."}
+{"headWord": "act out", "unit": 8, "glossZh": "表演", "pos": ""}
+{"headWord": "at home", "unit": 8, "glossZh": "在家里", "pos": ""}
+{"headWord": "interested", "unit": 8, "glossZh": "感兴趣的", "pos": "adj."}
+{"headWord": "interested in", "unit": 8, "glossZh": "对……感兴趣", "pos": ""}
+{"headWord": "nature", "unit": 8, "glossZh": "自然界；大自然", "pos": "n."}
+{"headWord": "beef", "unit": 8, "glossZh": "牛肉", "pos": "n."}
+{"headWord": "soon", "unit": 8, "glossZh": "不久；很快", "pos": "adv."}
+{"headWord": "than", "unit": 8, "glossZh": "(用以引出比较的第二部分)比", "pos": "prep. & conj."}
+{"headWord": "more than", "unit": 8, "glossZh": "多于", "pos": ""}
+{"headWord": "mind", "unit": 8, "glossZh": "头脑；心思", "pos": "n."}
+{"headWord": "fall", "unit": 8, "glossZh": "进入；掉落；跌倒 / (美式)秋天", "pos": "v. & n."}
+{"headWord": "fall in love with", "unit": 8, "glossZh": "爱上……", "pos": ""}
+{"headWord": "take photos", "unit": 8, "glossZh": "拍照", "pos": ""}
+{"headWord": "collect", "unit": 8, "glossZh": "收集；采集", "pos": "v."}
+{"headWord": "insect", "unit": 8, "glossZh": "昆虫", "pos": "n."}
+{"headWord": "discover", "unit": 8, "glossZh": "发现；发觉", "pos": "v."}
+{"headWord": "wildlife", "unit": 8, "glossZh": "野生动物；野生生物", "pos": "n."}
+{"headWord": "Linda", "unit": 8, "glossZh": "琳达", "pos": ""}
+{"headWord": "Alice", "unit": 8, "glossZh": "爱丽丝", "pos": ""}
+{"headWord": "Bill", "unit": 8, "glossZh": "比尔", "pos": ""}
+{"headWord": "White", "unit": 8, "glossZh": "怀特", "pos": ""}
+{"headWord": "Jenny", "unit": 8, "glossZh": "珍妮", "pos": ""}
+{"headWord": "make use of", "unit": 9, "glossZh": "使用……；利用……", "pos": ""}
+{"headWord": "shower", "unit": 9, "glossZh": "淋浴；淋浴器 / 洗淋浴", "pos": "n. & v."}
+{"headWord": "take a shower", "unit": 9, "glossZh": "淋浴", "pos": ""}
+{"headWord": "get dressed", "unit": 9, "glossZh": "穿衣服", "pos": ""}
+{"headWord": "brush", "unit": 9, "glossZh": "(用刷子)刷 / 刷子；画笔", "pos": "v. & n."}
+{"headWord": "tooth", "unit": 9, "glossZh": "牙齿 (pl. teeth)", "pos": "n."}
+{"headWord": "duty", "unit": 9, "glossZh": "值班；职责", "pos": "n."}
+{"headWord": "on duty", "unit": 9, "glossZh": "值班", "pos": ""}
+{"headWord": "usually", "unit": 9, "glossZh": "通常地；一般地", "pos": "adv."}
+{"headWord": "get up", "unit": 9, "glossZh": "起床；站起", "pos": ""}
+{"headWord": "reporter", "unit": 9, "glossZh": "记者", "pos": "n."}
+{"headWord": "around", "unit": 9, "glossZh": "大约；环绕；到处", "pos": "prep. & adv."}
+{"headWord": "homework", "unit": 9, "glossZh": "家庭作业", "pos": "n."}
+{"headWord": "go to bed", "unit": 9, "glossZh": "上床睡觉", "pos": ""}
+{"headWord": "saying", "unit": 9, "glossZh": "谚语；格言", "pos": "n."}
+{"headWord": "rise", "unit": 9, "glossZh": "起床；升起；增长 / 增加；增强", "pos": "v. & n."}
+{"headWord": "stay", "unit": 9, "glossZh": "停留；待", "pos": "v."}
+{"headWord": "routine", "unit": 9, "glossZh": "常规", "pos": "n."}
+{"headWord": "restaurant", "unit": 9, "glossZh": "餐馆；餐厅", "pos": "n."}
+{"headWord": "housework", "unit": 9, "glossZh": "家务劳动", "pos": "n."}
+{"headWord": "while", "unit": 9, "glossZh": "一段时间；一会儿 / 在……期间；当……的时候", "pos": "n. & conj."}
+{"headWord": "weekend", "unit": 9, "glossZh": "周末", "pos": "n."}
+{"headWord": "daily", "unit": 9, "glossZh": "每日的；日常的", "pos": "adj."}
+{"headWord": "daily routine", "unit": 9, "glossZh": "日常生活", "pos": ""}
+{"headWord": "only", "unit": 9, "glossZh": "只；仅", "pos": "adv."}
+{"headWord": "break", "unit": 9, "glossZh": "休息；间断 / (使)破碎；损坏", "pos": "n. & v."}
+{"headWord": "Finnish", "unit": 9, "glossZh": "芬兰语 / 芬兰的；芬兰人的；芬兰语的", "pos": "n. & adj."}
+{"headWord": "finish", "unit": 9, "glossZh": "结束；完成", "pos": "v."}
+{"headWord": "hockey", "unit": 9, "glossZh": "曲棍球", "pos": "n."}
+{"headWord": "ice hockey", "unit": 9, "glossZh": "冰球运动；冰上曲棍球", "pos": ""}
+{"headWord": "already", "unit": 9, "glossZh": "已经；早已", "pos": "adv."}
+{"headWord": "dark", "unit": 9, "glossZh": "昏暗的；深色的", "pos": "adj."}
+{"headWord": "outside", "unit": 9, "glossZh": "在外面 / 外面的 / 在……外面", "pos": "adv. & adj. & prep."}
+{"headWord": "prepare", "unit": 9, "glossZh": "把……预备好；准备", "pos": "v."}
+{"headWord": "Timo", "unit": 9, "glossZh": "蒂莫", "pos": ""}
+{"headWord": "Halla", "unit": 9, "glossZh": "哈拉", "pos": ""}
+{"headWord": "Helsinki", "unit": 9, "glossZh": "赫尔辛基(芬兰首都)", "pos": ""}
+{"headWord": "Finland", "unit": 9, "glossZh": "芬兰", "pos": ""}
+{"headWord": "home economics", "unit": 9, "glossZh": "家事经济", "pos": ""}
+{"headWord": "celebrate", "unit": 10, "glossZh": "庆祝；庆贺", "pos": "v."}
+{"headWord": "surprise", "unit": 10, "glossZh": "惊奇；惊讶 / 使感到意外", "pos": "n. & v."}
+{"headWord": "something", "unit": 10, "glossZh": "某事；某物", "pos": "pron."}
+{"headWord": "sale", "unit": 10, "glossZh": "出售；销售", "pos": "n."}
+{"headWord": "kilo", "unit": 10, "glossZh": "千克；公斤", "pos": "n."}
+{"headWord": "yogurt", "unit": 10, "glossZh": "酸奶 (=yoghurt)", "pos": "n."}
+{"headWord": "total", "unit": 10, "glossZh": "总数；合计 / 总的；全体的", "pos": "n. & adj."}
+{"headWord": "price", "unit": 10, "glossZh": "价格", "pos": "n."}
+{"headWord": "balloon", "unit": 10, "glossZh": "气球", "pos": "n."}
+{"headWord": "chocolate", "unit": 10, "glossZh": "巧克力", "pos": "n."}
+{"headWord": "pizza", "unit": 10, "glossZh": "比萨饼", "pos": "n."}
+{"headWord": "list", "unit": 10, "glossZh": "列表；列清单 / 名单；清单", "pos": "v. & n."}
+{"headWord": "own", "unit": 10, "glossZh": "自己的；本人的", "pos": "adj. & pron."}
+{"headWord": "example", "unit": 10, "glossZh": "例子；范例", "pos": "n."}
+{"headWord": "for example", "unit": 10, "glossZh": "例如", "pos": ""}
+{"headWord": "language", "unit": 10, "glossZh": "语言", "pos": "n."}
+{"headWord": "international", "unit": 10, "glossZh": "国际的", "pos": "adj."}
+{"headWord": "mark", "unit": 10, "glossZh": "做记号；纪念；打分 / 记号", "pos": "v. & n."}
+{"headWord": "date", "unit": 10, "glossZh": "日期；日子", "pos": "n."}
+{"headWord": "national", "unit": 10, "glossZh": "国家的；民族的", "pos": "adj."}
+{"headWord": "found", "unit": 10, "glossZh": "创建；创立", "pos": "v."}
+{"headWord": "meaningful", "unit": 10, "glossZh": "重要的；重大的", "pos": "adj."}
+{"headWord": "make a wish", "unit": 10, "glossZh": "许愿", "pos": ""}
+{"headWord": "village", "unit": 10, "glossZh": "村庄；村镇", "pos": "n."}
+{"headWord": "grow", "unit": 10, "glossZh": "成长；长大；增长", "pos": "v."}
+{"headWord": "blow", "unit": 10, "glossZh": "吹；刮", "pos": "v."}
+{"headWord": "blow out", "unit": 10, "glossZh": "吹灭", "pos": ""}
+{"headWord": "enjoy", "unit": 10, "glossZh": "享受……的乐趣；喜欢", "pos": "v."}
+{"headWord": "height", "unit": 10, "glossZh": "身高；高度", "pos": "n."}
+{"headWord": "later", "unit": 10, "glossZh": "以后(的)；后来(的)", "pos": "adv. & adj."}
+{"headWord": "next time", "unit": 10, "glossZh": "下次", "pos": ""}
+{"headWord": "whom", "unit": 10, "glossZh": "谁；什么人", "pos": "pron."}
+{"headWord": "William Shakespeare", "unit": 10, "glossZh": "威廉·莎士比亚", "pos": ""}
+{"headWord": "Florence Nightingale", "unit": 10, "glossZh": "弗洛伦斯·南丁格尔", "pos": ""}
+{"headWord": "National Day", "unit": 10, "glossZh": "国庆节", "pos": ""}
+{"headWord": "CPC Founding Day", "unit": 10, "glossZh": "中国共产党建党纪念日", "pos": ""}
+{"headWord": "PLA Day", "unit": 10, "glossZh": "中国人民解放军建军节", "pos": ""}
+{"headWord": "Judy", "unit": 10, "glossZh": "朱迪", "pos": ""}
+{"headWord": "Clark", "unit": 10, "glossZh": "克拉克", "pos": ""}

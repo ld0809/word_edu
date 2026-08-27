@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-08-23T08:26:41Z",
+  "generated_at": "2026-08-26T02:56:36Z",
   "database": "db/pep_senior_high_english.sqlite",
   "textbook_id": null,
-  "status": "pass",
+  "status": "fail",
   "checks": {
     "sqlite_integrity": true,
     "foreign_keys_enabled": true,
@@ -20,20 +20,20 @@
     "official_ipa_clean": true,
     "official_display_order_strict": true,
     "official_display_order_matches_normalized_lemma": true,
-    "edge_tts_audio_complete": true,
+    "edge_tts_audio_complete": false,
     "tatoeba_examples_auditable": true,
     "form_examples_auditable": true
   },
   "counts": {
-    "textbooks": 21,
-    "units": 80,
-    "entries": 4155,
-    "senses": 4493,
-    "forms": 4156,
-    "pronunciations": 4524,
+    "textbooks": 27,
+    "units": 127,
+    "entries": 6353,
+    "senses": 6691,
+    "forms": 6354,
+    "pronunciations": 5446,
     "audio_enrichments": 4179,
-    "rejections": 69,
-    "examples": 3450
+    "rejections": 72,
+    "examples": 4244
   },
   "entries_by_unit": {
     "Welcome Unit": 54,
@@ -44,6 +44,12 @@
     "Unit 1 Class rules": 19,
     "Unit 1 Different Friends": 18,
     "Unit 1 Amazing places": 26,
+    "Starter Unit 1 Hello!": 20,
+    "Unit 1 Animal Friends": 34,
+    "Unit 1 Happy Holiday": 75,
+    "Unit 1 Time to Relax": 59,
+    "Unit 1 Connecting": 50,
+    "Unit 1 Let's Celebrate!": 20,
     "全册单词": 108,
     "Unit 2": 70,
     "Unit 2 Different Families": 20,
@@ -52,6 +58,12 @@
     "Unit 2 Family rules": 21,
     "Unit 2 Feelings": 17,
     "Unit 2 Getting together": 25,
+    "Starter Unit 2 What's This?": 6,
+    "Unit 2 No Rules, No Order": 66,
+    "Unit 2 Home Sweet Home": 62,
+    "Unit 2 Stay Healthy": 91,
+    "Unit 2 Inspiring People": 41,
+    "Unit 2 A Taste of Art": 20,
     "Unit 3": 59,
     "Unit 3 Amazing Animals": 21,
     "Unit 3 Learning better": 20,
@@ -59,6 +71,12 @@
     "Unit 3 Time for school": 10,
     "Unit 3 My Week": 19,
     "Unit 3 Healthy life": 20,
+    "Starter Unit 3 What Colour Is It?": 8,
+    "Unit 3 Keep Fit": 30,
+    "Unit 3 Same or Different?": 70,
+    "Unit 3 Growing Up": 79,
+    "Unit 3 Learning to Learn": 49,
+    "Unit 3 Amazing Science": 20,
     "Unit 4": 75,
     "Unit 4 Plants Around Us": 19,
     "Unit 4 Healthy food": 17,
@@ -66,6 +84,12 @@
     "Unit 4 Going shopping": 19,
     "Unit 4 Healthy Habits": 20,
     "Unit 4 Managing money well": 17,
+    "Unit 1 You and Me": 50,
+    "Unit 4 Eat Well": 27,
+    "Unit 4 Amazing Plants and Animals": 68,
+    "Unit 4 The Wonders of Nature": 83,
+    "Unit 4 Think Before You Act": 39,
+    "Unit 4 Reduce, Reuse, Recycle": 19,
     "Unit 5": 53,
     "Unit 5 The Colourful World": 15,
     "Unit 5 Old toys": 18,
@@ -73,27 +97,49 @@
     "Unit 5 Farms and us": 11,
     "Unit 5 Food and Plants": 21,
     "Unit 5 Exploring space": 29,
+    "Unit 2 We're Family": 42,
+    "Unit 5 Here and Now": 38,
+    "Unit 5 What a Delicious Meal!": 67,
+    "Unit 5 Nature's Temper": 76,
+    "Unit 5 Look into the Past": 39,
+    "Unit 5 Power of Ideas": 19,
     "Unit 6 Useful Numbers": 17,
     "Unit 6 Numbers in life": 16,
     "Unit 6 Changing for the Seasons": 21,
     "Unit 6 On the farm": 17,
     "Unit 6 Nature and Weather": 23,
-    "Unit 6 Energy, nature and us": 28
+    "Unit 6 Energy, nature and us": 28,
+    "Unit 3 My School": 40,
+    "Unit 6 Rain or Shine": 38,
+    "Unit 6 Plan for Yourself": 59,
+    "Unit 6 Crossing Cultures": 71,
+    "Unit 6 Culture and Art": 34,
+    "Unit 4 My Favourite Subject": 36,
+    "Unit 7 A Day to Remember": 39,
+    "Unit 7 When Tomorrow Comes": 67,
+    "Unit 7 A Good Read": 86,
+    "Unit 7 Films and Entertainment": 53,
+    "Unit 8 Once upon a Time": 45,
+    "Unit 8 Let's Communicate!": 69,
+    "Unit 8 Making a Difference": 56,
+    "Unit 8 Reading for Pleasure": 25,
+    "Unit 6 A Day in the Life": 39,
+    "Unit 7 Happy Birthday": 39
   },
   "source_coverage": {
     "entries_with_entry_source": {
-      "count": 4155,
-      "total": 4155,
+      "count": 6353,
+      "total": 6353,
       "percent": 100.0
     },
     "senses_with_source": {
-      "count": 4493,
-      "total": 4493,
+      "count": 6691,
+      "total": 6691,
       "percent": 100.0
     },
     "forms_with_source": {
-      "count": 4156,
-      "total": 4156,
+      "count": 6354,
+      "total": 6354,
       "percent": 100.0
     }
   },
@@ -122,23 +168,28 @@
     "source_present": true,
     "rows": 4155,
     "entries_with_audio": 4155,
-    "expected_entries": 4155,
+    "expected_entries": 6353,
     "missing_files": 0,
     "bad_status": 0,
     "source_ids": [
       "source-edge-tts"
     ],
-    "incomplete_sources": []
+    "incomplete_sources": [
+      {
+        "source_id": "source-edge-tts",
+        "entries_with_audio": 4155
+      }
+    ]
   },
   "tatoeba_examples": {
     "table_present": true,
     "missing_columns": [],
     "source_present": true,
     "source_valid": true,
-    "rows": 3450,
-    "entries": 3450,
-    "total_entries": 4155,
-    "coverage_percent": 83.03,
+    "rows": 4244,
+    "entries": 4244,
+    "total_entries": 6353,
+    "coverage_percent": 66.8,
     "invalid_rows": 0,
     "missing_owner_rows": 0,
     "missing_translation_owner_rows": 0,
@@ -152,8 +203,8 @@
   "form_examples": {
     "table_present": true,
     "missing_columns": [],
-    "rows": 1327,
-    "entries": 929,
+    "rows": 1712,
+    "entries": 1195,
     "invalid_rows": 0,
     "missing_owner_rows": 0,
     "orphan_entry_rows": 0,
@@ -161,7 +212,9 @@
     "duplicate_rows": 0,
     "auditable": true
   },
-  "failures": [],
+  "failures": [
+    "edge TTS audio incomplete: entries=4155/6353, missing_files=0, bad_status=0, incomplete_sources=[{'source_id': 'source-edge-tts', 'entries_with_audio': 4155}]"
+  ],
   "notes": [
     "A passing integrity/coverage check does not turn the internet-collected source into an official textbook source.",
     "The database intentionally contains pending records and a rejected malformed source row.",

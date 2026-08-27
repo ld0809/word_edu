@@ -1,0 +1,314 @@
+{"headWord": "fox", "unit": 1, "glossZh": "狐狸", "pos": "n."}
+{"headWord": "giraffe", "unit": 1, "glossZh": "长颈鹿", "pos": "n."}
+{"headWord": "eagle", "unit": 1, "glossZh": "鹰，雕", "pos": "n."}
+{"headWord": "wolf", "unit": 1, "glossZh": "狼", "pos": "n."}
+{"headWord": "penguin", "unit": 1, "glossZh": "企鹅", "pos": "n."}
+{"headWord": "care", "unit": 1, "glossZh": "照顾；关心", "pos": "n. & v."}
+{"headWord": "sandwich", "unit": 1, "glossZh": "三明治", "pos": "n."}
+{"headWord": "snake", "unit": 1, "glossZh": "蛇", "pos": "n."}
+{"headWord": "scary", "unit": 1, "glossZh": "吓人的；恐怖的", "pos": "adj."}
+{"headWord": "neck", "unit": 1, "glossZh": "脖子", "pos": "n."}
+{"headWord": "guess", "unit": 1, "glossZh": "猜测；估计", "pos": "v."}
+{"headWord": "shark", "unit": 1, "glossZh": "鲨鱼", "pos": "n."}
+{"headWord": "whale", "unit": 1, "glossZh": "鲸", "pos": "n."}
+{"headWord": "huge", "unit": 1, "glossZh": "巨大的；极多的", "pos": "adj."}
+{"headWord": "dangerous", "unit": 1, "glossZh": "危险的；有危害的", "pos": "adj."}
+{"headWord": "save", "unit": 1, "glossZh": "救；储蓄；保存", "pos": "v."}
+{"headWord": "luck", "unit": 1, "glossZh": "幸运；运气", "pos": "n."}
+{"headWord": "Thai", "unit": 1, "glossZh": "泰国的", "pos": "adj."}
+{"headWord": "trunk", "unit": 1, "glossZh": "象鼻", "pos": "n."}
+{"headWord": "pick", "unit": 1, "glossZh": "捡；摘", "pos": "v."}
+{"headWord": "carry", "unit": 1, "glossZh": "拿；提", "pos": "v."}
+{"headWord": "playful", "unit": 1, "glossZh": "爱嬉戏的；爱玩的", "pos": "adj."}
+{"headWord": "swimmer", "unit": 1, "glossZh": "游泳者", "pos": "n."}
+{"headWord": "culture", "unit": 1, "glossZh": "文化；文明", "pos": "n."}
+{"headWord": "however", "unit": 1, "glossZh": "然而；不过", "pos": "adv."}
+{"headWord": "danger", "unit": 1, "glossZh": "危险", "pos": "n."}
+{"headWord": "forest", "unit": 1, "glossZh": "森林", "pos": "n."}
+{"headWord": "kill", "unit": 1, "glossZh": "杀死；弄死", "pos": "v."}
+{"headWord": "ivory", "unit": 1, "glossZh": "象牙", "pos": "n."}
+{"headWord": "friendly", "unit": 1, "glossZh": "友好的", "pos": "adj."}
+{"headWord": "quite", "unit": 1, "glossZh": "相当；完全", "pos": "adv."}
+{"headWord": "fur", "unit": 1, "glossZh": "软毛", "pos": "n."}
+{"headWord": "blind", "unit": 1, "glossZh": "失明的", "pos": "adj."}
+{"headWord": "hearing", "unit": 1, "glossZh": "听力；听觉", "pos": "n."}
+{"headWord": "rule", "unit": 2, "glossZh": "规则；规章", "pos": "n."}
+{"headWord": "order", "unit": 2, "glossZh": "秩序；点菜", "pos": "n. & v."}
+{"headWord": "arrive", "unit": 2, "glossZh": "到达", "pos": "v."}
+{"headWord": "hallway", "unit": 2, "glossZh": "走廊；过道", "pos": "n."}
+{"headWord": "hall", "unit": 2, "glossZh": "大厅；礼堂", "pos": "n."}
+{"headWord": "listen", "unit": 2, "glossZh": "听；倾听", "pos": "v."}
+{"headWord": "fight", "unit": 2, "glossZh": "打架；战斗", "pos": "v. & n."}
+{"headWord": "sorry", "unit": 2, "glossZh": "抱歉的；难过的", "pos": "adj."}
+{"headWord": "outside", "unit": 2, "glossZh": "在外面；外面的", "pos": "adv. & adj."}
+{"headWord": "wear", "unit": 2, "glossZh": "穿；戴", "pos": "v."}
+{"headWord": "important", "unit": 2, "glossZh": "重要的", "pos": "adj."}
+{"headWord": "bring", "unit": 2, "glossZh": "带来；取来", "pos": "v."}
+{"headWord": "uniform", "unit": 2, "glossZh": "校服；制服", "pos": "n."}
+{"headWord": "quiet", "unit": 2, "glossZh": "安静的", "pos": "adj."}
+{"headWord": "practice", "unit": 2, "glossZh": "练习", "pos": "n. & v."}
+{"headWord": "dish", "unit": 2, "glossZh": "碟；盘", "pos": "n."}
+{"headWord": "before", "unit": 2, "glossZh": "在……以前；以前", "pos": "prep. & adv."}
+{"headWord": "dirty", "unit": 2, "glossZh": "脏的", "pos": "adj."}
+{"headWord": "kitchen", "unit": 2, "glossZh": "厨房", "pos": "n."}
+{"headWord": "noisy", "unit": 2, "glossZh": "吵闹的", "pos": "adj."}
+{"headWord": "relax", "unit": 2, "glossZh": "放松；休息", "pos": "v."}
+{"headWord": "read", "unit": 2, "glossZh": "阅读", "pos": "v."}
+{"headWord": "terrible", "unit": 2, "glossZh": "糟糕的；可怕的", "pos": "adj."}
+{"headWord": "feel", "unit": 2, "glossZh": "感受；觉得", "pos": "v."}
+{"headWord": "strict", "unit": 2, "glossZh": "严格的；严厉的", "pos": "adj."}
+{"headWord": "remember", "unit": 2, "glossZh": "记住；记起", "pos": "v."}
+{"headWord": "follow", "unit": 2, "glossZh": "遵循；跟随", "pos": "v."}
+{"headWord": "lucky", "unit": 2, "glossZh": "幸运的", "pos": "adj."}
+{"headWord": "keep", "unit": 2, "glossZh": "保持；保留", "pos": "v."}
+{"headWord": "hair", "unit": 2, "glossZh": "头发", "pos": "n."}
+{"headWord": "learn", "unit": 2, "glossZh": "学习；学会", "pos": "v."}
+{"headWord": "treat", "unit": 2, "glossZh": "对待；治疗；款待", "pos": "v. & n."}
+{"headWord": "polite", "unit": 2, "glossZh": "有礼貌的", "pos": "adj."}
+{"headWord": "respect", "unit": 2, "glossZh": "尊敬", "pos": "n. & v."}
+{"headWord": "if", "unit": 2, "glossZh": "如果", "pos": "conj."}
+{"headWord": "jacket", "unit": 2, "glossZh": "夹克衫", "pos": "n."}
+{"headWord": "everything", "unit": 2, "glossZh": "每件事，一切", "pos": "pron."}
+{"headWord": "lend", "unit": 2, "glossZh": "借给；借", "pos": "v."}
+{"headWord": "wait", "unit": 2, "glossZh": "等待", "pos": "v."}
+{"headWord": "sweet", "unit": 2, "glossZh": "糖果；甜的", "pos": "n. & adj."}
+{"headWord": "snack", "unit": 2, "glossZh": "小吃，甜点", "pos": "n."}
+{"headWord": "mobile", "unit": 2, "glossZh": "可移动的", "pos": "adj."}
+{"headWord": "queue", "unit": 2, "glossZh": "队", "pos": "n."}
+{"headWord": "weekday", "unit": 2, "glossZh": "工作日", "pos": "n."}
+{"headWord": "feed", "unit": 2, "glossZh": "喂养；饲养", "pos": "v."}
+{"headWord": "focus", "unit": 2, "glossZh": "集中，聚焦", "pos": "v. & n."}
+{"headWord": "leave", "unit": 2, "glossZh": "离开；留下", "pos": "v."}
+{"headWord": "absent", "unit": 2, "glossZh": "缺席的；不在的", "pos": "adj."}
+{"headWord": "belt", "unit": 2, "glossZh": "安全带", "pos": "n."}
+{"headWord": "noise", "unit": 2, "glossZh": "声音；噪声", "pos": "n."}
+{"headWord": "person", "unit": 2, "glossZh": "人，个人", "pos": "n."}
+{"headWord": "unhappy", "unit": 2, "glossZh": "不快乐的", "pos": "adj."}
+{"headWord": "either", "unit": 2, "glossZh": "也", "pos": "adv."}
+{"headWord": "build", "unit": 2, "glossZh": "创建；建造", "pos": "v."}
+{"headWord": "practise", "unit": 2, "glossZh": "练习", "pos": "v."}
+{"headWord": "spirit", "unit": 2, "glossZh": "精神；情绪", "pos": "n."}
+{"headWord": "hang", "unit": 2, "glossZh": "悬挂", "pos": "v."}
+{"headWord": "advice", "unit": 2, "glossZh": "建议；意见", "pos": "n."}
+{"headWord": "awful", "unit": 2, "glossZh": "糟糕的", "pos": "adj."}
+{"headWord": "understand", "unit": 2, "glossZh": "理解；领会", "pos": "v."}
+{"headWord": "become", "unit": 2, "glossZh": "变成", "pos": "v."}
+{"headWord": "untidy", "unit": 2, "glossZh": "不整洁的", "pos": "adj."}
+{"headWord": "turn off", "unit": 2, "glossZh": "关掉(水、电或煤气)", "pos": "短语"}
+{"headWord": "jump the queue", "unit": 2, "glossZh": "插队", "pos": "短语"}
+{"headWord": "hang out", "unit": 2, "glossZh": "闲逛；常去某处", "pos": "短语"}
+{"headWord": "focus on", "unit": 2, "glossZh": "集中(注意力、精力等)于", "pos": "短语"}
+{"headWord": "fit", "unit": 3, "glossZh": "健康的；健壮的", "pos": "adj."}
+{"headWord": "unhealthy", "unit": 3, "glossZh": "不健康的", "pos": "adj."}
+{"headWord": "exercise", "unit": 3, "glossZh": "锻炼；练习", "pos": "n. & v."}
+{"headWord": "sport", "unit": 3, "glossZh": "体育运动", "pos": "n."}
+{"headWord": "should", "unit": 3, "glossZh": "应该", "pos": "modal v."}
+{"headWord": "try", "unit": 3, "glossZh": "尝试；努力", "pos": "v. & n."}
+{"headWord": "need", "unit": 3, "glossZh": "需要", "pos": "v."}
+{"headWord": "habit", "unit": 3, "glossZh": "习惯", "pos": "n."}
+{"headWord": "lifestyle", "unit": 3, "glossZh": "生活方式", "pos": "n."}
+{"headWord": "enough", "unit": 3, "glossZh": "足够的", "pos": "adj. & adv."}
+{"headWord": "strong", "unit": 3, "glossZh": "强壮的", "pos": "adj."}
+{"headWord": "weak", "unit": 3, "glossZh": "虚弱的", "pos": "adj."}
+{"headWord": "team", "unit": 3, "glossZh": "队，团队", "pos": "n."}
+{"headWord": "goal", "unit": 3, "glossZh": "目标；球门", "pos": "n."}
+{"headWord": "hardly", "unit": 3, "glossZh": "几乎不", "pos": "adv."}
+{"headWord": "glove", "unit": 3, "glossZh": "手套", "pos": "n."}
+{"headWord": "once", "unit": 3, "glossZh": "一次；曾经", "pos": "adv."}
+{"headWord": "mine", "unit": 3, "glossZh": "我的", "pos": "pron."}
+{"headWord": "hers", "unit": 3, "glossZh": "她的", "pos": "pron."}
+{"headWord": "yours", "unit": 3, "glossZh": "你的；你们的", "pos": "pron."}
+{"headWord": "excuse", "unit": 3, "glossZh": "原谅；借口", "pos": "v. & n."}
+{"headWord": "interested", "unit": 3, "glossZh": "感兴趣的", "pos": "adj."}
+{"headWord": "belong", "unit": 3, "glossZh": "属于", "pos": "v."}
+{"headWord": "double", "unit": 3, "glossZh": "双打；两倍的", "pos": "n. & adj."}
+{"headWord": "succeed", "unit": 3, "glossZh": "成功", "pos": "v."}
+{"headWord": "energy", "unit": 3, "glossZh": "精力；能量", "pos": "n."}
+{"headWord": "perfect", "unit": 3, "glossZh": "完美的", "pos": "adj."}
+{"headWord": "cool", "unit": 3, "glossZh": "酷的；凉爽的", "pos": "adj."}
+{"headWord": "baseball", "unit": 3, "glossZh": "棒球", "pos": "n."}
+{"headWord": "rope", "unit": 3, "glossZh": "绳", "pos": "n."}
+{"headWord": "breakfast", "unit": 4, "glossZh": "早餐", "pos": "n."}
+{"headWord": "lunch", "unit": 4, "glossZh": "午餐", "pos": "n."}
+{"headWord": "dinner", "unit": 4, "glossZh": "晚餐；正餐", "pos": "n."}
+{"headWord": "meal", "unit": 4, "glossZh": "一餐；一顿饭", "pos": "n."}
+{"headWord": "noodle", "unit": 4, "glossZh": "面条", "pos": "n."}
+{"headWord": "dumpling", "unit": 4, "glossZh": "饺子", "pos": "n."}
+{"headWord": "soup", "unit": 4, "glossZh": "汤", "pos": "n."}
+{"headWord": "salad", "unit": 4, "glossZh": "沙拉", "pos": "n."}
+{"headWord": "drink", "unit": 4, "glossZh": "饮料；喝", "pos": "n. & v."}
+{"headWord": "tea", "unit": 4, "glossZh": "茶", "pos": "n."}
+{"headWord": "salt", "unit": 4, "glossZh": "盐", "pos": "n."}
+{"headWord": "sugar", "unit": 4, "glossZh": "糖", "pos": "n."}
+{"headWord": "cook", "unit": 4, "glossZh": "烹饪；厨师", "pos": "v. & n."}
+{"headWord": "delicious", "unit": 4, "glossZh": "美味的", "pos": "adj."}
+{"headWord": "fresh", "unit": 4, "glossZh": "新鲜的", "pos": "adj."}
+{"headWord": "hungry", "unit": 4, "glossZh": "饥饿的", "pos": "adj."}
+{"headWord": "thirsty", "unit": 4, "glossZh": "口渴的", "pos": "adj."}
+{"headWord": "full", "unit": 4, "glossZh": "饱的", "pos": "adj."}
+{"headWord": "favorite", "unit": 4, "glossZh": "最喜爱的", "pos": "adj."}
+{"headWord": "different", "unit": 4, "glossZh": "不同的", "pos": "adj."}
+{"headWord": "kind", "unit": 4, "glossZh": "种类", "pos": "n."}
+{"headWord": "menu", "unit": 4, "glossZh": "菜单", "pos": "n."}
+{"headWord": "restaurant", "unit": 4, "glossZh": "餐馆", "pos": "n."}
+{"headWord": "onion", "unit": 4, "glossZh": "洋葱", "pos": "n."}
+{"headWord": "pork", "unit": 4, "glossZh": "猪肉", "pos": "n."}
+{"headWord": "street", "unit": 4, "glossZh": "大街；街道", "pos": "n."}
+{"headWord": "leaf", "unit": 4, "glossZh": "叶", "pos": "n."}
+{"headWord": "ride", "unit": 5, "glossZh": "骑；旅程", "pos": "v. & n."}
+{"headWord": "moment", "unit": 5, "glossZh": "某个时刻；片刻；瞬间", "pos": "n."}
+{"headWord": "dragon", "unit": 5, "glossZh": "龙", "pos": "n."}
+{"headWord": "festival", "unit": 5, "glossZh": "节日", "pos": "n."}
+{"headWord": "hold", "unit": 5, "glossZh": "拿着；抓住", "pos": "v."}
+{"headWord": "voice", "unit": 5, "glossZh": "嗓音；声音", "pos": "n."}
+{"headWord": "race", "unit": 5, "glossZh": "比赛；竞赛", "pos": "n."}
+{"headWord": "somebody", "unit": 5, "glossZh": "某人；有人", "pos": "pron."}
+{"headWord": "could", "unit": 5, "glossZh": "能；可以", "pos": "modal v."}
+{"headWord": "message", "unit": 5, "glossZh": "消息；信息", "pos": "n."}
+{"headWord": "kick", "unit": 5, "glossZh": "踢；踹", "pos": "v."}
+{"headWord": "online", "unit": 5, "glossZh": "在线的", "pos": "adj."}
+{"headWord": "exam", "unit": 5, "glossZh": "考试", "pos": "n."}
+{"headWord": "hope", "unit": 5, "glossZh": "希望", "pos": "v. & n."}
+{"headWord": "forward", "unit": 5, "glossZh": "向前", "pos": "adv."}
+{"headWord": "skate", "unit": 5, "glossZh": "滑冰", "pos": "v."}
+{"headWord": "happen", "unit": 5, "glossZh": "发生", "pos": "v."}
+{"headWord": "zone", "unit": 5, "glossZh": "区；地带", "pos": "n."}
+{"headWord": "rush", "unit": 5, "glossZh": "冲；匆忙", "pos": "v. & n."}
+{"headWord": "shine", "unit": 5, "glossZh": "照耀", "pos": "v."}
+{"headWord": "brightly", "unit": 5, "glossZh": "明亮地", "pos": "adv."}
+{"headWord": "colourful", "unit": 5, "glossZh": "色彩鲜艳的", "pos": "adj."}
+{"headWord": "slowly", "unit": 5, "glossZh": "缓慢地", "pos": "adv."}
+{"headWord": "such", "unit": 5, "glossZh": "这样的；例如", "pos": "adj. & prep."}
+{"headWord": "painting", "unit": 5, "glossZh": "绘画作品；绘画", "pos": "n."}
+{"headWord": "market", "unit": 5, "glossZh": "市场", "pos": "n."}
+{"headWord": "side", "unit": 5, "glossZh": "边；侧", "pos": "n."}
+{"headWord": "subway", "unit": 5, "glossZh": "地铁", "pos": "n."}
+{"headWord": "bright", "unit": 5, "glossZh": "鲜艳的；明亮的", "pos": "adj."}
+{"headWord": "drop", "unit": 5, "glossZh": "落下；掉下", "pos": "v."}
+{"headWord": "passenger", "unit": 5, "glossZh": "乘客", "pos": "n."}
+{"headWord": "central", "unit": 5, "glossZh": "中心的；中央的", "pos": "adj."}
+{"headWord": "tour", "unit": 5, "glossZh": "旅行；旅游", "pos": "n. & v."}
+{"headWord": "sunshine", "unit": 5, "glossZh": "阳光", "pos": "n."}
+{"headWord": "drive", "unit": 5, "glossZh": "开车；驾驶", "pos": "v."}
+{"headWord": "affect", "unit": 6, "glossZh": "影响", "pos": "v."}
+{"headWord": "dry", "unit": 6, "glossZh": "干的；干旱的", "pos": "adj."}
+{"headWord": "lightning", "unit": 6, "glossZh": "闪电", "pos": "n."}
+{"headWord": "stormy", "unit": 6, "glossZh": "有暴风雨的", "pos": "adj."}
+{"headWord": "north", "unit": 6, "glossZh": "北部；北；北方", "pos": "n."}
+{"headWord": "west", "unit": 6, "glossZh": "西部；西；西方", "pos": "n."}
+{"headWord": "south", "unit": 6, "glossZh": "南部；南；南方", "pos": "n."}
+{"headWord": "east", "unit": 6, "glossZh": "东部；东；东方", "pos": "n."}
+{"headWord": "temperature", "unit": 6, "glossZh": "温度", "pos": "n."}
+{"headWord": "snowman", "unit": 6, "glossZh": "雪人", "pos": "n."}
+{"headWord": "heavily", "unit": 6, "glossZh": "大量地；沉重地", "pos": "adv."}
+{"headWord": "snowy", "unit": 6, "glossZh": "下雪的；雪白的", "pos": "adj."}
+{"headWord": "high", "unit": 6, "glossZh": "高", "pos": "adv. & adj."}
+{"headWord": "freezing", "unit": 6, "glossZh": "极冷的；冰冻的", "pos": "adj."}
+{"headWord": "tourist", "unit": 6, "glossZh": "旅行者；观光客", "pos": "n."}
+{"headWord": "cloud", "unit": 6, "glossZh": "云；云彩", "pos": "n."}
+{"headWord": "magical", "unit": 6, "glossZh": "魔法的；神奇的", "pos": "adj."}
+{"headWord": "rock", "unit": 6, "glossZh": "岩石", "pos": "n."}
+{"headWord": "rest", "unit": 6, "glossZh": "休息；剩余部分", "pos": "n."}
+{"headWord": "area", "unit": 6, "glossZh": "场地；地区", "pos": "n."}
+{"headWord": "although", "unit": 6, "glossZh": "虽然；尽管", "pos": "conj."}
+{"headWord": "experience", "unit": 6, "glossZh": "经历；经验", "pos": "n. & v."}
+{"headWord": "through", "unit": 6, "glossZh": "穿过；凭借", "pos": "prep."}
+{"headWord": "glad", "unit": 6, "glossZh": "高兴的", "pos": "adj."}
+{"headWord": "grey", "unit": 6, "glossZh": "灰色的", "pos": "adj."}
+{"headWord": "fog", "unit": 6, "glossZh": "雾", "pos": "n."}
+{"headWord": "ground", "unit": 6, "glossZh": "地面", "pos": "n."}
+{"headWord": "wet", "unit": 6, "glossZh": "湿的", "pos": "adj."}
+{"headWord": "tiring", "unit": 6, "glossZh": "令人疲倦的", "pos": "adj."}
+{"headWord": "seem", "unit": 6, "glossZh": "似乎", "pos": "v."}
+{"headWord": "sunlight", "unit": 6, "glossZh": "阳光", "pos": "n."}
+{"headWord": "thought", "unit": 6, "glossZh": "想法", "pos": "n."}
+{"headWord": "mountain", "unit": 6, "glossZh": "山", "pos": "n."}
+{"headWord": "end", "unit": 6, "glossZh": "末尾", "pos": "n."}
+{"headWord": "storm", "unit": 6, "glossZh": "暴风雨", "pos": "n."}
+{"headWord": "pour", "unit": 6, "glossZh": "倾倒", "pos": "v."}
+{"headWord": "wind", "unit": 6, "glossZh": "风", "pos": "n."}
+{"headWord": "shout", "unit": 6, "glossZh": "喊叫", "pos": "v. & n."}
+{"headWord": "process", "unit": 7, "glossZh": "过程", "pos": "n."}
+{"headWord": "germ", "unit": 7, "glossZh": "微生物；细菌", "pos": "n."}
+{"headWord": "create", "unit": 7, "glossZh": "创造", "pos": "v."}
+{"headWord": "road", "unit": 7, "glossZh": "道路", "pos": "n."}
+{"headWord": "trip", "unit": 7, "glossZh": "旅行", "pos": "n."}
+{"headWord": "exhibition", "unit": 7, "glossZh": "展览", "pos": "n."}
+{"headWord": "wastewater", "unit": 7, "glossZh": "废水", "pos": "n."}
+{"headWord": "factory", "unit": 7, "glossZh": "工厂", "pos": "n."}
+{"headWord": "machine", "unit": 7, "glossZh": "机器", "pos": "n."}
+{"headWord": "theatre", "unit": 7, "glossZh": "戏院；剧场", "pos": "n."}
+{"headWord": "step", "unit": 7, "glossZh": "步骤；脚步", "pos": "n."}
+{"headWord": "remove", "unit": 7, "glossZh": "移开；拿走", "pos": "v."}
+{"headWord": "realize", "unit": 7, "glossZh": "认识到；实现", "pos": "v."}
+{"headWord": "inside", "unit": 7, "glossZh": "在……里面", "pos": "prep."}
+{"headWord": "plant", "unit": 7, "glossZh": "工厂；植物", "pos": "n."}
+{"headWord": "direction", "unit": 7, "glossZh": "方向", "pos": "n."}
+{"headWord": "along", "unit": 7, "glossZh": "沿着；顺着", "pos": "prep."}
+{"headWord": "piece", "unit": 7, "glossZh": "片；块", "pos": "n."}
+{"headWord": "museum", "unit": 7, "glossZh": "博物馆", "pos": "n."}
+{"headWord": "waste", "unit": 7, "glossZh": "废弃物；浪费", "pos": "n. & v."}
+{"headWord": "into", "unit": 7, "glossZh": "到……里面；进入", "pos": "prep."}
+{"headWord": "actor", "unit": 7, "glossZh": "演员", "pos": "n."}
+{"headWord": "gun", "unit": 7, "glossZh": "枪", "pos": "n."}
+{"headWord": "branch", "unit": 7, "glossZh": "树枝", "pos": "n."}
+{"headWord": "cucumber", "unit": 7, "glossZh": "黄瓜", "pos": "n."}
+{"headWord": "fill", "unit": 7, "glossZh": "装满；盛满", "pos": "v."}
+{"headWord": "grain", "unit": 7, "glossZh": "谷物；谷粒", "pos": "n."}
+{"headWord": "explore", "unit": 7, "glossZh": "探索", "pos": "v."}
+{"headWord": "basket", "unit": 7, "glossZh": "篮子；筐", "pos": "n."}
+{"headWord": "diary", "unit": 7, "glossZh": "日记；日记本", "pos": "n."}
+{"headWord": "record", "unit": 7, "glossZh": "记录", "pos": "v. & n."}
+{"headWord": "entry", "unit": 7, "glossZh": "(日记的)一则；入口", "pos": "n."}
+{"headWord": "straight", "unit": 7, "glossZh": "直接；笔直地", "pos": "adv. & adj."}
+{"headWord": "skill", "unit": 7, "glossZh": "技能", "pos": "n."}
+{"headWord": "finally", "unit": 7, "glossZh": "终于", "pos": "adv."}
+{"headWord": "teach", "unit": 7, "glossZh": "教", "pos": "v."}
+{"headWord": "agree", "unit": 7, "glossZh": "赞成；同意", "pos": "v."}
+{"headWord": "tent", "unit": 7, "glossZh": "帐篷", "pos": "n."}
+{"headWord": "certainly", "unit": 7, "glossZh": "肯定地", "pos": "adv."}
+{"headWord": "upon", "unit": 8, "glossZh": "在……上", "pos": "prep."}
+{"headWord": "bite", "unit": 8, "glossZh": "咬；咬伤", "pos": "v."}
+{"headWord": "net", "unit": 8, "glossZh": "网；网状物", "pos": "n."}
+{"headWord": "hunter", "unit": 8, "glossZh": "猎人；搜寻者", "pos": "n."}
+{"headWord": "promise", "unit": 8, "glossZh": "承诺；保证", "pos": "v. & n."}
+{"headWord": "war", "unit": 8, "glossZh": "战争", "pos": "n."}
+{"headWord": "neighbour", "unit": 8, "glossZh": "邻居", "pos": "n."}
+{"headWord": "wise", "unit": 8, "glossZh": "明智的；高明的", "pos": "adj."}
+{"headWord": "emperor", "unit": 8, "glossZh": "皇帝", "pos": "n."}
+{"headWord": "lie", "unit": 8, "glossZh": "撒谎；谎言", "pos": "v. & n."}
+{"headWord": "pretend", "unit": 8, "glossZh": "伪装；假装", "pos": "v."}
+{"headWord": "official", "unit": 8, "glossZh": "官员；高级职员", "pos": "n."}
+{"headWord": "silly", "unit": 8, "glossZh": "愚蠢的；傻的", "pos": "adj."}
+{"headWord": "decide", "unit": 8, "glossZh": "决定", "pos": "v."}
+{"headWord": "praise", "unit": 8, "glossZh": "赞美；表扬", "pos": "v. & n."}
+{"headWord": "afraid", "unit": 8, "glossZh": "害怕的；担心的", "pos": "adj."}
+{"headWord": "suddenly", "unit": 8, "glossZh": "突然地；出乎意料地", "pos": "adv."}
+{"headWord": "truth", "unit": 8, "glossZh": "真相；事实", "pos": "n."}
+{"headWord": "true", "unit": 8, "glossZh": "符合事实的；真正的", "pos": "adj."}
+{"headWord": "hate", "unit": 8, "glossZh": "不喜欢；厌恶；讨厌", "pos": "v."}
+{"headWord": "king", "unit": 8, "glossZh": "君主；国王", "pos": "n."}
+{"headWord": "artist", "unit": 8, "glossZh": "美术家；艺术家", "pos": "n."}
+{"headWord": "quickly", "unit": 8, "glossZh": "快速地；很快", "pos": "adv."}
+{"headWord": "smile", "unit": 8, "glossZh": "微笑", "pos": "v. & n."}
+{"headWord": "ugly", "unit": 8, "glossZh": "丑陋的；难看的", "pos": "adj."}
+{"headWord": "duckling", "unit": 8, "glossZh": "小鸭子", "pos": "n."}
+{"headWord": "real", "unit": 8, "glossZh": "真的；真正的", "pos": "adj."}
+{"headWord": "search", "unit": 8, "glossZh": "搜寻；寻找", "pos": "v. & n."}
+{"headWord": "hopefully", "unit": 8, "glossZh": "有希望地", "pos": "adv."}
+{"headWord": "purr", "unit": 8, "glossZh": "(猫愉快时)发出呜呜声", "pos": "v."}
+{"headWord": "lay", "unit": 8, "glossZh": "下(蛋)；放置；搁", "pos": "v."}
+{"headWord": "swan", "unit": 8, "glossZh": "天鹅", "pos": "n."}
+{"headWord": "feather", "unit": 8, "glossZh": "羽毛", "pos": "n."}
+{"headWord": "size", "unit": 8, "glossZh": "大小；尺码", "pos": "n."}
+{"headWord": "dislike", "unit": 8, "glossZh": "不喜欢；厌恶", "pos": "v. & n."}
+{"headWord": "fisherman", "unit": 8, "glossZh": "渔夫", "pos": "n."}
+{"headWord": "fishing", "unit": 8, "glossZh": "钓鱼；捕鱼", "pos": "n."}
+{"headWord": "genie", "unit": 8, "glossZh": "妖怪；鬼", "pos": "n."}
+{"headWord": "die", "unit": 8, "glossZh": "死亡；消失", "pos": "v."}
+{"headWord": "someone", "unit": 8, "glossZh": "某人；有人", "pos": "pron."}
+{"headWord": "set", "unit": 8, "glossZh": "使处于某种状况；使开始", "pos": "v."}
+{"headWord": "rich", "unit": 8, "glossZh": "富有的；富含……的", "pos": "adj."}
+{"headWord": "powerful", "unit": 8, "glossZh": "强大的；有影响力的", "pos": "adj."}
+{"headWord": "anyone", "unit": 8, "glossZh": "任何人；某个人", "pos": "pron."}
+{"headWord": "himself", "unit": 8, "glossZh": "他自己", "pos": "pron."}

@@ -1,0 +1,98 @@
+{"headWord": "eve", "unit": 1, "glossZh": "前夕；前夜", "pos": "n."}
+{"headWord": "tomb", "unit": 1, "glossZh": "坟墓；墓穴", "pos": "n."}
+{"headWord": "sweep", "unit": 1, "glossZh": "扫；打扫", "pos": "v."}
+{"headWord": "ancestor", "unit": 1, "glossZh": "祖先；祖宗", "pos": "n."}
+{"headWord": "feast", "unit": 1, "glossZh": "盛宴；节日聚餐", "pos": "n."}
+{"headWord": "harvest", "unit": 1, "glossZh": "丰收；收割", "pos": "n. & v."}
+{"headWord": "decorate", "unit": 1, "glossZh": "装饰；装点", "pos": "v."}
+{"headWord": "decoration", "unit": 1, "glossZh": "装饰品；装饰", "pos": "n."}
+{"headWord": "flame", "unit": 1, "glossZh": "火焰；火苗", "pos": "n."}
+{"headWord": "ceremony", "unit": 1, "glossZh": "仪式；典礼", "pos": "n."}
+{"headWord": "tradition", "unit": 1, "glossZh": "传统；惯例", "pos": "n."}
+{"headWord": "traditional", "unit": 1, "glossZh": "传统的", "pos": "adj."}
+{"headWord": "gather", "unit": 1, "glossZh": "聚集；相聚", "pos": "v."}
+{"headWord": "reunion", "unit": 1, "glossZh": "团聚；重逢", "pos": "n."}
+{"headWord": "bless", "unit": 1, "glossZh": "祝福；保佑", "pos": "v."}
+{"headWord": "blessing", "unit": 1, "glossZh": "祝福；福气", "pos": "n."}
+{"headWord": "lunar", "unit": 1, "glossZh": "农历的；月亮的", "pos": "adj."}
+{"headWord": "solar", "unit": 1, "glossZh": "阳历的；太阳的", "pos": "adj."}
+{"headWord": "custom", "unit": 1, "glossZh": "习俗；风俗", "pos": "n."}
+{"headWord": "occasion", "unit": 1, "glossZh": "时刻；节庆场合", "pos": "n."}
+{"headWord": "art", "unit": 2, "glossZh": "艺术；美术", "pos": "n."}
+{"headWord": "artistic", "unit": 2, "glossZh": "艺术的；有艺术天赋的", "pos": "adj."}
+{"headWord": "paint", "unit": 2, "glossZh": "绘画；涂色；颜料", "pos": "v. & n."}
+{"headWord": "painting", "unit": 2, "glossZh": "绘画；画作", "pos": "n."}
+{"headWord": "painter", "unit": 2, "glossZh": "画家；油漆工", "pos": "n."}
+{"headWord": "sculpture", "unit": 2, "glossZh": "雕塑；雕刻品", "pos": "n."}
+{"headWord": "sculpt", "unit": 2, "glossZh": "雕刻", "pos": "v."}
+{"headWord": "craft", "unit": 2, "glossZh": "手艺；工艺", "pos": "n."}
+{"headWord": "creative", "unit": 2, "glossZh": "有创造力的", "pos": "adj."}
+{"headWord": "creativity", "unit": 2, "glossZh": "创造力；创意", "pos": "n."}
+{"headWord": "classic", "unit": 2, "glossZh": "经典的；古典的；经典作品", "pos": "adj. & n."}
+{"headWord": "elegant", "unit": 2, "glossZh": "优雅的；精美的", "pos": "adj."}
+{"headWord": "vivid", "unit": 2, "glossZh": "生动的；鲜艳的", "pos": "adj."}
+{"headWord": "unique", "unit": 2, "glossZh": "独特的；独一无二的", "pos": "adj."}
+{"headWord": "style", "unit": 2, "glossZh": "风格；样式", "pos": "n."}
+{"headWord": "master", "unit": 2, "glossZh": "大师；能手；精通", "pos": "n. & v."}
+{"headWord": "appreciate", "unit": 2, "glossZh": "欣赏；感激", "pos": "v."}
+{"headWord": "appreciation", "unit": 2, "glossZh": "欣赏；鉴赏", "pos": "n."}
+{"headWord": "exhibit", "unit": 2, "glossZh": "展览；展示；展品", "pos": "v. & n."}
+{"headWord": "exhibition", "unit": 2, "glossZh": "展览会；展览", "pos": "n."}
+{"headWord": "science", "unit": 3, "glossZh": "科学", "pos": "n."}
+{"headWord": "scientific", "unit": 3, "glossZh": "科学的", "pos": "adj."}
+{"headWord": "scientist", "unit": 3, "glossZh": "科学家", "pos": "n."}
+{"headWord": "invent", "unit": 3, "glossZh": "发明；创造", "pos": "v."}
+{"headWord": "invention", "unit": 3, "glossZh": "发明物；发明", "pos": "n."}
+{"headWord": "inventor", "unit": 3, "glossZh": "发明家", "pos": "n."}
+{"headWord": "explore", "unit": 3, "glossZh": "探索；探究", "pos": "v."}
+{"headWord": "exploration", "unit": 3, "glossZh": "探索；勘测", "pos": "n."}
+{"headWord": "discover", "unit": 3, "glossZh": "发现；发觉", "pos": "v."}
+{"headWord": "discovery", "unit": 3, "glossZh": "发现；新发现", "pos": "n."}
+{"headWord": "advance", "unit": 3, "glossZh": "进步；推进", "pos": "v. & n."}
+{"headWord": "advanced", "unit": 3, "glossZh": "先进的；高级的", "pos": "adj."}
+{"headWord": "technology", "unit": 3, "glossZh": "科技；技术", "pos": "n."}
+{"headWord": "technological", "unit": 3, "glossZh": "科技的", "pos": "adj."}
+{"headWord": "smart", "unit": 3, "glossZh": "智能的；聪明的", "pos": "adj."}
+{"headWord": "intelligent", "unit": 3, "glossZh": "智慧的；智能的", "pos": "adj."}
+{"headWord": "experiment", "unit": 3, "glossZh": "实验；做实验", "pos": "n. & v."}
+{"headWord": "research", "unit": 3, "glossZh": "研究；调研", "pos": "n. & v."}
+{"headWord": "theory", "unit": 3, "glossZh": "理论；学说", "pos": "n."}
+{"headWord": "breakthrough", "unit": 3, "glossZh": "突破；重大进展", "pos": "n."}
+{"headWord": "reduce", "unit": 4, "glossZh": "减少；降低", "pos": "v."}
+{"headWord": "reuse", "unit": 4, "glossZh": "重复使用；再利用", "pos": "v."}
+{"headWord": "recycle", "unit": 4, "glossZh": "回收利用；循环使用", "pos": "v."}
+{"headWord": "recyclable", "unit": 4, "glossZh": "可回收的", "pos": "adj."}
+{"headWord": "waste", "unit": 4, "glossZh": "浪费；废弃物", "pos": "v. & n."}
+{"headWord": "wasteful", "unit": 4, "glossZh": "浪费的", "pos": "adj."}
+{"headWord": "pollute", "unit": 4, "glossZh": "污染", "pos": "v."}
+{"headWord": "pollution", "unit": 4, "glossZh": "污染；污染物", "pos": "n."}
+{"headWord": "protect", "unit": 4, "glossZh": "保护", "pos": "v."}
+{"headWord": "protection", "unit": 4, "glossZh": "保护；防护", "pos": "n."}
+{"headWord": "environment", "unit": 4, "glossZh": "环境", "pos": "n."}
+{"headWord": "environmental", "unit": 4, "glossZh": "环境的", "pos": "adj."}
+{"headWord": "resource", "unit": 4, "glossZh": "资源；物力", "pos": "n."}
+{"headWord": "conserve", "unit": 4, "glossZh": "节约；保护", "pos": "v."}
+{"headWord": "conservation", "unit": 4, "glossZh": "节约；保育", "pos": "n."}
+{"headWord": "sustainable", "unit": 4, "glossZh": "可持续的", "pos": "adj."}
+{"headWord": "eco-friendly", "unit": 4, "glossZh": "环保的", "pos": "adj."}
+{"headWord": "plastic", "unit": 4, "glossZh": "塑料；塑料的", "pos": "n. & adj."}
+{"headWord": "litter", "unit": 4, "glossZh": "垃圾；乱扔", "pos": "n. & v."}
+{"headWord": "idea", "unit": 5, "glossZh": "想法；观点；思想", "pos": "n."}
+{"headWord": "thoughtful", "unit": 5, "glossZh": "深思熟虑的；体贴的", "pos": "adj."}
+{"headWord": "thinker", "unit": 5, "glossZh": "思想家；思考者", "pos": "n."}
+{"headWord": "wisdom", "unit": 5, "glossZh": "智慧；才智", "pos": "n."}
+{"headWord": "wise", "unit": 5, "glossZh": "明智的；智慧的", "pos": "adj."}
+{"headWord": "inspire", "unit": 5, "glossZh": "启发；鼓舞", "pos": "v."}
+{"headWord": "inspiration", "unit": 5, "glossZh": "灵感；鼓舞人心的人/事", "pos": "n."}
+{"headWord": "create", "unit": 5, "glossZh": "创造；创作", "pos": "v."}
+{"headWord": "innovation", "unit": 5, "glossZh": "创新；革新", "pos": "n."}
+{"headWord": "opinion", "unit": 5, "glossZh": "观点；看法", "pos": "n."}
+{"headWord": "viewpoint", "unit": 5, "glossZh": "观点；视角", "pos": "n."}
+{"headWord": "logical", "unit": 5, "glossZh": "合乎逻辑的", "pos": "adj."}
+{"headWord": "logic", "unit": 5, "glossZh": "逻辑；道理", "pos": "n."}
+{"headWord": "analyze", "unit": 5, "glossZh": "分析；剖析", "pos": "v."}
+{"headWord": "analysis", "unit": 5, "glossZh": "分析；解析", "pos": "n."}
+{"headWord": "reflect", "unit": 5, "glossZh": "反思；思考；反映", "pos": "v."}
+{"headWord": "reflection", "unit": 5, "glossZh": "反思；感悟", "pos": "n."}
+{"headWord": "value", "unit": 5, "glossZh": "价值；珍视", "pos": "n. & v."}
+{"headWord": "valuable", "unit": 5, "glossZh": "有价值的", "pos": "adj."}

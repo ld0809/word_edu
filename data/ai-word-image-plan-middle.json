@@ -1,0 +1,6216 @@
+{
+  "total": 1035,
+  "source": "PEP 2024 middle school vocabulary (pep-2024-7a..9b)",
+  "words": [
+    {
+      "slug": "ability",
+      "lemma": "ability",
+      "pos": "n.",
+      "gloss": "能力；才能"
+    },
+    {
+      "slug": "able",
+      "lemma": "able",
+      "pos": "adj.",
+      "gloss": "能够；有才能的"
+    },
+    {
+      "slug": "above",
+      "lemma": "above",
+      "pos": "prep. & adv.",
+      "gloss": "在(或向)……上面；超过"
+    },
+    {
+      "slug": "absent",
+      "lemma": "absent",
+      "pos": "adj.",
+      "gloss": "缺席的；不在的"
+    },
+    {
+      "slug": "accept",
+      "lemma": "accept",
+      "pos": "v.",
+      "gloss": "接受；相信"
+    },
+    {
+      "slug": "accordion",
+      "lemma": "accordion",
+      "pos": "n.",
+      "gloss": "手风琴"
+    },
+    {
+      "slug": "accountant",
+      "lemma": "accountant",
+      "pos": "n.",
+      "gloss": "会计"
+    },
+    {
+      "slug": "achieve",
+      "lemma": "achieve",
+      "pos": "v.",
+      "gloss": "（凭长期努力）达到；完成"
+    },
+    {
+      "slug": "across",
+      "lemma": "across",
+      "pos": "prep. & adv.",
+      "gloss": "过；穿过"
+    },
+    {
+      "slug": "act",
+      "lemma": "act",
+      "pos": "v. & n.",
+      "gloss": "扮演；行动 / (戏剧等)一幕；行动"
+    },
+    {
+      "slug": "action",
+      "lemma": "action",
+      "pos": "n.",
+      "gloss": "行动；行为"
+    },
+    {
+      "slug": "activity",
+      "lemma": "activity",
+      "pos": "n.",
+      "gloss": "活动"
+    },
+    {
+      "slug": "actor",
+      "lemma": "actor",
+      "pos": "n.",
+      "gloss": "演员"
+    },
+    {
+      "slug": "actress",
+      "lemma": "actress",
+      "pos": "n.",
+      "gloss": "女演员"
+    },
+    {
+      "slug": "advertisement",
+      "lemma": "advertisement",
+      "pos": "n.",
+      "gloss": "广告；启事 (= ad)"
+    },
+    {
+      "slug": "advice",
+      "lemma": "advice",
+      "pos": "n.",
+      "gloss": "建议；意见"
+    },
+    {
+      "slug": "advise",
+      "lemma": "advise",
+      "pos": "v.",
+      "gloss": "建议；劝告"
+    },
+    {
+      "slug": "against",
+      "lemma": "against",
+      "pos": "prep.",
+      "gloss": "反对；与……相反；紧靠"
+    },
+    {
+      "slug": "ahead",
+      "lemma": "ahead",
+      "pos": "adv.",
+      "gloss": "提前；在前面"
+    },
+    {
+      "slug": "alike",
+      "lemma": "alike",
+      "pos": "adj. & adv.",
+      "gloss": "相像的；相似地"
+    },
+    {
+      "slug": "alive",
+      "lemma": "alive",
+      "pos": "adj.",
+      "gloss": "活着；在世；有活力"
+    },
+    {
+      "slug": "all-time",
+      "lemma": "all-time",
+      "pos": "adj.",
+      "gloss": "空前的，一向的"
+    },
+    {
+      "slug": "allergic",
+      "lemma": "allergic",
+      "pos": "adj.",
+      "gloss": "过敏的"
+    },
+    {
+      "slug": "allow",
+      "lemma": "allow",
+      "pos": "v.",
+      "gloss": "使……成为可能；允许"
+    },
+    {
+      "slug": "almost",
+      "lemma": "almost",
+      "pos": "adv.",
+      "gloss": "差不多；几乎"
+    },
+    {
+      "slug": "alone",
+      "lemma": "alone",
+      "pos": "adv.",
+      "gloss": "独自；单独"
+    },
+    {
+      "slug": "along",
+      "lemma": "along",
+      "pos": "prep.",
+      "gloss": "沿着；顺着"
+    },
+    {
+      "slug": "already",
+      "lemma": "already",
+      "pos": "adv.",
+      "gloss": "已经；早已"
+    },
+    {
+      "slug": "although",
+      "lemma": "although",
+      "pos": "conj.",
+      "gloss": "虽然；尽管"
+    },
+    {
+      "slug": "ambition",
+      "lemma": "ambition",
+      "pos": "n.",
+      "gloss": "追求的目标；野心；雄心"
+    },
+    {
+      "slug": "analyze",
+      "lemma": "analyze",
+      "pos": "v.",
+      "gloss": "分析；剖析"
+    },
+    {
+      "slug": "ancient",
+      "lemma": "ancient",
+      "pos": "adj.",
+      "gloss": "古代的；古老的"
+    },
+    {
+      "slug": "angel",
+      "lemma": "angel",
+      "pos": "n.",
+      "gloss": "天使"
+    },
+    {
+      "slug": "anger",
+      "lemma": "anger",
+      "pos": "n.",
+      "gloss": "怒火"
+    },
+    {
+      "slug": "ant",
+      "lemma": "ant",
+      "pos": "n.",
+      "gloss": "蚂蚁"
+    },
+    {
+      "slug": "anybody",
+      "lemma": "anybody",
+      "pos": "pron.",
+      "gloss": "任何人"
+    },
+    {
+      "slug": "anyone",
+      "lemma": "anyone",
+      "pos": "pron.",
+      "gloss": "任何人；某个人"
+    },
+    {
+      "slug": "anywhere",
+      "lemma": "anywhere",
+      "pos": "adv. & pron.",
+      "gloss": "在任何地方；随便什么地方"
+    },
+    {
+      "slug": "apologize",
+      "lemma": "apologize",
+      "pos": "v.",
+      "gloss": "道歉 (= apologise)"
+    },
+    {
+      "slug": "appear",
+      "lemma": "appear",
+      "pos": "v.",
+      "gloss": "出现；显现"
+    },
+    {
+      "slug": "appearance",
+      "lemma": "appearance",
+      "pos": "n.",
+      "gloss": "外表；露面"
+    },
+    {
+      "slug": "appreciation",
+      "lemma": "appreciation",
+      "pos": "n.",
+      "gloss": "欣赏；鉴赏"
+    },
+    {
+      "slug": "area",
+      "lemma": "area",
+      "pos": "n.",
+      "gloss": "场地；地区"
+    },
+    {
+      "slug": "army",
+      "lemma": "army",
+      "pos": "n.",
+      "gloss": "军队"
+    },
+    {
+      "slug": "around",
+      "lemma": "around",
+      "pos": "prep. & adv.",
+      "gloss": "大约；环绕；到处"
+    },
+    {
+      "slug": "arrival",
+      "lemma": "arrival",
+      "pos": "n.",
+      "gloss": "到达"
+    },
+    {
+      "slug": "arrive",
+      "lemma": "arrive",
+      "pos": "v.",
+      "gloss": "到达"
+    },
+    {
+      "slug": "artist",
+      "lemma": "artist",
+      "pos": "n.",
+      "gloss": "美术家；艺术家"
+    },
+    {
+      "slug": "artistic",
+      "lemma": "artistic",
+      "pos": "adj.",
+      "gloss": "艺术的"
+    },
+    {
+      "slug": "artwork",
+      "lemma": "artwork",
+      "pos": "n.",
+      "gloss": "艺术作品；插图"
+    },
+    {
+      "slug": "attend",
+      "lemma": "attend",
+      "pos": "v.",
+      "gloss": "参加；出席"
+    },
+    {
+      "slug": "attention",
+      "lemma": "attention",
+      "pos": "n.",
+      "gloss": "留心；关注"
+    },
+    {
+      "slug": "attractive",
+      "lemma": "attractive",
+      "pos": "adj.",
+      "gloss": "吸引人的"
+    },
+    {
+      "slug": "avoid",
+      "lemma": "avoid",
+      "pos": "v.",
+      "gloss": "避免；防止"
+    },
+    {
+      "slug": "awake",
+      "lemma": "awake",
+      "pos": "adj.",
+      "gloss": "醒着的"
+    },
+    {
+      "slug": "awful",
+      "lemma": "awful",
+      "pos": "adj.",
+      "gloss": "糟糕的"
+    },
+    {
+      "slug": "backache",
+      "lemma": "backache",
+      "pos": "n.",
+      "gloss": "背痛；腰痛"
+    },
+    {
+      "slug": "badly",
+      "lemma": "badly",
+      "pos": "adv.",
+      "gloss": "严重地 (worse, worst)"
+    },
+    {
+      "slug": "bake",
+      "lemma": "bake",
+      "pos": "v.",
+      "gloss": "烘焙"
+    },
+    {
+      "slug": "balcony",
+      "lemma": "balcony",
+      "pos": "n.",
+      "gloss": "阳台"
+    },
+    {
+      "slug": "balloon",
+      "lemma": "balloon",
+      "pos": "n.",
+      "gloss": "气球"
+    },
+    {
+      "slug": "bark",
+      "lemma": "bark",
+      "pos": "v. & n.",
+      "gloss": "(狗)吠叫；狗叫声"
+    },
+    {
+      "slug": "baseball",
+      "lemma": "baseball",
+      "pos": "n.",
+      "gloss": "棒球"
+    },
+    {
+      "slug": "basic",
+      "lemma": "basic",
+      "pos": "adj.",
+      "gloss": "基本的；初步的"
+    },
+    {
+      "slug": "bat",
+      "lemma": "bat",
+      "pos": "n.",
+      "gloss": "球棒；球拍"
+    },
+    {
+      "slug": "bath",
+      "lemma": "bath",
+      "pos": "n.",
+      "gloss": "洗澡；浴缸"
+    },
+    {
+      "slug": "beat",
+      "lemma": "beat",
+      "pos": "v.",
+      "gloss": "敲；打 (beat, beaten)"
+    },
+    {
+      "slug": "beautifully",
+      "lemma": "beautifully",
+      "pos": "adv.",
+      "gloss": "漂亮地"
+    },
+    {
+      "slug": "bedside",
+      "lemma": "bedside",
+      "pos": "n.",
+      "gloss": "床边"
+    },
+    {
+      "slug": "bedtime",
+      "lemma": "bedtime",
+      "pos": "n.",
+      "gloss": "就寝时间"
+    },
+    {
+      "slug": "behave",
+      "lemma": "behave",
+      "pos": "v.",
+      "gloss": "表现；举止得体"
+    },
+    {
+      "slug": "bell",
+      "lemma": "bell",
+      "pos": "n.",
+      "gloss": "铃(声)；钟(声)"
+    },
+    {
+      "slug": "below",
+      "lemma": "below",
+      "pos": "prep. & adv.",
+      "gloss": "在(或到)……下面；少于；低于"
+    },
+    {
+      "slug": "belt",
+      "lemma": "belt",
+      "pos": "n.",
+      "gloss": "安全带"
+    },
+    {
+      "slug": "besides",
+      "lemma": "besides",
+      "pos": "prep. & adv.",
+      "gloss": "除……之外（还）；而且"
+    },
+    {
+      "slug": "best-selling",
+      "lemma": "best-selling",
+      "pos": "adj.",
+      "gloss": "畅销的"
+    },
+    {
+      "slug": "biology",
+      "lemma": "biology",
+      "pos": "n.",
+      "gloss": "生物学"
+    },
+    {
+      "slug": "biscuit",
+      "lemma": "biscuit",
+      "pos": "n.",
+      "gloss": "饼干"
+    },
+    {
+      "slug": "bit",
+      "lemma": "bit",
+      "pos": "n.",
+      "gloss": "有点儿；稍微"
+    },
+    {
+      "slug": "bleed",
+      "lemma": "bleed",
+      "pos": "v.",
+      "gloss": "流血；出血 (bled, bled)"
+    },
+    {
+      "slug": "bless",
+      "lemma": "bless",
+      "pos": "v.",
+      "gloss": "祝福；保佑"
+    },
+    {
+      "slug": "blessing",
+      "lemma": "blessing",
+      "pos": "n.",
+      "gloss": "祝福；福气"
+    },
+    {
+      "slug": "blind",
+      "lemma": "blind",
+      "pos": "adj.",
+      "gloss": "失明的"
+    },
+    {
+      "slug": "block",
+      "lemma": "block",
+      "pos": "n.",
+      "gloss": "大楼；街区；大块"
+    },
+    {
+      "slug": "blouse",
+      "lemma": "blouse",
+      "pos": "n.",
+      "gloss": "(女式)衬衫或短上衣"
+    },
+    {
+      "slug": "blow",
+      "lemma": "blow",
+      "pos": "v.",
+      "gloss": "吹；刮"
+    },
+    {
+      "slug": "boil",
+      "lemma": "boil",
+      "pos": "v. & n.",
+      "gloss": "v. 煮沸；烧开 n. 沸腾；沸点"
+    },
+    {
+      "slug": "bookcase",
+      "lemma": "bookcase",
+      "pos": "n.",
+      "gloss": "书架；书柜"
+    },
+    {
+      "slug": "bored",
+      "lemma": "bored",
+      "pos": "adj.",
+      "gloss": "厌倦的；烦闷的"
+    },
+    {
+      "slug": "boring",
+      "lemma": "boring",
+      "pos": "adj.",
+      "gloss": "乏味的；令人生厌的"
+    },
+    {
+      "slug": "born",
+      "lemma": "born",
+      "pos": "v. & adj.",
+      "gloss": "出生；出世；天生（有某方面才能）的"
+    },
+    {
+      "slug": "borrow",
+      "lemma": "borrow",
+      "pos": "v.",
+      "gloss": "借"
+    },
+    {
+      "slug": "boss",
+      "lemma": "boss",
+      "pos": "n.",
+      "gloss": "老板，上司"
+    },
+    {
+      "slug": "bottom",
+      "lemma": "bottom",
+      "pos": "n.",
+      "gloss": "底部；最下部"
+    },
+    {
+      "slug": "boundary",
+      "lemma": "boundary",
+      "pos": "n.",
+      "gloss": "边界；界限"
+    },
+    {
+      "slug": "bow",
+      "lemma": "bow",
+      "pos": "v. & n.",
+      "gloss": "鞠躬"
+    },
+    {
+      "slug": "brain",
+      "lemma": "brain",
+      "pos": "n.",
+      "gloss": "大脑"
+    },
+    {
+      "slug": "break",
+      "lemma": "break",
+      "pos": "n. & v.",
+      "gloss": "休息；间断 / (使)破碎；损坏"
+    },
+    {
+      "slug": "breakthrough",
+      "lemma": "breakthrough",
+      "pos": "n.",
+      "gloss": "突破；重大进展"
+    },
+    {
+      "slug": "breath",
+      "lemma": "breath",
+      "pos": "n.",
+      "gloss": "呼吸的空气；一口气"
+    },
+    {
+      "slug": "bridge",
+      "lemma": "bridge",
+      "pos": "n.",
+      "gloss": "桥"
+    },
+    {
+      "slug": "bright",
+      "lemma": "bright",
+      "pos": "adj.",
+      "gloss": "鲜艳的；明亮的"
+    },
+    {
+      "slug": "brightly",
+      "lemma": "brightly",
+      "pos": "adv.",
+      "gloss": "明亮地"
+    },
+    {
+      "slug": "brightness",
+      "lemma": "brightness",
+      "pos": "n.",
+      "gloss": "亮度"
+    },
+    {
+      "slug": "bruised",
+      "lemma": "bruised",
+      "pos": "adj.",
+      "gloss": "受了瘀伤的"
+    },
+    {
+      "slug": "brushwork",
+      "lemma": "brushwork",
+      "pos": "n.",
+      "gloss": "画法，笔触"
+    },
+    {
+      "slug": "budget",
+      "lemma": "budget",
+      "pos": "n. & v.",
+      "gloss": "n. 预算 v. 把……编入预算；精打细算"
+    },
+    {
+      "slug": "build",
+      "lemma": "build",
+      "pos": "v.",
+      "gloss": "创建；建造"
+    },
+    {
+      "slug": "build-up",
+      "lemma": "build-up",
+      "pos": "n.",
+      "gloss": "准备期；准备过程"
+    },
+    {
+      "slug": "building",
+      "lemma": "building",
+      "pos": "n.",
+      "gloss": "建筑物；房子"
+    },
+    {
+      "slug": "bully",
+      "lemma": "bully",
+      "pos": "v. & n.",
+      "gloss": "霸凌；恐吓；恶霸"
+    },
+    {
+      "slug": "bump",
+      "lemma": "bump",
+      "pos": "v. & n.",
+      "gloss": "碰；撞；碰撞；肿块"
+    },
+    {
+      "slug": "burn",
+      "lemma": "burn",
+      "pos": "v.",
+      "gloss": "燃烧；着火 (burnt, burnt)"
+    },
+    {
+      "slug": "businessman",
+      "lemma": "businessman",
+      "pos": "n.",
+      "gloss": "男商人；企业家"
+    },
+    {
+      "slug": "butterfly",
+      "lemma": "butterfly",
+      "pos": "n.",
+      "gloss": "蝴蝶"
+    },
+    {
+      "slug": "cactus",
+      "lemma": "cactus",
+      "pos": "n.",
+      "gloss": "仙人掌"
+    },
+    {
+      "slug": "cage",
+      "lemma": "cage",
+      "pos": "n.",
+      "gloss": "笼子"
+    },
+    {
+      "slug": "calligrapher",
+      "lemma": "calligrapher",
+      "pos": "n.",
+      "gloss": "书法家"
+    },
+    {
+      "slug": "calming",
+      "lemma": "calming",
+      "pos": "adj.",
+      "gloss": "令人平静的"
+    },
+    {
+      "slug": "cancer",
+      "lemma": "cancer",
+      "pos": "n.",
+      "gloss": "癌症"
+    },
+    {
+      "slug": "care",
+      "lemma": "care",
+      "pos": "n. & v.",
+      "gloss": "照顾；关心"
+    },
+    {
+      "slug": "career",
+      "lemma": "career",
+      "pos": "n.",
+      "gloss": "事业；职业"
+    },
+    {
+      "slug": "carefully",
+      "lemma": "carefully",
+      "pos": "adv.",
+      "gloss": "认真地；仔细地；小心地"
+    },
+    {
+      "slug": "careless",
+      "lemma": "careless",
+      "pos": "adj.",
+      "gloss": "不小心的；粗心的"
+    },
+    {
+      "slug": "carry",
+      "lemma": "carry",
+      "pos": "v.",
+      "gloss": "拿；提"
+    },
+    {
+      "slug": "cartoon",
+      "lemma": "cartoon",
+      "pos": "n.",
+      "gloss": "卡通片；漫画"
+    },
+    {
+      "slug": "celebrate",
+      "lemma": "celebrate",
+      "pos": "v.",
+      "gloss": "庆祝；庆贺"
+    },
+    {
+      "slug": "celebration",
+      "lemma": "celebration",
+      "pos": "n.",
+      "gloss": "庆祝；庆典"
+    },
+    {
+      "slug": "central",
+      "lemma": "central",
+      "pos": "adj.",
+      "gloss": "中心的；中央的"
+    },
+    {
+      "slug": "certainly",
+      "lemma": "certainly",
+      "pos": "adv.",
+      "gloss": "肯定地"
+    },
+    {
+      "slug": "challenging",
+      "lemma": "challenging",
+      "pos": "adj.",
+      "gloss": "挑战性的"
+    },
+    {
+      "slug": "chance",
+      "lemma": "chance",
+      "pos": "n. & adj.",
+      "gloss": "n. 机会；可能性 adj. 意外的；偶然的"
+    },
+    {
+      "slug": "changeable",
+      "lemma": "changeable",
+      "pos": "adj.",
+      "gloss": "可能变化的；易变的；常变的"
+    },
+    {
+      "slug": "characteristic",
+      "lemma": "characteristic",
+      "pos": "n.",
+      "gloss": "特征"
+    },
+    {
+      "slug": "cheek",
+      "lemma": "cheek",
+      "pos": "n.",
+      "gloss": "脸颊"
+    },
+    {
+      "slug": "cinnamon",
+      "lemma": "cinnamon",
+      "pos": "n.",
+      "gloss": "肉桂皮；桂皮香料"
+    },
+    {
+      "slug": "civilization",
+      "lemma": "civilization",
+      "pos": "n.",
+      "gloss": "文明 (= civilisation)"
+    },
+    {
+      "slug": "clause",
+      "lemma": "clause",
+      "pos": "n.",
+      "gloss": "从句；分句"
+    },
+    {
+      "slug": "clear",
+      "lemma": "clear",
+      "pos": "adj.",
+      "gloss": "清晰的；清楚的"
+    },
+    {
+      "slug": "clearly",
+      "lemma": "clearly",
+      "pos": "adv.",
+      "gloss": "清楚地"
+    },
+    {
+      "slug": "cliff",
+      "lemma": "cliff",
+      "pos": "n.",
+      "gloss": "悬崖；峭壁"
+    },
+    {
+      "slug": "climax",
+      "lemma": "climax",
+      "pos": "n.",
+      "gloss": "高潮；极点"
+    },
+    {
+      "slug": "climber",
+      "lemma": "climber",
+      "pos": "n.",
+      "gloss": "攀登者；登山者"
+    },
+    {
+      "slug": "club",
+      "lemma": "club",
+      "pos": "n.",
+      "gloss": "俱乐部；社团"
+    },
+    {
+      "slug": "coach",
+      "lemma": "coach",
+      "pos": "n.",
+      "gloss": "教练"
+    },
+    {
+      "slug": "coast",
+      "lemma": "coast",
+      "pos": "n.",
+      "gloss": "海岸；海滨"
+    },
+    {
+      "slug": "coin",
+      "lemma": "coin",
+      "pos": "n.",
+      "gloss": "硬币"
+    },
+    {
+      "slug": "collect",
+      "lemma": "collect",
+      "pos": "v.",
+      "gloss": "收集；采集"
+    },
+    {
+      "slug": "college",
+      "lemma": "college",
+      "pos": "n.",
+      "gloss": "学院；大学"
+    },
+    {
+      "slug": "comedy",
+      "lemma": "comedy",
+      "pos": "n.",
+      "gloss": "喜剧"
+    },
+    {
+      "slug": "comfortable",
+      "lemma": "comfortable",
+      "pos": "adj.",
+      "gloss": "使人舒服的；舒适的"
+    },
+    {
+      "slug": "communicate",
+      "lemma": "communicate",
+      "pos": "v.",
+      "gloss": "交流；沟通"
+    },
+    {
+      "slug": "communication",
+      "lemma": "communication",
+      "pos": "n.",
+      "gloss": "表达；交流"
+    },
+    {
+      "slug": "compare",
+      "lemma": "compare",
+      "pos": "v.",
+      "gloss": "比较；对比"
+    },
+    {
+      "slug": "concert",
+      "lemma": "concert",
+      "pos": "n.",
+      "gloss": "音乐会；演奏会"
+    },
+    {
+      "slug": "condition",
+      "lemma": "condition",
+      "pos": "n.",
+      "gloss": "状态；境况"
+    },
+    {
+      "slug": "connect",
+      "lemma": "connect",
+      "pos": "v.",
+      "gloss": "关联；连接"
+    },
+    {
+      "slug": "connected",
+      "lemma": "connected",
+      "pos": "adj.",
+      "gloss": "连接的；相关的"
+    },
+    {
+      "slug": "connection",
+      "lemma": "connection",
+      "pos": "n.",
+      "gloss": "联系；连接"
+    },
+    {
+      "slug": "conservation",
+      "lemma": "conservation",
+      "pos": "n.",
+      "gloss": "节约；保育"
+    },
+    {
+      "slug": "conserve",
+      "lemma": "conserve",
+      "pos": "v.",
+      "gloss": "节约；保护"
+    },
+    {
+      "slug": "consider",
+      "lemma": "consider",
+      "pos": "v.",
+      "gloss": "认为；仔细考虑"
+    },
+    {
+      "slug": "continue",
+      "lemma": "continue",
+      "pos": "v.",
+      "gloss": "持续；继续做"
+    },
+    {
+      "slug": "continued",
+      "lemma": "continued",
+      "pos": "adj.",
+      "gloss": "连续不断的"
+    },
+    {
+      "slug": "control",
+      "lemma": "control",
+      "pos": "n. & v.",
+      "gloss": "控制"
+    },
+    {
+      "slug": "conversation",
+      "lemma": "conversation",
+      "pos": "n.",
+      "gloss": "谈话；交谈"
+    },
+    {
+      "slug": "cooperate",
+      "lemma": "cooperate",
+      "pos": "v.",
+      "gloss": "合作"
+    },
+    {
+      "slug": "coral",
+      "lemma": "coral",
+      "pos": "n.",
+      "gloss": "珊瑚；珊瑚虫"
+    },
+    {
+      "slug": "corner",
+      "lemma": "corner",
+      "pos": "n.",
+      "gloss": "角；墙角；街角"
+    },
+    {
+      "slug": "correctly",
+      "lemma": "correctly",
+      "pos": "adv.",
+      "gloss": "正确地；得体地"
+    },
+    {
+      "slug": "cost",
+      "lemma": "cost",
+      "pos": "n. & v.",
+      "gloss": "n. 费用；价钱；代价 v. 价格为；使损失；使付出努力"
+    },
+    {
+      "slug": "count",
+      "lemma": "count",
+      "pos": "v.",
+      "gloss": "数数"
+    },
+    {
+      "slug": "country",
+      "lemma": "country",
+      "pos": "n.",
+      "gloss": "国家"
+    },
+    {
+      "slug": "couple",
+      "lemma": "couple",
+      "pos": "n.",
+      "gloss": "夫妻；情侣；两人"
+    },
+    {
+      "slug": "cover",
+      "lemma": "cover",
+      "pos": "v. & n.",
+      "gloss": "v. 遮盖；包括 n. 遮盖物；封皮"
+    },
+    {
+      "slug": "craft",
+      "lemma": "craft",
+      "pos": "n.",
+      "gloss": "手艺；工艺"
+    },
+    {
+      "slug": "cream",
+      "lemma": "cream",
+      "pos": "n.",
+      "gloss": "奶油；护肤霜；奶油色"
+    },
+    {
+      "slug": "create",
+      "lemma": "create",
+      "pos": "v.",
+      "gloss": "创造"
+    },
+    {
+      "slug": "creativity",
+      "lemma": "creativity",
+      "pos": "n.",
+      "gloss": "创造力"
+    },
+    {
+      "slug": "cross",
+      "lemma": "cross",
+      "pos": "v.",
+      "gloss": "穿越；横过；交叉"
+    },
+    {
+      "slug": "crust",
+      "lemma": "crust",
+      "pos": "n.",
+      "gloss": "糕饼酥皮；面包皮"
+    },
+    {
+      "slug": "cubic",
+      "lemma": "cubic",
+      "pos": "adj.",
+      "gloss": "立方的"
+    },
+    {
+      "slug": "cucumber",
+      "lemma": "cucumber",
+      "pos": "n.",
+      "gloss": "黄瓜"
+    },
+    {
+      "slug": "cultural",
+      "lemma": "cultural",
+      "pos": "adj.",
+      "gloss": "与文化有关的；文化的"
+    },
+    {
+      "slug": "culture",
+      "lemma": "culture",
+      "pos": "n.",
+      "gloss": "文化；文明"
+    },
+    {
+      "slug": "curiosity",
+      "lemma": "curiosity",
+      "pos": "n.",
+      "gloss": "好奇心；求知欲"
+    },
+    {
+      "slug": "curry",
+      "lemma": "curry",
+      "pos": "n.",
+      "gloss": "咖喱菜"
+    },
+    {
+      "slug": "daily",
+      "lemma": "daily",
+      "pos": "adj.",
+      "gloss": "每日的；日常的"
+    },
+    {
+      "slug": "dancer",
+      "lemma": "dancer",
+      "pos": "n.",
+      "gloss": "舞蹈员，跳舞者"
+    },
+    {
+      "slug": "danger",
+      "lemma": "danger",
+      "pos": "n.",
+      "gloss": "危险"
+    },
+    {
+      "slug": "dark",
+      "lemma": "dark",
+      "pos": "adj.",
+      "gloss": "昏暗的；深色的"
+    },
+    {
+      "slug": "date",
+      "lemma": "date",
+      "pos": "n.",
+      "gloss": "日期；日子"
+    },
+    {
+      "slug": "daughter",
+      "lemma": "daughter",
+      "pos": "n.",
+      "gloss": "女儿"
+    },
+    {
+      "slug": "dead",
+      "lemma": "dead",
+      "pos": "adj.",
+      "gloss": "不运行的；死的"
+    },
+    {
+      "slug": "deal",
+      "lemma": "deal",
+      "pos": "n. & v.",
+      "gloss": "交易；协议；对付"
+    },
+    {
+      "slug": "decide",
+      "lemma": "decide",
+      "pos": "v.",
+      "gloss": "决定"
+    },
+    {
+      "slug": "decision",
+      "lemma": "decision",
+      "pos": "n.",
+      "gloss": "决定"
+    },
+    {
+      "slug": "decoration",
+      "lemma": "decoration",
+      "pos": "n.",
+      "gloss": "装饰品；装饰"
+    },
+    {
+      "slug": "deep",
+      "lemma": "deep",
+      "pos": "adj.",
+      "gloss": "深的；有……深的"
+    },
+    {
+      "slug": "defeat",
+      "lemma": "defeat",
+      "pos": "v. & n.",
+      "gloss": "击败；战胜；失败"
+    },
+    {
+      "slug": "degree",
+      "lemma": "degree",
+      "pos": "n.",
+      "gloss": "度；度数；程度"
+    },
+    {
+      "slug": "dentist",
+      "lemma": "dentist",
+      "pos": "n.",
+      "gloss": "牙科医生"
+    },
+    {
+      "slug": "depend",
+      "lemma": "depend",
+      "pos": "v.",
+      "gloss": "取决于；依靠"
+    },
+    {
+      "slug": "depth",
+      "lemma": "depth",
+      "pos": "n.",
+      "gloss": "深(度)；纵深"
+    },
+    {
+      "slug": "describe",
+      "lemma": "describe",
+      "pos": "v.",
+      "gloss": "描述；形容"
+    },
+    {
+      "slug": "desert",
+      "lemma": "desert",
+      "pos": "n.",
+      "gloss": "沙漠；荒原"
+    },
+    {
+      "slug": "detective",
+      "lemma": "detective",
+      "pos": "n.",
+      "gloss": "侦探"
+    },
+    {
+      "slug": "develop",
+      "lemma": "develop",
+      "pos": "v.",
+      "gloss": "增强；发展；开发"
+    },
+    {
+      "slug": "development",
+      "lemma": "development",
+      "pos": "n.",
+      "gloss": "发展；壮大"
+    },
+    {
+      "slug": "devote",
+      "lemma": "devote",
+      "pos": "v.",
+      "gloss": "献身，致力，专心"
+    },
+    {
+      "slug": "diagnose",
+      "lemma": "diagnose",
+      "pos": "v.",
+      "gloss": "诊断"
+    },
+    {
+      "slug": "dialogue",
+      "lemma": "dialogue",
+      "pos": "n.",
+      "gloss": "对话"
+    },
+    {
+      "slug": "dictionary",
+      "lemma": "dictionary",
+      "pos": "n.",
+      "gloss": "词典，辞书"
+    },
+    {
+      "slug": "die",
+      "lemma": "die",
+      "pos": "v.",
+      "gloss": "死亡；消失"
+    },
+    {
+      "slug": "differently",
+      "lemma": "differently",
+      "pos": "adv.",
+      "gloss": "不同地"
+    },
+    {
+      "slug": "difficulty",
+      "lemma": "difficulty",
+      "pos": "n.",
+      "gloss": "困难；难处"
+    },
+    {
+      "slug": "dig",
+      "lemma": "dig",
+      "pos": "v.",
+      "gloss": "挖，掘，凿"
+    },
+    {
+      "slug": "digitalize",
+      "lemma": "digitalize",
+      "pos": "v.",
+      "gloss": "使(信息)数字化"
+    },
+    {
+      "slug": "direct",
+      "lemma": "direct",
+      "pos": "adj.",
+      "gloss": "率直的；直接的"
+    },
+    {
+      "slug": "direction",
+      "lemma": "direction",
+      "pos": "n.",
+      "gloss": "方向"
+    },
+    {
+      "slug": "director",
+      "lemma": "director",
+      "pos": "n.",
+      "gloss": "导演；主任；董事"
+    },
+    {
+      "slug": "disappoint",
+      "lemma": "disappoint",
+      "pos": "v.",
+      "gloss": "使失望；使破灭"
+    },
+    {
+      "slug": "discover",
+      "lemma": "discover",
+      "pos": "v.",
+      "gloss": "发现；发觉"
+    },
+    {
+      "slug": "discovery",
+      "lemma": "discovery",
+      "pos": "n.",
+      "gloss": "发现；新发现"
+    },
+    {
+      "slug": "dish",
+      "lemma": "dish",
+      "pos": "n.",
+      "gloss": "碟；盘"
+    },
+    {
+      "slug": "dislike",
+      "lemma": "dislike",
+      "pos": "v. & n.",
+      "gloss": "不喜欢；厌恶"
+    },
+    {
+      "slug": "dive",
+      "lemma": "dive",
+      "pos": "v. & n.",
+      "gloss": "潜水；跳水；俯冲"
+    },
+    {
+      "slug": "documentary",
+      "lemma": "documentary",
+      "pos": "n.",
+      "gloss": "纪录片，纪实广播(或电视)节目"
+    },
+    {
+      "slug": "donation",
+      "lemma": "donation",
+      "pos": "n.",
+      "gloss": "捐赠物；捐赠"
+    },
+    {
+      "slug": "doorbell",
+      "lemma": "doorbell",
+      "pos": "n.",
+      "gloss": "门铃"
+    },
+    {
+      "slug": "doorway",
+      "lemma": "doorway",
+      "pos": "n.",
+      "gloss": "门口，门道"
+    },
+    {
+      "slug": "double",
+      "lemma": "double",
+      "pos": "n. & adj.",
+      "gloss": "双打；两倍的"
+    },
+    {
+      "slug": "doubt",
+      "lemma": "doubt",
+      "pos": "v. & n.",
+      "gloss": "怀疑；疑惑"
+    },
+    {
+      "slug": "drama",
+      "lemma": "drama",
+      "pos": "n.",
+      "gloss": "戏剧；戏剧表演"
+    },
+    {
+      "slug": "drawer",
+      "lemma": "drawer",
+      "pos": "n.",
+      "gloss": "抽屉"
+    },
+    {
+      "slug": "drop",
+      "lemma": "drop",
+      "pos": "v.",
+      "gloss": "落下；掉下"
+    },
+    {
+      "slug": "drum",
+      "lemma": "drum",
+      "pos": "n.",
+      "gloss": "鼓"
+    },
+    {
+      "slug": "duckling",
+      "lemma": "duckling",
+      "pos": "n.",
+      "gloss": "小鸭子"
+    },
+    {
+      "slug": "during",
+      "lemma": "during",
+      "pos": "prep.",
+      "gloss": "在……期间"
+    },
+    {
+      "slug": "earthquake",
+      "lemma": "earthquake",
+      "pos": "n.",
+      "gloss": "地震"
+    },
+    {
+      "slug": "easily",
+      "lemma": "easily",
+      "pos": "adv.",
+      "gloss": "容易地；轻易地"
+    },
+    {
+      "slug": "east",
+      "lemma": "east",
+      "pos": "n.",
+      "gloss": "东部；东；东方"
+    },
+    {
+      "slug": "eastern",
+      "lemma": "eastern",
+      "pos": "adj.",
+      "gloss": "东方的；东部的"
+    },
+    {
+      "slug": "eco-friendly",
+      "lemma": "eco-friendly",
+      "pos": "adj.",
+      "gloss": "环保的"
+    },
+    {
+      "slug": "ecosystem",
+      "lemma": "ecosystem",
+      "pos": "n.",
+      "gloss": "生态系统"
+    },
+    {
+      "slug": "education",
+      "lemma": "education",
+      "pos": "n.",
+      "gloss": "教育"
+    },
+    {
+      "slug": "efficient",
+      "lemma": "efficient",
+      "pos": "adj.",
+      "gloss": "高效的；有功效的"
+    },
+    {
+      "slug": "either",
+      "lemma": "either",
+      "pos": "adv.",
+      "gloss": "也"
+    },
+    {
+      "slug": "elbow",
+      "lemma": "elbow",
+      "pos": "n.",
+      "gloss": "手肘"
+    },
+    {
+      "slug": "elder",
+      "lemma": "elder",
+      "pos": "adj.",
+      "gloss": "(尤指家庭中两个成员)年龄较长的"
+    },
+    {
+      "slug": "elderly",
+      "lemma": "elderly",
+      "pos": "adj.",
+      "gloss": "年纪较大的；上了年纪的"
+    },
+    {
+      "slug": "elegant",
+      "lemma": "elegant",
+      "pos": "adj.",
+      "gloss": "优雅的；精美的"
+    },
+    {
+      "slug": "embarrassed",
+      "lemma": "embarrassed",
+      "pos": "adj.",
+      "gloss": "尴尬的"
+    },
+    {
+      "slug": "emotional",
+      "lemma": "emotional",
+      "pos": "adj.",
+      "gloss": "情感的；情绪的"
+    },
+    {
+      "slug": "encouragement",
+      "lemma": "encouragement",
+      "pos": "n.",
+      "gloss": "鼓励"
+    },
+    {
+      "slug": "end",
+      "lemma": "end",
+      "pos": "n.",
+      "gloss": "末尾"
+    },
+    {
+      "slug": "enemy",
+      "lemma": "enemy",
+      "pos": "n.",
+      "gloss": "敌人"
+    },
+    {
+      "slug": "engineer",
+      "lemma": "engineer",
+      "pos": "n.",
+      "gloss": "工程师；技师"
+    },
+    {
+      "slug": "enter",
+      "lemma": "enter",
+      "pos": "v.",
+      "gloss": "进入"
+    },
+    {
+      "slug": "entry",
+      "lemma": "entry",
+      "pos": "n.",
+      "gloss": "(日记的)一则；入口"
+    },
+    {
+      "slug": "environment",
+      "lemma": "environment",
+      "pos": "n.",
+      "gloss": "环境"
+    },
+    {
+      "slug": "environmental",
+      "lemma": "environmental",
+      "pos": "adj.",
+      "gloss": "环境的"
+    },
+    {
+      "slug": "especially",
+      "lemma": "especially",
+      "pos": "adv.",
+      "gloss": "尤其；特别"
+    },
+    {
+      "slug": "essay",
+      "lemma": "essay",
+      "pos": "n.",
+      "gloss": "小品文；文章"
+    },
+    {
+      "slug": "even",
+      "lemma": "even",
+      "pos": "adv.",
+      "gloss": "甚至；连；愈加"
+    },
+    {
+      "slug": "everybody",
+      "lemma": "everybody",
+      "pos": "pron.",
+      "gloss": "每人；所有人"
+    },
+    {
+      "slug": "everything",
+      "lemma": "everything",
+      "pos": "pron.",
+      "gloss": "每件事，一切"
+    },
+    {
+      "slug": "everywhere",
+      "lemma": "everywhere",
+      "pos": "adv. & pron. & conj.",
+      "gloss": "到处；所有地方"
+    },
+    {
+      "slug": "exactly",
+      "lemma": "exactly",
+      "pos": "adv.",
+      "gloss": "正是如此；准确地"
+    },
+    {
+      "slug": "exam",
+      "lemma": "exam",
+      "pos": "n.",
+      "gloss": "考试"
+    },
+    {
+      "slug": "example",
+      "lemma": "example",
+      "pos": "n.",
+      "gloss": "例子；范例"
+    },
+    {
+      "slug": "excellent",
+      "lemma": "excellent",
+      "pos": "adj.",
+      "gloss": "优秀的；极好的"
+    },
+    {
+      "slug": "except",
+      "lemma": "except",
+      "pos": "prep.",
+      "gloss": "除……之外；除了"
+    },
+    {
+      "slug": "excuse",
+      "lemma": "excuse",
+      "pos": "v. & n.",
+      "gloss": "原谅；借口"
+    },
+    {
+      "slug": "exhibit",
+      "lemma": "exhibit",
+      "pos": "v. & n.",
+      "gloss": "展览；展示；展品"
+    },
+    {
+      "slug": "expect",
+      "lemma": "expect",
+      "pos": "v.",
+      "gloss": "预料；期待"
+    },
+    {
+      "slug": "experience",
+      "lemma": "experience",
+      "pos": "n. & v.",
+      "gloss": "经历；经验"
+    },
+    {
+      "slug": "explain",
+      "lemma": "explain",
+      "pos": "v.",
+      "gloss": "解释"
+    },
+    {
+      "slug": "exploration",
+      "lemma": "exploration",
+      "pos": "n.",
+      "gloss": "探索；勘测"
+    },
+    {
+      "slug": "explorer",
+      "lemma": "explorer",
+      "pos": "n.",
+      "gloss": "探险者；勘探者"
+    },
+    {
+      "slug": "express",
+      "lemma": "express",
+      "pos": "v.",
+      "gloss": "表达；表示"
+    },
+    {
+      "slug": "expression",
+      "lemma": "expression",
+      "pos": "n.",
+      "gloss": "表达方式；表达"
+    },
+    {
+      "slug": "extinguisher",
+      "lemma": "extinguisher",
+      "pos": "n.",
+      "gloss": "灭火器"
+    },
+    {
+      "slug": "fact",
+      "lemma": "fact",
+      "pos": "n.",
+      "gloss": "事实；现实"
+    },
+    {
+      "slug": "factory",
+      "lemma": "factory",
+      "pos": "n.",
+      "gloss": "工厂"
+    },
+    {
+      "slug": "fail",
+      "lemma": "fail",
+      "pos": "v.",
+      "gloss": "未能（做到）；失败"
+    },
+    {
+      "slug": "fair",
+      "lemma": "fair",
+      "pos": "adj.",
+      "gloss": "公平的，公正的"
+    },
+    {
+      "slug": "fantastic",
+      "lemma": "fantastic",
+      "pos": "adj.",
+      "gloss": "极好的；了不起的"
+    },
+    {
+      "slug": "fantasy",
+      "lemma": "fantasy",
+      "pos": "n.",
+      "gloss": "幻想；幻想作品"
+    },
+    {
+      "slug": "fashion",
+      "lemma": "fashion",
+      "pos": "n.",
+      "gloss": "时装业；时尚"
+    },
+    {
+      "slug": "fault",
+      "lemma": "fault",
+      "pos": "n.",
+      "gloss": "过错；责任"
+    },
+    {
+      "slug": "favorite",
+      "lemma": "favorite",
+      "pos": "adj.",
+      "gloss": "最喜爱的"
+    },
+    {
+      "slug": "fear",
+      "lemma": "fear",
+      "pos": "n. & v.",
+      "gloss": "害怕；担忧"
+    },
+    {
+      "slug": "feather",
+      "lemma": "feather",
+      "pos": "n.",
+      "gloss": "羽毛"
+    },
+    {
+      "slug": "feeling",
+      "lemma": "feeling",
+      "pos": "n.",
+      "gloss": "感觉；情感"
+    },
+    {
+      "slug": "festival",
+      "lemma": "festival",
+      "pos": "n.",
+      "gloss": "节日"
+    },
+    {
+      "slug": "fiction",
+      "lemma": "fiction",
+      "pos": "n.",
+      "gloss": "小说"
+    },
+    {
+      "slug": "field",
+      "lemma": "field",
+      "pos": "n.",
+      "gloss": "场地；田地"
+    },
+    {
+      "slug": "fight",
+      "lemma": "fight",
+      "pos": "v. & n.",
+      "gloss": "打架；战斗"
+    },
+    {
+      "slug": "fighter",
+      "lemma": "fighter",
+      "pos": "n.",
+      "gloss": "斗士"
+    },
+    {
+      "slug": "fill",
+      "lemma": "fill",
+      "pos": "v.",
+      "gloss": "装满；盛满"
+    },
+    {
+      "slug": "film-maker",
+      "lemma": "film-maker",
+      "pos": "n.",
+      "gloss": "制片人"
+    },
+    {
+      "slug": "final",
+      "lemma": "final",
+      "pos": "adj. & n.",
+      "gloss": "adj. 最后的；最终的 n. 决赛"
+    },
+    {
+      "slug": "finally",
+      "lemma": "finally",
+      "pos": "adv.",
+      "gloss": "终于"
+    },
+    {
+      "slug": "fireman",
+      "lemma": "fireman",
+      "pos": "n.",
+      "gloss": "(pl. firemen) 消防队员"
+    },
+    {
+      "slug": "firstly",
+      "lemma": "firstly",
+      "pos": "adv.",
+      "gloss": "第一；首先"
+    },
+    {
+      "slug": "fisherman",
+      "lemma": "fisherman",
+      "pos": "n.",
+      "gloss": "渔夫"
+    },
+    {
+      "slug": "fishing",
+      "lemma": "fishing",
+      "pos": "n.",
+      "gloss": "钓鱼；捕鱼"
+    },
+    {
+      "slug": "fist",
+      "lemma": "fist",
+      "pos": "n.",
+      "gloss": "拳头"
+    },
+    {
+      "slug": "fit",
+      "lemma": "fit",
+      "pos": "adj.",
+      "gloss": "健康的；健壮的"
+    },
+    {
+      "slug": "flag",
+      "lemma": "flag",
+      "pos": "n.",
+      "gloss": "旗；旗帜"
+    },
+    {
+      "slug": "flame",
+      "lemma": "flame",
+      "pos": "n.",
+      "gloss": "火焰"
+    },
+    {
+      "slug": "floodwater",
+      "lemma": "floodwater",
+      "pos": "n.",
+      "gloss": "洪水"
+    },
+    {
+      "slug": "flour",
+      "lemma": "flour",
+      "pos": "n.",
+      "gloss": "面粉"
+    },
+    {
+      "slug": "flow",
+      "lemma": "flow",
+      "pos": "v. & n.",
+      "gloss": "流动"
+    },
+    {
+      "slug": "flute",
+      "lemma": "flute",
+      "pos": "n.",
+      "gloss": "长笛"
+    },
+    {
+      "slug": "focused",
+      "lemma": "focused",
+      "pos": "adj.",
+      "gloss": "注意力集中的，目标明确的"
+    },
+    {
+      "slug": "folding",
+      "lemma": "folding",
+      "pos": "adj.",
+      "gloss": "可折叠式的；可折合的"
+    },
+    {
+      "slug": "force",
+      "lemma": "force",
+      "pos": "v. & n.",
+      "gloss": "强迫；迫使；力；武力"
+    },
+    {
+      "slug": "foreign",
+      "lemma": "foreign",
+      "pos": "adj.",
+      "gloss": "外国的；国外的"
+    },
+    {
+      "slug": "forget",
+      "lemma": "forget",
+      "pos": "v.",
+      "gloss": "(forgot) 忘记；遗忘"
+    },
+    {
+      "slug": "forgetful",
+      "lemma": "forgetful",
+      "pos": "adj.",
+      "gloss": "健忘的；好忘事的"
+    },
+    {
+      "slug": "form",
+      "lemma": "form",
+      "pos": "v. & n.",
+      "gloss": "v. (使)形成；组成 n. 类型；形式"
+    },
+    {
+      "slug": "found",
+      "lemma": "found",
+      "pos": "v.",
+      "gloss": "创建；创立"
+    },
+    {
+      "slug": "freezing",
+      "lemma": "freezing",
+      "pos": "adj.",
+      "gloss": "极冷的；冰冻的"
+    },
+    {
+      "slug": "fresh",
+      "lemma": "fresh",
+      "pos": "adj.",
+      "gloss": "新鲜的"
+    },
+    {
+      "slug": "freshly",
+      "lemma": "freshly",
+      "pos": "adv.",
+      "gloss": "刚刚"
+    },
+    {
+      "slug": "freshwater",
+      "lemma": "freshwater",
+      "pos": "adj.",
+      "gloss": "淡水的；淡水中生长的"
+    },
+    {
+      "slug": "friendly",
+      "lemma": "friendly",
+      "pos": "adj.",
+      "gloss": "友好的"
+    },
+    {
+      "slug": "friendship",
+      "lemma": "friendship",
+      "pos": "n.",
+      "gloss": "友谊；友情"
+    },
+    {
+      "slug": "frog",
+      "lemma": "frog",
+      "pos": "n.",
+      "gloss": "蛙；青蛙"
+    },
+    {
+      "slug": "froth",
+      "lemma": "froth",
+      "pos": "n.",
+      "gloss": "泡；泡沫"
+    },
+    {
+      "slug": "fry",
+      "lemma": "fry",
+      "pos": "v.",
+      "gloss": "油炸；油煎；油炒"
+    },
+    {
+      "slug": "full",
+      "lemma": "full",
+      "pos": "adj.",
+      "gloss": "完整的；满的"
+    },
+    {
+      "slug": "funny",
+      "lemma": "funny",
+      "pos": "adj.",
+      "gloss": "好笑的；奇怪的"
+    },
+    {
+      "slug": "future",
+      "lemma": "future",
+      "pos": "n.",
+      "gloss": "将来；未来"
+    },
+    {
+      "slug": "futurist",
+      "lemma": "futurist",
+      "pos": "n.",
+      "gloss": "未来学家"
+    },
+    {
+      "slug": "general",
+      "lemma": "general",
+      "pos": "adj.",
+      "gloss": "一般的；总的"
+    },
+    {
+      "slug": "genie",
+      "lemma": "genie",
+      "pos": "n.",
+      "gloss": "妖怪；鬼"
+    },
+    {
+      "slug": "gentle",
+      "lemma": "gentle",
+      "pos": "adj.",
+      "gloss": "温柔的"
+    },
+    {
+      "slug": "gentleman",
+      "lemma": "gentleman",
+      "pos": "n.",
+      "gloss": "先生；君子 (pl. gentlemen)"
+    },
+    {
+      "slug": "geography",
+      "lemma": "geography",
+      "pos": "n.",
+      "gloss": "地理(学)"
+    },
+    {
+      "slug": "germ",
+      "lemma": "germ",
+      "pos": "n.",
+      "gloss": "微生物；细菌"
+    },
+    {
+      "slug": "ginkgo",
+      "lemma": "ginkgo",
+      "pos": "n.",
+      "gloss": "银杏"
+    },
+    {
+      "slug": "glad",
+      "lemma": "glad",
+      "pos": "adj.",
+      "gloss": "高兴的"
+    },
+    {
+      "slug": "glue",
+      "lemma": "glue",
+      "pos": "n. & v.",
+      "gloss": "n. 胶水 v. 粘贴"
+    },
+    {
+      "slug": "goodness",
+      "lemma": "goodness",
+      "pos": "n.",
+      "gloss": "美德；营养"
+    },
+    {
+      "slug": "goose",
+      "lemma": "goose",
+      "pos": "n.",
+      "gloss": "鹅 (pl. geese)"
+    },
+    {
+      "slug": "grade",
+      "lemma": "grade",
+      "pos": "n.",
+      "gloss": "年级；等级"
+    },
+    {
+      "slug": "grain",
+      "lemma": "grain",
+      "pos": "n.",
+      "gloss": "谷物；谷粒"
+    },
+    {
+      "slug": "grandchild",
+      "lemma": "grandchild",
+      "pos": "n.",
+      "gloss": "(外)孙子；(外)孙女 (pl. grandchildren)"
+    },
+    {
+      "slug": "grey",
+      "lemma": "grey",
+      "pos": "adj.",
+      "gloss": "灰色的"
+    },
+    {
+      "slug": "ground",
+      "lemma": "ground",
+      "pos": "n.",
+      "gloss": "地面"
+    },
+    {
+      "slug": "grow",
+      "lemma": "grow",
+      "pos": "v.",
+      "gloss": "成长；长大；增长"
+    },
+    {
+      "slug": "guard",
+      "lemma": "guard",
+      "pos": "n. & v.",
+      "gloss": "卫兵；保卫"
+    },
+    {
+      "slug": "guess",
+      "lemma": "guess",
+      "pos": "v.",
+      "gloss": "猜测；估计"
+    },
+    {
+      "slug": "guest",
+      "lemma": "guest",
+      "pos": "n.",
+      "gloss": "客人；宾客"
+    },
+    {
+      "slug": "guide",
+      "lemma": "guide",
+      "pos": "n. & v.",
+      "gloss": "n. 导游；指南；手册 v. 给某人领路；指导"
+    },
+    {
+      "slug": "guitar",
+      "lemma": "guitar",
+      "pos": "n.",
+      "gloss": "吉他"
+    },
+    {
+      "slug": "gun",
+      "lemma": "gun",
+      "pos": "n.",
+      "gloss": "枪"
+    },
+    {
+      "slug": "gymnast",
+      "lemma": "gymnast",
+      "pos": "n.",
+      "gloss": "体操运动员"
+    },
+    {
+      "slug": "hallway",
+      "lemma": "hallway",
+      "pos": "n.",
+      "gloss": "走廊；过道"
+    },
+    {
+      "slug": "handsome",
+      "lemma": "handsome",
+      "pos": "adj.",
+      "gloss": "英俊的"
+    },
+    {
+      "slug": "hang",
+      "lemma": "hang",
+      "pos": "v.",
+      "gloss": "悬挂"
+    },
+    {
+      "slug": "happen",
+      "lemma": "happen",
+      "pos": "v.",
+      "gloss": "发生"
+    },
+    {
+      "slug": "happily",
+      "lemma": "happily",
+      "pos": "adv.",
+      "gloss": "快乐地；高兴地"
+    },
+    {
+      "slug": "happiness",
+      "lemma": "happiness",
+      "pos": "n.",
+      "gloss": "幸福；快乐"
+    },
+    {
+      "slug": "hardly",
+      "lemma": "hardly",
+      "pos": "adv.",
+      "gloss": "几乎不"
+    },
+    {
+      "slug": "harmful",
+      "lemma": "harmful",
+      "pos": "adj.",
+      "gloss": "有害的"
+    },
+    {
+      "slug": "hate",
+      "lemma": "hate",
+      "pos": "v.",
+      "gloss": "不喜欢；厌恶；讨厌"
+    },
+    {
+      "slug": "headache",
+      "lemma": "headache",
+      "pos": "n.",
+      "gloss": "头痛"
+    },
+    {
+      "slug": "health",
+      "lemma": "health",
+      "pos": "n.",
+      "gloss": "健康"
+    },
+    {
+      "slug": "healthily",
+      "lemma": "healthily",
+      "pos": "adv.",
+      "gloss": "健康地"
+    },
+    {
+      "slug": "hearing",
+      "lemma": "hearing",
+      "pos": "n.",
+      "gloss": "听力；听觉"
+    },
+    {
+      "slug": "heartbeat",
+      "lemma": "heartbeat",
+      "pos": "n.",
+      "gloss": "心跳(声)"
+    },
+    {
+      "slug": "heatwave",
+      "lemma": "heatwave",
+      "pos": "n.",
+      "gloss": "热浪"
+    },
+    {
+      "slug": "heavily",
+      "lemma": "heavily",
+      "pos": "adv.",
+      "gloss": "大量地；沉重地"
+    },
+    {
+      "slug": "height",
+      "lemma": "height",
+      "pos": "n.",
+      "gloss": "身高；高度"
+    },
+    {
+      "slug": "helpfulness",
+      "lemma": "helpfulness",
+      "pos": "n.",
+      "gloss": "乐于助人"
+    },
+    {
+      "slug": "hero",
+      "lemma": "hero",
+      "pos": "n.",
+      "gloss": "英雄；男主角；偶像 (pl. heroes)"
+    },
+    {
+      "slug": "hidden",
+      "lemma": "hidden",
+      "pos": "adj.",
+      "gloss": "隐藏的；秘密的"
+    },
+    {
+      "slug": "hide",
+      "lemma": "hide",
+      "pos": "v.",
+      "gloss": "躲藏；隐蔽"
+    },
+    {
+      "slug": "high",
+      "lemma": "high",
+      "pos": "adv. & adj.",
+      "gloss": "高"
+    },
+    {
+      "slug": "highly",
+      "lemma": "highly",
+      "pos": "adv.",
+      "gloss": "很，非常"
+    },
+    {
+      "slug": "himself",
+      "lemma": "himself",
+      "pos": "pron.",
+      "gloss": "他自己"
+    },
+    {
+      "slug": "history",
+      "lemma": "history",
+      "pos": "n.",
+      "gloss": "历史；历史课"
+    },
+    {
+      "slug": "hit",
+      "lemma": "hit",
+      "pos": "v. & n.",
+      "gloss": "碰撞；击；打"
+    },
+    {
+      "slug": "hobby",
+      "lemma": "hobby",
+      "pos": "n.",
+      "gloss": "业余爱好"
+    },
+    {
+      "slug": "hockey",
+      "lemma": "hockey",
+      "pos": "n.",
+      "gloss": "曲棍球"
+    },
+    {
+      "slug": "hold",
+      "lemma": "hold",
+      "pos": "v.",
+      "gloss": "拿着；抓住"
+    },
+    {
+      "slug": "honest",
+      "lemma": "honest",
+      "pos": "adj.",
+      "gloss": "坦诚的；诚实的"
+    },
+    {
+      "slug": "honeycomb",
+      "lemma": "honeycomb",
+      "pos": "n.",
+      "gloss": "蜂巢"
+    },
+    {
+      "slug": "hope",
+      "lemma": "hope",
+      "pos": "v. & n.",
+      "gloss": "希望"
+    },
+    {
+      "slug": "hopefully",
+      "lemma": "hopefully",
+      "pos": "adv.",
+      "gloss": "有希望地"
+    },
+    {
+      "slug": "hostess",
+      "lemma": "hostess",
+      "pos": "n.",
+      "gloss": "女主人；女房东"
+    },
+    {
+      "slug": "household",
+      "lemma": "household",
+      "pos": "n.",
+      "gloss": "家庭，一户"
+    },
+    {
+      "slug": "housework",
+      "lemma": "housework",
+      "pos": "n.",
+      "gloss": "家务劳动"
+    },
+    {
+      "slug": "however",
+      "lemma": "however",
+      "pos": "adv.",
+      "gloss": "然而；不过"
+    },
+    {
+      "slug": "huge",
+      "lemma": "huge",
+      "pos": "adj.",
+      "gloss": "巨大的；极多的"
+    },
+    {
+      "slug": "human",
+      "lemma": "human",
+      "pos": "n. & adj.",
+      "gloss": "n. 人 adj. 人的；人类的"
+    },
+    {
+      "slug": "humanitarian",
+      "lemma": "humanitarian",
+      "pos": "n.",
+      "gloss": "人道主义者"
+    },
+    {
+      "slug": "humour",
+      "lemma": "humour",
+      "pos": "n.",
+      "gloss": "幽默（= humor）"
+    },
+    {
+      "slug": "hurtful",
+      "lemma": "hurtful",
+      "pos": "adj.",
+      "gloss": "伤感情的"
+    },
+    {
+      "slug": "husband",
+      "lemma": "husband",
+      "pos": "n.",
+      "gloss": "丈夫"
+    },
+    {
+      "slug": "idiom",
+      "lemma": "idiom",
+      "pos": "n.",
+      "gloss": "习语；成语"
+    },
+    {
+      "slug": "illness",
+      "lemma": "illness",
+      "pos": "n.",
+      "gloss": "疾病"
+    },
+    {
+      "slug": "imagination",
+      "lemma": "imagination",
+      "pos": "n.",
+      "gloss": "想象力"
+    },
+    {
+      "slug": "imagine",
+      "lemma": "imagine",
+      "pos": "v.",
+      "gloss": "想象；猜想"
+    },
+    {
+      "slug": "impolite",
+      "lemma": "impolite",
+      "pos": "adj.",
+      "gloss": "不礼貌的；粗鲁的"
+    },
+    {
+      "slug": "importance",
+      "lemma": "importance",
+      "pos": "n.",
+      "gloss": "重要性"
+    },
+    {
+      "slug": "important",
+      "lemma": "important",
+      "pos": "adj.",
+      "gloss": "重要的"
+    },
+    {
+      "slug": "importantly",
+      "lemma": "importantly",
+      "pos": "adv.",
+      "gloss": "重要地"
+    },
+    {
+      "slug": "impossible",
+      "lemma": "impossible",
+      "pos": "adj.",
+      "gloss": "不可能的"
+    },
+    {
+      "slug": "improper",
+      "lemma": "improper",
+      "pos": "adj.",
+      "gloss": "不合适的"
+    },
+    {
+      "slug": "improvement",
+      "lemma": "improvement",
+      "pos": "n.",
+      "gloss": "改进，改善"
+    },
+    {
+      "slug": "include",
+      "lemma": "include",
+      "pos": "v.",
+      "gloss": "包含；包括"
+    },
+    {
+      "slug": "industry",
+      "lemma": "industry",
+      "pos": "n.",
+      "gloss": "行业；工业"
+    },
+    {
+      "slug": "influence",
+      "lemma": "influence",
+      "pos": "n. & v.",
+      "gloss": "n. 影响；对……起作用 v. 影响；作用"
+    },
+    {
+      "slug": "informal",
+      "lemma": "informal",
+      "pos": "adj.",
+      "gloss": "非正式的"
+    },
+    {
+      "slug": "information",
+      "lemma": "information",
+      "pos": "n.",
+      "gloss": "信息；消息"
+    },
+    {
+      "slug": "ingredient",
+      "lemma": "ingredient",
+      "pos": "n.",
+      "gloss": "材料；食材"
+    },
+    {
+      "slug": "ink",
+      "lemma": "ink",
+      "pos": "n.",
+      "gloss": "墨水"
+    },
+    {
+      "slug": "innovation",
+      "lemma": "innovation",
+      "pos": "n.",
+      "gloss": "创新；革新"
+    },
+    {
+      "slug": "inside",
+      "lemma": "inside",
+      "pos": "prep.",
+      "gloss": "在……里面"
+    },
+    {
+      "slug": "insist",
+      "lemma": "insist",
+      "pos": "v.",
+      "gloss": "坚持说；坚决要求"
+    },
+    {
+      "slug": "inspiration",
+      "lemma": "inspiration",
+      "pos": "n.",
+      "gloss": "鼓舞人心的人(或事物)；灵感"
+    },
+    {
+      "slug": "instruction",
+      "lemma": "instruction",
+      "pos": "n.",
+      "gloss": "(pl.) 用法说明；操作指南"
+    },
+    {
+      "slug": "instructor",
+      "lemma": "instructor",
+      "pos": "n.",
+      "gloss": "教练；指导者"
+    },
+    {
+      "slug": "instrument",
+      "lemma": "instrument",
+      "pos": "n.",
+      "gloss": "器械；工具"
+    },
+    {
+      "slug": "intelligence",
+      "lemma": "intelligence",
+      "pos": "n.",
+      "gloss": "智力；智慧"
+    },
+    {
+      "slug": "interest",
+      "lemma": "interest",
+      "pos": "n. & v.",
+      "gloss": "n. 业余爱好；兴趣 v. 使感兴趣"
+    },
+    {
+      "slug": "interested",
+      "lemma": "interested",
+      "pos": "adj.",
+      "gloss": "感兴趣的"
+    },
+    {
+      "slug": "international",
+      "lemma": "international",
+      "pos": "adj.",
+      "gloss": "国际的"
+    },
+    {
+      "slug": "interview",
+      "lemma": "interview",
+      "pos": "n. & v.",
+      "gloss": "采访；面试"
+    },
+    {
+      "slug": "interviewer",
+      "lemma": "interviewer",
+      "pos": "n.",
+      "gloss": "面试官；采访者"
+    },
+    {
+      "slug": "introduce",
+      "lemma": "introduce",
+      "pos": "v.",
+      "gloss": "介绍；引见；引进"
+    },
+    {
+      "slug": "introduction",
+      "lemma": "introduction",
+      "pos": "n.",
+      "gloss": "介绍；序言；采用"
+    },
+    {
+      "slug": "invent",
+      "lemma": "invent",
+      "pos": "v.",
+      "gloss": "发明；创造"
+    },
+    {
+      "slug": "invention",
+      "lemma": "invention",
+      "pos": "n.",
+      "gloss": "发明物；发明"
+    },
+    {
+      "slug": "inventor",
+      "lemma": "inventor",
+      "pos": "n.",
+      "gloss": "发明家"
+    },
+    {
+      "slug": "invite",
+      "lemma": "invite",
+      "pos": "v.",
+      "gloss": "邀请"
+    },
+    {
+      "slug": "involve",
+      "lemma": "involve",
+      "pos": "v.",
+      "gloss": "包含，需要；牵涉"
+    },
+    {
+      "slug": "ivory",
+      "lemma": "ivory",
+      "pos": "n.",
+      "gloss": "象牙"
+    },
+    {
+      "slug": "jasmine",
+      "lemma": "jasmine",
+      "pos": "n.",
+      "gloss": "茉莉"
+    },
+    {
+      "slug": "join",
+      "lemma": "join",
+      "pos": "v.",
+      "gloss": "参加；加入"
+    },
+    {
+      "slug": "joke",
+      "lemma": "joke",
+      "pos": "n. & v.",
+      "gloss": "n. 笑话 v. 开玩笑"
+    },
+    {
+      "slug": "journey",
+      "lemma": "journey",
+      "pos": "n. & v.",
+      "gloss": "n. 旅行；历程 v. 旅行"
+    },
+    {
+      "slug": "key",
+      "lemma": "key",
+      "pos": "n.",
+      "gloss": "钥匙；关键"
+    },
+    {
+      "slug": "keyboard",
+      "lemma": "keyboard",
+      "pos": "n.",
+      "gloss": "键盘"
+    },
+    {
+      "slug": "kg",
+      "lemma": "kg",
+      "pos": "abbr.",
+      "gloss": "千克；公斤（= kilogram）"
+    },
+    {
+      "slug": "kick",
+      "lemma": "kick",
+      "pos": "v.",
+      "gloss": "踢；踹"
+    },
+    {
+      "slug": "kill",
+      "lemma": "kill",
+      "pos": "v.",
+      "gloss": "杀死；弄死"
+    },
+    {
+      "slug": "kilo",
+      "lemma": "kilo",
+      "pos": "n.",
+      "gloss": "千克；公斤"
+    },
+    {
+      "slug": "kindness",
+      "lemma": "kindness",
+      "pos": "n.",
+      "gloss": "善良"
+    },
+    {
+      "slug": "king",
+      "lemma": "king",
+      "pos": "n.",
+      "gloss": "君主；国王"
+    },
+    {
+      "slug": "kiss",
+      "lemma": "kiss",
+      "pos": "v. & n.",
+      "gloss": "亲吻；吻"
+    },
+    {
+      "slug": "km",
+      "lemma": "km",
+      "pos": "abbr.",
+      "gloss": "千米；公里（= kilometre/kilometer）"
+    },
+    {
+      "slug": "knee",
+      "lemma": "knee",
+      "pos": "n.",
+      "gloss": "膝；膝盖"
+    },
+    {
+      "slug": "knock",
+      "lemma": "knock",
+      "pos": "n.",
+      "gloss": "敲门声，敲击声"
+    },
+    {
+      "slug": "knowledge",
+      "lemma": "knowledge",
+      "pos": "n.",
+      "gloss": "知识；学问"
+    },
+    {
+      "slug": "ladder",
+      "lemma": "ladder",
+      "pos": "n.",
+      "gloss": "梯子；阶梯；途径"
+    },
+    {
+      "slug": "lady",
+      "lemma": "lady",
+      "pos": "n.",
+      "gloss": "女士；淑女"
+    },
+    {
+      "slug": "land",
+      "lemma": "land",
+      "pos": "n. & v.",
+      "gloss": "n. 陆地；土地 v. 降落；着陆"
+    },
+    {
+      "slug": "language",
+      "lemma": "language",
+      "pos": "n.",
+      "gloss": "语言"
+    },
+    {
+      "slug": "lasting",
+      "lemma": "lasting",
+      "pos": "adj.",
+      "gloss": "持久的"
+    },
+    {
+      "slug": "lastly",
+      "lemma": "lastly",
+      "pos": "adv.",
+      "gloss": "最后"
+    },
+    {
+      "slug": "lately",
+      "lemma": "lately",
+      "pos": "adv.",
+      "gloss": "最近"
+    },
+    {
+      "slug": "laugh",
+      "lemma": "laugh",
+      "pos": "v. & n.",
+      "gloss": "笑；发笑 / 笑声"
+    },
+    {
+      "slug": "law",
+      "lemma": "law",
+      "pos": "n.",
+      "gloss": "法律；法规"
+    },
+    {
+      "slug": "lawyer",
+      "lemma": "lawyer",
+      "pos": "n.",
+      "gloss": "律师"
+    },
+    {
+      "slug": "lay",
+      "lemma": "lay",
+      "pos": "v.",
+      "gloss": "下(蛋)；放置；搁"
+    },
+    {
+      "slug": "lazy",
+      "lemma": "lazy",
+      "pos": "adj.",
+      "gloss": "懒惰的；懒洋洋的"
+    },
+    {
+      "slug": "least",
+      "lemma": "least",
+      "pos": "adj. & pron.",
+      "gloss": "最少的；最小的；最少；最小"
+    },
+    {
+      "slug": "leave",
+      "lemma": "leave",
+      "pos": "v.",
+      "gloss": "离开；留下"
+    },
+    {
+      "slug": "lend",
+      "lemma": "lend",
+      "pos": "v.",
+      "gloss": "借给；借"
+    },
+    {
+      "slug": "level",
+      "lemma": "level",
+      "pos": "n.",
+      "gloss": "高度；水平；程度"
+    },
+    {
+      "slug": "librarian",
+      "lemma": "librarian",
+      "pos": "n.",
+      "gloss": "图书管理员；图书馆馆长"
+    },
+    {
+      "slug": "lie",
+      "lemma": "lie",
+      "pos": "v. & n.",
+      "gloss": "撒谎；谎言"
+    },
+    {
+      "slug": "life",
+      "lemma": "life",
+      "pos": "n.",
+      "gloss": "生活；生命"
+    },
+    {
+      "slug": "life-saving",
+      "lemma": "life-saving",
+      "pos": "adj.",
+      "gloss": "救命的；救生的"
+    },
+    {
+      "slug": "lifestyle",
+      "lemma": "lifestyle",
+      "pos": "n.",
+      "gloss": "生活方式"
+    },
+    {
+      "slug": "lifetime",
+      "lemma": "lifetime",
+      "pos": "n.",
+      "gloss": "一生；终身"
+    },
+    {
+      "slug": "lift",
+      "lemma": "lift",
+      "pos": "n. & v.",
+      "gloss": "n. 搭便车；电梯 v. 举起；抬起"
+    },
+    {
+      "slug": "lightning",
+      "lemma": "lightning",
+      "pos": "n.",
+      "gloss": "闪电"
+    },
+    {
+      "slug": "line",
+      "lemma": "line",
+      "pos": "n.",
+      "gloss": "字行；便条；线"
+    },
+    {
+      "slug": "listener",
+      "lemma": "listener",
+      "pos": "n.",
+      "gloss": "听者"
+    },
+    {
+      "slug": "literary",
+      "lemma": "literary",
+      "pos": "adj.",
+      "gloss": "文学的；文学上的"
+    },
+    {
+      "slug": "litter",
+      "lemma": "litter",
+      "pos": "n. & v.",
+      "gloss": "垃圾；乱扔"
+    },
+    {
+      "slug": "lively",
+      "lemma": "lively",
+      "pos": "adj.",
+      "gloss": "精力充沛的；生机勃勃的"
+    },
+    {
+      "slug": "local",
+      "lemma": "local",
+      "pos": "adj. & n.",
+      "gloss": "adj. 当地的；地方的 n. 当地人；本地人"
+    },
+    {
+      "slug": "located",
+      "lemma": "located",
+      "pos": "adj.",
+      "gloss": "位于；坐落在"
+    },
+    {
+      "slug": "lock",
+      "lemma": "lock",
+      "pos": "v. & n.",
+      "gloss": "用锁锁上；锁"
+    },
+    {
+      "slug": "locker",
+      "lemma": "locker",
+      "pos": "n.",
+      "gloss": "有锁存物柜；寄物柜"
+    },
+    {
+      "slug": "logic",
+      "lemma": "logic",
+      "pos": "n.",
+      "gloss": "逻辑；道理"
+    },
+    {
+      "slug": "logical",
+      "lemma": "logical",
+      "pos": "adj.",
+      "gloss": "合乎逻辑的"
+    },
+    {
+      "slug": "lonely",
+      "lemma": "lonely",
+      "pos": "adj.",
+      "gloss": "孤独的；寂寞的"
+    },
+    {
+      "slug": "lost",
+      "lemma": "lost",
+      "pos": "adj.",
+      "gloss": "迷路的；丢失的；失去的"
+    },
+    {
+      "slug": "low",
+      "lemma": "low",
+      "pos": "adj.",
+      "gloss": "沮丧的；低的"
+    },
+    {
+      "slug": "luck",
+      "lemma": "luck",
+      "pos": "n.",
+      "gloss": "幸运；运气"
+    },
+    {
+      "slug": "luckily",
+      "lemma": "luckily",
+      "pos": "adv.",
+      "gloss": "幸运地"
+    },
+    {
+      "slug": "luggage",
+      "lemma": "luggage",
+      "pos": "n.",
+      "gloss": "行李"
+    },
+    {
+      "slug": "machine",
+      "lemma": "machine",
+      "pos": "n.",
+      "gloss": "机器"
+    },
+    {
+      "slug": "mad",
+      "lemma": "mad",
+      "pos": "adj.",
+      "gloss": "发狂的；疯的"
+    },
+    {
+      "slug": "madam",
+      "lemma": "madam",
+      "pos": "n.",
+      "gloss": "(正式、礼貌的称呼)女士；夫人"
+    },
+    {
+      "slug": "magic",
+      "lemma": "magic",
+      "pos": "n. & adj.",
+      "gloss": "魔法；魔力；魔术 / 有魔力的；有神奇力量的"
+    },
+    {
+      "slug": "magical",
+      "lemma": "magical",
+      "pos": "adj.",
+      "gloss": "魔法的；神奇的"
+    },
+    {
+      "slug": "main",
+      "lemma": "main",
+      "pos": "adj.",
+      "gloss": "主要的"
+    },
+    {
+      "slug": "manager",
+      "lemma": "manager",
+      "pos": "n.",
+      "gloss": "经理"
+    },
+    {
+      "slug": "manpower",
+      "lemma": "manpower",
+      "pos": "n.",
+      "gloss": "劳动力；人力"
+    },
+    {
+      "slug": "mark",
+      "lemma": "mark",
+      "pos": "v. & n.",
+      "gloss": "做记号；纪念；打分 / 记号"
+    },
+    {
+      "slug": "married",
+      "lemma": "married",
+      "pos": "adj.",
+      "gloss": "已婚的；婚姻的"
+    },
+    {
+      "slug": "marry",
+      "lemma": "marry",
+      "pos": "v.",
+      "gloss": "结婚；娶；嫁"
+    },
+    {
+      "slug": "mash",
+      "lemma": "mash",
+      "pos": "v.",
+      "gloss": "捣烂；捣碎"
+    },
+    {
+      "slug": "mask",
+      "lemma": "mask",
+      "pos": "n.",
+      "gloss": "口罩"
+    },
+    {
+      "slug": "masterpiece",
+      "lemma": "masterpiece",
+      "pos": "n.",
+      "gloss": "杰作"
+    },
+    {
+      "slug": "meal",
+      "lemma": "meal",
+      "pos": "n.",
+      "gloss": "一餐；一顿饭"
+    },
+    {
+      "slug": "mean",
+      "lemma": "mean",
+      "pos": "v.",
+      "gloss": "意思是；打算"
+    },
+    {
+      "slug": "meaning",
+      "lemma": "meaning",
+      "pos": "n.",
+      "gloss": "意义；含义"
+    },
+    {
+      "slug": "meaningful",
+      "lemma": "meaningful",
+      "pos": "adj.",
+      "gloss": "重要的；重大的"
+    },
+    {
+      "slug": "measurement",
+      "lemma": "measurement",
+      "pos": "n.",
+      "gloss": "数量；测量"
+    },
+    {
+      "slug": "medical",
+      "lemma": "medical",
+      "pos": "adj.",
+      "gloss": "医学的；医疗的"
+    },
+    {
+      "slug": "medicine",
+      "lemma": "medicine",
+      "pos": "n.",
+      "gloss": "药；医学"
+    },
+    {
+      "slug": "meeting",
+      "lemma": "meeting",
+      "pos": "n.",
+      "gloss": "会面；会议"
+    },
+    {
+      "slug": "mention",
+      "lemma": "mention",
+      "pos": "v.",
+      "gloss": "提到；写到"
+    },
+    {
+      "slug": "menu",
+      "lemma": "menu",
+      "pos": "n.",
+      "gloss": "菜单"
+    },
+    {
+      "slug": "mess",
+      "lemma": "mess",
+      "pos": "n.",
+      "gloss": "脏乱；凌乱"
+    },
+    {
+      "slug": "message",
+      "lemma": "message",
+      "pos": "n.",
+      "gloss": "消息；信息"
+    },
+    {
+      "slug": "midterm",
+      "lemma": "midterm",
+      "pos": "adj.",
+      "gloss": "期中的"
+    },
+    {
+      "slug": "mile",
+      "lemma": "mile",
+      "pos": "n.",
+      "gloss": "英里"
+    },
+    {
+      "slug": "mind",
+      "lemma": "mind",
+      "pos": "n.",
+      "gloss": "头脑；心思"
+    },
+    {
+      "slug": "mini-goal",
+      "lemma": "mini-goal",
+      "pos": "n.",
+      "gloss": "小目标"
+    },
+    {
+      "slug": "missing",
+      "lemma": "missing",
+      "pos": "adj.",
+      "gloss": "失踪的；丢失的"
+    },
+    {
+      "slug": "mistake",
+      "lemma": "mistake",
+      "pos": "n.",
+      "gloss": "错误；失误"
+    },
+    {
+      "slug": "misunderstanding",
+      "lemma": "misunderstanding",
+      "pos": "n.",
+      "gloss": "误解；误会"
+    },
+    {
+      "slug": "mix",
+      "lemma": "mix",
+      "pos": "v. & n.",
+      "gloss": "v. (使)混合；融合；调配 n. 混合；混杂；混合料"
+    },
+    {
+      "slug": "mixture",
+      "lemma": "mixture",
+      "pos": "n.",
+      "gloss": "混合物；结合体"
+    },
+    {
+      "slug": "mobile",
+      "lemma": "mobile",
+      "pos": "adj.",
+      "gloss": "可移动的"
+    },
+    {
+      "slug": "modern",
+      "lemma": "modern",
+      "pos": "adj.",
+      "gloss": "现代的；当代的"
+    },
+    {
+      "slug": "mood",
+      "lemma": "mood",
+      "pos": "n.",
+      "gloss": "情绪，心情"
+    },
+    {
+      "slug": "more",
+      "lemma": "more",
+      "pos": "adj. & pron.",
+      "gloss": "更多(的)"
+    },
+    {
+      "slug": "moss",
+      "lemma": "moss",
+      "pos": "n.",
+      "gloss": "苔藓"
+    },
+    {
+      "slug": "most",
+      "lemma": "most",
+      "pos": "adj. & pron. & adv.",
+      "gloss": "大多数；最多；最大 / 最"
+    },
+    {
+      "slug": "movie",
+      "lemma": "movie",
+      "pos": "n.",
+      "gloss": "电影"
+    },
+    {
+      "slug": "museum",
+      "lemma": "museum",
+      "pos": "n.",
+      "gloss": "博物馆"
+    },
+    {
+      "slug": "musician",
+      "lemma": "musician",
+      "pos": "n.",
+      "gloss": "音乐家；作曲家"
+    },
+    {
+      "slug": "myself",
+      "lemma": "myself",
+      "pos": "pron.",
+      "gloss": "我自己"
+    },
+    {
+      "slug": "natural",
+      "lemma": "natural",
+      "pos": "adj.",
+      "gloss": "自然的；天然的；天生的"
+    },
+    {
+      "slug": "naughty",
+      "lemma": "naughty",
+      "pos": "adj.",
+      "gloss": "淘气的"
+    },
+    {
+      "slug": "nearly",
+      "lemma": "nearly",
+      "pos": "adv.",
+      "gloss": "几乎；差不多；将近"
+    },
+    {
+      "slug": "neck",
+      "lemma": "neck",
+      "pos": "n.",
+      "gloss": "脖子"
+    },
+    {
+      "slug": "negative",
+      "lemma": "negative",
+      "pos": "adj.",
+      "gloss": "否定的；消极的"
+    },
+    {
+      "slug": "neither",
+      "lemma": "neither",
+      "pos": "adv.",
+      "gloss": "也不；两者都不"
+    },
+    {
+      "slug": "nervous",
+      "lemma": "nervous",
+      "pos": "adj.",
+      "gloss": "担忧的；焦虑的；惶恐的"
+    },
+    {
+      "slug": "nervously",
+      "lemma": "nervously",
+      "pos": "adv.",
+      "gloss": "紧张不安地"
+    },
+    {
+      "slug": "news",
+      "lemma": "news",
+      "pos": "n.",
+      "gloss": "消息；新闻"
+    },
+    {
+      "slug": "nicely",
+      "lemma": "nicely",
+      "pos": "adv.",
+      "gloss": "漂亮地；令人愉快地"
+    },
+    {
+      "slug": "nobody",
+      "lemma": "nobody",
+      "pos": "pron.",
+      "gloss": "没有人；谁也不"
+    },
+    {
+      "slug": "nod",
+      "lemma": "nod",
+      "pos": "v. & n.",
+      "gloss": "点（头）"
+    },
+    {
+      "slug": "noisy",
+      "lemma": "noisy",
+      "pos": "adj.",
+      "gloss": "吵闹的"
+    },
+    {
+      "slug": "noon",
+      "lemma": "noon",
+      "pos": "n.",
+      "gloss": "正午；中午"
+    },
+    {
+      "slug": "nor",
+      "lemma": "nor",
+      "pos": "conj.",
+      "gloss": "也不"
+    },
+    {
+      "slug": "north",
+      "lemma": "north",
+      "pos": "n.",
+      "gloss": "北部；北；北方"
+    },
+    {
+      "slug": "northeastern",
+      "lemma": "northeastern",
+      "pos": "adj.",
+      "gloss": "东北的；东北方向的"
+    },
+    {
+      "slug": "northern",
+      "lemma": "northern",
+      "pos": "adj.",
+      "gloss": "北部的；向北的"
+    },
+    {
+      "slug": "nosebleed",
+      "lemma": "nosebleed",
+      "pos": "n.",
+      "gloss": "鼻出血"
+    },
+    {
+      "slug": "note",
+      "lemma": "note",
+      "pos": "n. & v.",
+      "gloss": "n. 笔记；记录；便条 v. 注意；指出"
+    },
+    {
+      "slug": "novel",
+      "lemma": "novel",
+      "pos": "n.",
+      "gloss": "小说"
+    },
+    {
+      "slug": "number",
+      "lemma": "number",
+      "pos": "n.",
+      "gloss": "数字；号码"
+    },
+    {
+      "slug": "object",
+      "lemma": "object",
+      "pos": "n.",
+      "gloss": "物品；宾语"
+    },
+    {
+      "slug": "offer",
+      "lemma": "offer",
+      "pos": "v. & n.",
+      "gloss": "v. 提议；主动提出 n. 提供；出价"
+    },
+    {
+      "slug": "office",
+      "lemma": "office",
+      "pos": "n.",
+      "gloss": "办公室"
+    },
+    {
+      "slug": "oil",
+      "lemma": "oil",
+      "pos": "n.",
+      "gloss": "食用油；石油；燃油"
+    },
+    {
+      "slug": "old-fashioned",
+      "lemma": "old-fashioned",
+      "pos": "adj.",
+      "gloss": "过时的；守旧的"
+    },
+    {
+      "slug": "once",
+      "lemma": "once",
+      "pos": "adv.",
+      "gloss": "一次；曾经"
+    },
+    {
+      "slug": "onion",
+      "lemma": "onion",
+      "pos": "n.",
+      "gloss": "洋葱"
+    },
+    {
+      "slug": "online",
+      "lemma": "online",
+      "pos": "adj.",
+      "gloss": "在线的"
+    },
+    {
+      "slug": "only",
+      "lemma": "only",
+      "pos": "adv.",
+      "gloss": "只；仅"
+    },
+    {
+      "slug": "opening",
+      "lemma": "opening",
+      "pos": "adj. & n.",
+      "gloss": "adj. 开幕的；开始的 n. 开始；孔；洞"
+    },
+    {
+      "slug": "opposite",
+      "lemma": "opposite",
+      "pos": "n.",
+      "gloss": "对立的人(或事物)"
+    },
+    {
+      "slug": "order",
+      "lemma": "order",
+      "pos": "n. & v.",
+      "gloss": "秩序；点菜"
+    },
+    {
+      "slug": "organization",
+      "lemma": "organization",
+      "pos": "n.",
+      "gloss": "组织；团体；机构 (= organisation)"
+    },
+    {
+      "slug": "organized",
+      "lemma": "organized",
+      "pos": "adj.",
+      "gloss": "有条理的；有组织的（= organised）"
+    },
+    {
+      "slug": "ourselves",
+      "lemma": "ourselves",
+      "pos": "pron.",
+      "gloss": "我们自己"
+    },
+    {
+      "slug": "outer",
+      "lemma": "outer",
+      "pos": "adj.",
+      "gloss": "外围的；外表的"
+    },
+    {
+      "slug": "outing",
+      "lemma": "outing",
+      "pos": "n.",
+      "gloss": "出外游玩；远足"
+    },
+    {
+      "slug": "outside",
+      "lemma": "outside",
+      "pos": "adv. & adj. & prep.",
+      "gloss": "在外面 / 外面的 / 在……外面"
+    },
+    {
+      "slug": "oven",
+      "lemma": "oven",
+      "pos": "n.",
+      "gloss": "烤箱；烤炉"
+    },
+    {
+      "slug": "overcome",
+      "lemma": "overcome",
+      "pos": "v.",
+      "gloss": "克服，解决"
+    },
+    {
+      "slug": "overtourism",
+      "lemma": "overtourism",
+      "pos": "n.",
+      "gloss": "过度旅游"
+    },
+    {
+      "slug": "overweight",
+      "lemma": "overweight",
+      "pos": "adj.",
+      "gloss": "超重的"
+    },
+    {
+      "slug": "owner",
+      "lemma": "owner",
+      "pos": "n.",
+      "gloss": "主人；物主"
+    },
+    {
+      "slug": "pain",
+      "lemma": "pain",
+      "pos": "n.",
+      "gloss": "疼痛；痛苦"
+    },
+    {
+      "slug": "painful",
+      "lemma": "painful",
+      "pos": "adj.",
+      "gloss": "(身体部位)疼痛的；令人痛苦的"
+    },
+    {
+      "slug": "painter",
+      "lemma": "painter",
+      "pos": "n.",
+      "gloss": "画家；油漆匠"
+    },
+    {
+      "slug": "painting",
+      "lemma": "painting",
+      "pos": "n.",
+      "gloss": "绘画作品；绘画"
+    },
+    {
+      "slug": "palace",
+      "lemma": "palace",
+      "pos": "n.",
+      "gloss": "王宫；宫殿"
+    },
+    {
+      "slug": "palm",
+      "lemma": "palm",
+      "pos": "n.",
+      "gloss": "手掌"
+    },
+    {
+      "slug": "pan",
+      "lemma": "pan",
+      "pos": "n.",
+      "gloss": "平底锅；烤盘"
+    },
+    {
+      "slug": "pancake",
+      "lemma": "pancake",
+      "pos": "n.",
+      "gloss": "烙饼；薄饼"
+    },
+    {
+      "slug": "panic",
+      "lemma": "panic",
+      "pos": "n.",
+      "gloss": "惊恐；恐慌"
+    },
+    {
+      "slug": "paragraph",
+      "lemma": "paragraph",
+      "pos": "n.",
+      "gloss": "段；段落"
+    },
+    {
+      "slug": "parrot",
+      "lemma": "parrot",
+      "pos": "n.",
+      "gloss": "鹦鹉"
+    },
+    {
+      "slug": "passage",
+      "lemma": "passage",
+      "pos": "n.",
+      "gloss": "章节，段落；乐段"
+    },
+    {
+      "slug": "passenger",
+      "lemma": "passenger",
+      "pos": "n.",
+      "gloss": "乘客"
+    },
+    {
+      "slug": "passport",
+      "lemma": "passport",
+      "pos": "n.",
+      "gloss": "护照"
+    },
+    {
+      "slug": "past",
+      "lemma": "past",
+      "pos": "n. & adj. & prep.",
+      "gloss": "过去；过去的事情 / 过去的 / 在……之后"
+    },
+    {
+      "slug": "patient",
+      "lemma": "patient",
+      "pos": "n. & adj.",
+      "gloss": "病人；有耐心的"
+    },
+    {
+      "slug": "pauper",
+      "lemma": "pauper",
+      "pos": "n.",
+      "gloss": "贫民；乞丐"
+    },
+    {
+      "slug": "pea",
+      "lemma": "pea",
+      "pos": "n.",
+      "gloss": "豌豆"
+    },
+    {
+      "slug": "peace",
+      "lemma": "peace",
+      "pos": "n.",
+      "gloss": "和平；太平"
+    },
+    {
+      "slug": "peacefully",
+      "lemma": "peacefully",
+      "pos": "adv.",
+      "gloss": "平静地"
+    },
+    {
+      "slug": "peanut",
+      "lemma": "peanut",
+      "pos": "n.",
+      "gloss": "花生"
+    },
+    {
+      "slug": "penguin",
+      "lemma": "penguin",
+      "pos": "n.",
+      "gloss": "企鹅"
+    },
+    {
+      "slug": "peony",
+      "lemma": "peony",
+      "pos": "n.",
+      "gloss": "牡丹；芍药"
+    },
+    {
+      "slug": "pepper",
+      "lemma": "pepper",
+      "pos": "n.",
+      "gloss": "胡椒粉；辣椒"
+    },
+    {
+      "slug": "perfect",
+      "lemma": "perfect",
+      "pos": "adj.",
+      "gloss": "完美的"
+    },
+    {
+      "slug": "perhaps",
+      "lemma": "perhaps",
+      "pos": "adv.",
+      "gloss": "也许；可能"
+    },
+    {
+      "slug": "person",
+      "lemma": "person",
+      "pos": "n.",
+      "gloss": "人，个人"
+    },
+    {
+      "slug": "personal",
+      "lemma": "personal",
+      "pos": "adj.",
+      "gloss": "个人的；私人的"
+    },
+    {
+      "slug": "photographer",
+      "lemma": "photographer",
+      "pos": "n.",
+      "gloss": "摄影师；摄影者"
+    },
+    {
+      "slug": "photography",
+      "lemma": "photography",
+      "pos": "n.",
+      "gloss": "照相术；摄影"
+    },
+    {
+      "slug": "physical",
+      "lemma": "physical",
+      "pos": "adj.",
+      "gloss": "身体的；物理的"
+    },
+    {
+      "slug": "physics",
+      "lemma": "physics",
+      "pos": "n.",
+      "gloss": "物理；物理学"
+    },
+    {
+      "slug": "pie",
+      "lemma": "pie",
+      "pos": "n.",
+      "gloss": "果馅饼；肉馅饼"
+    },
+    {
+      "slug": "pill",
+      "lemma": "pill",
+      "pos": "n.",
+      "gloss": "药丸；药片"
+    },
+    {
+      "slug": "pilot",
+      "lemma": "pilot",
+      "pos": "n.",
+      "gloss": "飞行员；领航员"
+    },
+    {
+      "slug": "pity",
+      "lemma": "pity",
+      "pos": "n.",
+      "gloss": "遗憾"
+    },
+    {
+      "slug": "plan",
+      "lemma": "plan",
+      "pos": "n. & v.",
+      "gloss": "n. 计划；方案 v. 计划；打算"
+    },
+    {
+      "slug": "playful",
+      "lemma": "playful",
+      "pos": "adj.",
+      "gloss": "爱嬉戏的；爱玩的"
+    },
+    {
+      "slug": "pleasant",
+      "lemma": "pleasant",
+      "pos": "adj.",
+      "gloss": "宜人的；友好的"
+    },
+    {
+      "slug": "pleasure",
+      "lemma": "pleasure",
+      "pos": "n.",
+      "gloss": "乐事；愉快；荣幸"
+    },
+    {
+      "slug": "plenty",
+      "lemma": "plenty",
+      "pos": "pron.",
+      "gloss": "充足；丰富；大量"
+    },
+    {
+      "slug": "pocket",
+      "lemma": "pocket",
+      "pos": "n.",
+      "gloss": "口袋"
+    },
+    {
+      "slug": "poem",
+      "lemma": "poem",
+      "pos": "n.",
+      "gloss": "诗"
+    },
+    {
+      "slug": "point",
+      "lemma": "point",
+      "pos": "n. & v.",
+      "gloss": "n. 观点；重点 v. 指向；瞄准"
+    },
+    {
+      "slug": "polite",
+      "lemma": "polite",
+      "pos": "adj.",
+      "gloss": "有礼貌的"
+    },
+    {
+      "slug": "pollen",
+      "lemma": "pollen",
+      "pos": "n.",
+      "gloss": "花粉"
+    },
+    {
+      "slug": "pollination",
+      "lemma": "pollination",
+      "pos": "n.",
+      "gloss": "授粉"
+    },
+    {
+      "slug": "pollute",
+      "lemma": "pollute",
+      "pos": "v.",
+      "gloss": "污染"
+    },
+    {
+      "slug": "pollution",
+      "lemma": "pollution",
+      "pos": "n.",
+      "gloss": "污染；污染物"
+    },
+    {
+      "slug": "pool",
+      "lemma": "pool",
+      "pos": "n.",
+      "gloss": "池塘；水坑"
+    },
+    {
+      "slug": "popular",
+      "lemma": "popular",
+      "pos": "adj.",
+      "gloss": "广受欢迎的；流行的"
+    },
+    {
+      "slug": "population",
+      "lemma": "population",
+      "pos": "n.",
+      "gloss": "人口"
+    },
+    {
+      "slug": "pork",
+      "lemma": "pork",
+      "pos": "n.",
+      "gloss": "猪肉"
+    },
+    {
+      "slug": "possible",
+      "lemma": "possible",
+      "pos": "adj.",
+      "gloss": "可能的；合理的"
+    },
+    {
+      "slug": "possibly",
+      "lemma": "possibly",
+      "pos": "adv.",
+      "gloss": "可能；或许"
+    },
+    {
+      "slug": "post",
+      "lemma": "post",
+      "pos": "n. & v.",
+      "gloss": "帖子；邮政 / 邮寄；发布"
+    },
+    {
+      "slug": "post-production",
+      "lemma": "post-production",
+      "pos": "n.",
+      "gloss": "后期制作"
+    },
+    {
+      "slug": "postcard",
+      "lemma": "postcard",
+      "pos": "n.",
+      "gloss": "明信片"
+    },
+    {
+      "slug": "pour",
+      "lemma": "pour",
+      "pos": "v.",
+      "gloss": "倾倒"
+    },
+    {
+      "slug": "practical",
+      "lemma": "practical",
+      "pos": "adj.",
+      "gloss": "实用的；实际的"
+    },
+    {
+      "slug": "practice",
+      "lemma": "practice",
+      "pos": "n. & v.",
+      "gloss": "练习"
+    },
+    {
+      "slug": "practise",
+      "lemma": "practise",
+      "pos": "v.",
+      "gloss": "练习"
+    },
+    {
+      "slug": "praise",
+      "lemma": "praise",
+      "pos": "v. & n.",
+      "gloss": "赞美；表扬"
+    },
+    {
+      "slug": "prediction",
+      "lemma": "prediction",
+      "pos": "n.",
+      "gloss": "预测；预言"
+    },
+    {
+      "slug": "preparation",
+      "lemma": "preparation",
+      "pos": "n.",
+      "gloss": "准备(工作)；预备"
+    },
+    {
+      "slug": "prepare",
+      "lemma": "prepare",
+      "pos": "v.",
+      "gloss": "把……预备好；准备"
+    },
+    {
+      "slug": "present",
+      "lemma": "present",
+      "pos": "n.",
+      "gloss": "礼物"
+    },
+    {
+      "slug": "president",
+      "lemma": "president",
+      "pos": "n.",
+      "gloss": "主席；院长；董事长"
+    },
+    {
+      "slug": "pretty",
+      "lemma": "pretty",
+      "pos": "adj. & adv.",
+      "gloss": "adj. 漂亮的；美观的 adv. 相当；十分；非常"
+    },
+    {
+      "slug": "price",
+      "lemma": "price",
+      "pos": "n.",
+      "gloss": "价格"
+    },
+    {
+      "slug": "pride",
+      "lemma": "pride",
+      "pos": "n.",
+      "gloss": "自豪，骄傲"
+    },
+    {
+      "slug": "primary",
+      "lemma": "primary",
+      "pos": "adj.",
+      "gloss": "小学教育的；首要的"
+    },
+    {
+      "slug": "princess",
+      "lemma": "princess",
+      "pos": "n.",
+      "gloss": "公主"
+    },
+    {
+      "slug": "private",
+      "lemma": "private",
+      "pos": "adj.",
+      "gloss": "不喜欢谈论私事的；私人的"
+    },
+    {
+      "slug": "prize",
+      "lemma": "prize",
+      "pos": "n.",
+      "gloss": "奖；奖励"
+    },
+    {
+      "slug": "probably",
+      "lemma": "probably",
+      "pos": "adv.",
+      "gloss": "很可能；大概"
+    },
+    {
+      "slug": "problem",
+      "lemma": "problem",
+      "pos": "n.",
+      "gloss": "难题；困难"
+    },
+    {
+      "slug": "professor",
+      "lemma": "professor",
+      "pos": "n.",
+      "gloss": "教授"
+    },
+    {
+      "slug": "program",
+      "lemma": "program",
+      "pos": "v. & n.",
+      "gloss": "编写程序；程序；节目；项目"
+    },
+    {
+      "slug": "programmer",
+      "lemma": "programmer",
+      "pos": "n.",
+      "gloss": "程序设计员"
+    },
+    {
+      "slug": "promise",
+      "lemma": "promise",
+      "pos": "v. & n.",
+      "gloss": "承诺；保证"
+    },
+    {
+      "slug": "proper",
+      "lemma": "proper",
+      "pos": "adj.",
+      "gloss": "恰当的"
+    },
+    {
+      "slug": "protect",
+      "lemma": "protect",
+      "pos": "v.",
+      "gloss": "保护；防护"
+    },
+    {
+      "slug": "protection",
+      "lemma": "protection",
+      "pos": "n.",
+      "gloss": "保护；防护"
+    },
+    {
+      "slug": "proud",
+      "lemma": "proud",
+      "pos": "adj.",
+      "gloss": "骄傲的；自豪的"
+    },
+    {
+      "slug": "provide",
+      "lemma": "provide",
+      "pos": "v.",
+      "gloss": "提供；给予"
+    },
+    {
+      "slug": "public",
+      "lemma": "public",
+      "pos": "adj.",
+      "gloss": "公共的；公众的"
+    },
+    {
+      "slug": "punish",
+      "lemma": "punish",
+      "pos": "v.",
+      "gloss": "惩罚；处罚"
+    },
+    {
+      "slug": "purpose",
+      "lemma": "purpose",
+      "pos": "n.",
+      "gloss": "目的；意图"
+    },
+    {
+      "slug": "purr",
+      "lemma": "purr",
+      "pos": "v.",
+      "gloss": "(猫愉快时)发出呜呜声"
+    },
+    {
+      "slug": "push",
+      "lemma": "push",
+      "pos": "v.",
+      "gloss": "督促；推"
+    },
+    {
+      "slug": "queue",
+      "lemma": "queue",
+      "pos": "n.",
+      "gloss": "队"
+    },
+    {
+      "slug": "quickly",
+      "lemma": "quickly",
+      "pos": "adv.",
+      "gloss": "快速地；很快"
+    },
+    {
+      "slug": "quit",
+      "lemma": "quit",
+      "pos": "v.",
+      "gloss": "离开，离任"
+    },
+    {
+      "slug": "quite",
+      "lemma": "quite",
+      "pos": "adv.",
+      "gloss": "相当；完全"
+    },
+    {
+      "slug": "radio",
+      "lemma": "radio",
+      "pos": "n.",
+      "gloss": "无线电广播；收音机"
+    },
+    {
+      "slug": "railway",
+      "lemma": "railway",
+      "pos": "n.",
+      "gloss": "铁路；铁路系统"
+    },
+    {
+      "slug": "rainbow",
+      "lemma": "rainbow",
+      "pos": "n.",
+      "gloss": "虹；彩虹"
+    },
+    {
+      "slug": "rainfall",
+      "lemma": "rainfall",
+      "pos": "n.",
+      "gloss": "降雨量"
+    },
+    {
+      "slug": "rainstorm",
+      "lemma": "rainstorm",
+      "pos": "n.",
+      "gloss": "暴风雨"
+    },
+    {
+      "slug": "raise",
+      "lemma": "raise",
+      "pos": "v.",
+      "gloss": "使升高；提高"
+    },
+    {
+      "slug": "rapid",
+      "lemma": "rapid",
+      "pos": "adj.",
+      "gloss": "快速的"
+    },
+    {
+      "slug": "reach",
+      "lemma": "reach",
+      "pos": "v.",
+      "gloss": "伸手；达到"
+    },
+    {
+      "slug": "reader",
+      "lemma": "reader",
+      "pos": "n.",
+      "gloss": "读者；简易读物"
+    },
+    {
+      "slug": "ready",
+      "lemma": "ready",
+      "pos": "adj. & adv.",
+      "gloss": "准备好的；现成的；已做完；已完成"
+    },
+    {
+      "slug": "real",
+      "lemma": "real",
+      "pos": "adj.",
+      "gloss": "真的；真正的"
+    },
+    {
+      "slug": "realize",
+      "lemma": "realize",
+      "pos": "v.",
+      "gloss": "认识到；实现"
+    },
+    {
+      "slug": "really",
+      "lemma": "really",
+      "pos": "adv.",
+      "gloss": "非常；确实；真正地"
+    },
+    {
+      "slug": "reason",
+      "lemma": "reason",
+      "pos": "n.",
+      "gloss": "原因；理由"
+    },
+    {
+      "slug": "reasonable",
+      "lemma": "reasonable",
+      "pos": "adj.",
+      "gloss": "公平的；合理的"
+    },
+    {
+      "slug": "receive",
+      "lemma": "receive",
+      "pos": "v.",
+      "gloss": "收到"
+    },
+    {
+      "slug": "recently",
+      "lemma": "recently",
+      "pos": "adv.",
+      "gloss": "最近；不久前"
+    },
+    {
+      "slug": "recipe",
+      "lemma": "recipe",
+      "pos": "n.",
+      "gloss": "食谱；烹饪法"
+    },
+    {
+      "slug": "recognize",
+      "lemma": "recognize",
+      "pos": "v.",
+      "gloss": "赞赏，公认；认识，辨别出"
+    },
+    {
+      "slug": "recommendation",
+      "lemma": "recommendation",
+      "pos": "n.",
+      "gloss": "推荐；提议"
+    },
+    {
+      "slug": "record",
+      "lemma": "record",
+      "pos": "v. & n.",
+      "gloss": "记录"
+    },
+    {
+      "slug": "recyclable",
+      "lemma": "recyclable",
+      "pos": "adj.",
+      "gloss": "可回收的"
+    },
+    {
+      "slug": "redwood",
+      "lemma": "redwood",
+      "pos": "n.",
+      "gloss": "红杉；红木"
+    },
+    {
+      "slug": "reef",
+      "lemma": "reef",
+      "pos": "n.",
+      "gloss": "礁；礁脉"
+    },
+    {
+      "slug": "referee",
+      "lemma": "referee",
+      "pos": "n.",
+      "gloss": "裁判"
+    },
+    {
+      "slug": "reflection",
+      "lemma": "reflection",
+      "pos": "n.",
+      "gloss": "反思；感悟"
+    },
+    {
+      "slug": "refrigerator",
+      "lemma": "refrigerator",
+      "pos": "n.",
+      "gloss": "冰箱（= fridge）"
+    },
+    {
+      "slug": "refuse",
+      "lemma": "refuse",
+      "pos": "v.",
+      "gloss": "拒绝；退却"
+    },
+    {
+      "slug": "regret",
+      "lemma": "regret",
+      "pos": "v.",
+      "gloss": "懊悔"
+    },
+    {
+      "slug": "rehearsal",
+      "lemma": "rehearsal",
+      "pos": "n.",
+      "gloss": "排练；排演"
+    },
+    {
+      "slug": "relationship",
+      "lemma": "relationship",
+      "pos": "n.",
+      "gloss": "关系；联系"
+    },
+    {
+      "slug": "relative",
+      "lemma": "relative",
+      "pos": "n.",
+      "gloss": "亲戚；亲属"
+    },
+    {
+      "slug": "relax",
+      "lemma": "relax",
+      "pos": "v.",
+      "gloss": "放松；休息"
+    },
+    {
+      "slug": "remain",
+      "lemma": "remain",
+      "pos": "v.",
+      "gloss": "继续存在；保持不变"
+    },
+    {
+      "slug": "remember",
+      "lemma": "remember",
+      "pos": "v.",
+      "gloss": "记住；记起"
+    },
+    {
+      "slug": "repeat",
+      "lemma": "repeat",
+      "pos": "v.",
+      "gloss": "重复"
+    },
+    {
+      "slug": "reply",
+      "lemma": "reply",
+      "pos": "n. & v.",
+      "gloss": "回答；回复"
+    },
+    {
+      "slug": "report",
+      "lemma": "report",
+      "pos": "n. & v.",
+      "gloss": "汇报；报道"
+    },
+    {
+      "slug": "reporter",
+      "lemma": "reporter",
+      "pos": "n.",
+      "gloss": "记者"
+    },
+    {
+      "slug": "research",
+      "lemma": "research",
+      "pos": "v. & n.",
+      "gloss": "研究；调查"
+    },
+    {
+      "slug": "resolution",
+      "lemma": "resolution",
+      "pos": "n.",
+      "gloss": "决定；决议"
+    },
+    {
+      "slug": "return",
+      "lemma": "return",
+      "pos": "n. & v.",
+      "gloss": "回来；归还"
+    },
+    {
+      "slug": "reunion",
+      "lemma": "reunion",
+      "pos": "n.",
+      "gloss": "团聚；重逢；聚会"
+    },
+    {
+      "slug": "review",
+      "lemma": "review",
+      "pos": "v. & n.",
+      "gloss": "复习；回顾；审查"
+    },
+    {
+      "slug": "rich",
+      "lemma": "rich",
+      "pos": "adj.",
+      "gloss": "富有的；富含……的"
+    },
+    {
+      "slug": "ride",
+      "lemma": "ride",
+      "pos": "v. & n.",
+      "gloss": "骑；旅程"
+    },
+    {
+      "slug": "ring",
+      "lemma": "ring",
+      "pos": "v.",
+      "gloss": "发出铃声 (rang, rung)"
+    },
+    {
+      "slug": "rise",
+      "lemma": "rise",
+      "pos": "v. & n.",
+      "gloss": "起床；升起；增长 / 增加；增强"
+    },
+    {
+      "slug": "risk",
+      "lemma": "risk",
+      "pos": "v. & n.",
+      "gloss": "使……冒风险；危险；风险"
+    },
+    {
+      "slug": "risky",
+      "lemma": "risky",
+      "pos": "adj.",
+      "gloss": "有危险(或风险)的"
+    },
+    {
+      "slug": "road",
+      "lemma": "road",
+      "pos": "n.",
+      "gloss": "道路"
+    },
+    {
+      "slug": "rob",
+      "lemma": "rob",
+      "pos": "v.",
+      "gloss": "掠夺"
+    },
+    {
+      "slug": "rock",
+      "lemma": "rock",
+      "pos": "n.",
+      "gloss": "岩石"
+    },
+    {
+      "slug": "role",
+      "lemma": "role",
+      "pos": "n.",
+      "gloss": "作用；职能；角色"
+    },
+    {
+      "slug": "romance",
+      "lemma": "romance",
+      "pos": "n.",
+      "gloss": "爱情故事；传奇故事"
+    },
+    {
+      "slug": "routine",
+      "lemma": "routine",
+      "pos": "n.",
+      "gloss": "常规"
+    },
+    {
+      "slug": "rub",
+      "lemma": "rub",
+      "pos": "v.",
+      "gloss": "摩擦；揉"
+    },
+    {
+      "slug": "rubbish",
+      "lemma": "rubbish",
+      "pos": "n.",
+      "gloss": "垃圾"
+    },
+    {
+      "slug": "runner",
+      "lemma": "runner",
+      "pos": "n.",
+      "gloss": "赛跑运动员，跑步者"
+    },
+    {
+      "slug": "runny",
+      "lemma": "runny",
+      "pos": "adj.",
+      "gloss": "流鼻涕的；流眼泪的"
+    },
+    {
+      "slug": "rush",
+      "lemma": "rush",
+      "pos": "v. & n.",
+      "gloss": "冲；匆忙"
+    },
+    {
+      "slug": "sadly",
+      "lemma": "sadly",
+      "pos": "adv.",
+      "gloss": "伤心地；令人遗憾"
+    },
+    {
+      "slug": "safeguard",
+      "lemma": "safeguard",
+      "pos": "v. & n.",
+      "gloss": "保护；捍卫；安全设施"
+    },
+    {
+      "slug": "safety",
+      "lemma": "safety",
+      "pos": "n.",
+      "gloss": "安全；安全处所"
+    },
+    {
+      "slug": "salt",
+      "lemma": "salt",
+      "pos": "n.",
+      "gloss": "盐"
+    },
+    {
+      "slug": "same",
+      "lemma": "same",
+      "pos": "adj.",
+      "gloss": "相同的"
+    },
+    {
+      "slug": "sand",
+      "lemma": "sand",
+      "pos": "n.",
+      "gloss": "沙子"
+    },
+    {
+      "slug": "sandwich",
+      "lemma": "sandwich",
+      "pos": "n.",
+      "gloss": "三明治"
+    },
+    {
+      "slug": "satisfied",
+      "lemma": "satisfied",
+      "pos": "adj.",
+      "gloss": "满意的"
+    },
+    {
+      "slug": "scarf",
+      "lemma": "scarf",
+      "pos": "n.",
+      "gloss": "围巾；披巾"
+    },
+    {
+      "slug": "scary",
+      "lemma": "scary",
+      "pos": "adj.",
+      "gloss": "吓人的；恐怖的"
+    },
+    {
+      "slug": "scenery",
+      "lemma": "scenery",
+      "pos": "n.",
+      "gloss": "风景；景色"
+    },
+    {
+      "slug": "schoolgirl",
+      "lemma": "schoolgirl",
+      "pos": "n.",
+      "gloss": "(学校的)女生"
+    },
+    {
+      "slug": "sci-fi",
+      "lemma": "sci-fi",
+      "pos": "n.",
+      "gloss": "科幻小说（或影片等）（= science fiction）"
+    },
+    {
+      "slug": "scientific",
+      "lemma": "scientific",
+      "pos": "adj.",
+      "gloss": "科学的"
+    },
+    {
+      "slug": "scientist",
+      "lemma": "scientist",
+      "pos": "n.",
+      "gloss": "科学家"
+    },
+    {
+      "slug": "scissors",
+      "lemma": "scissors",
+      "pos": "n.",
+      "gloss": "剪刀"
+    },
+    {
+      "slug": "score",
+      "lemma": "score",
+      "pos": "n.",
+      "gloss": "得分；比分"
+    },
+    {
+      "slug": "scream",
+      "lemma": "scream",
+      "pos": "v.",
+      "gloss": "尖叫"
+    },
+    {
+      "slug": "screen",
+      "lemma": "screen",
+      "pos": "n.",
+      "gloss": "屏幕；银幕"
+    },
+    {
+      "slug": "script",
+      "lemma": "script",
+      "pos": "n.",
+      "gloss": "剧本；脚本"
+    },
+    {
+      "slug": "scriptwriter",
+      "lemma": "scriptwriter",
+      "pos": "n.",
+      "gloss": "编剧"
+    },
+    {
+      "slug": "sculpt",
+      "lemma": "sculpt",
+      "pos": "v.",
+      "gloss": "雕刻"
+    },
+    {
+      "slug": "sculpture",
+      "lemma": "sculpture",
+      "pos": "n.",
+      "gloss": "雕塑；雕刻品"
+    },
+    {
+      "slug": "search",
+      "lemma": "search",
+      "pos": "v. & n.",
+      "gloss": "搜寻；寻找"
+    },
+    {
+      "slug": "seat",
+      "lemma": "seat",
+      "pos": "n.",
+      "gloss": "座位"
+    },
+    {
+      "slug": "secondly",
+      "lemma": "secondly",
+      "pos": "adv.",
+      "gloss": "第二；其次"
+    },
+    {
+      "slug": "secret",
+      "lemma": "secret",
+      "pos": "n. & adj.",
+      "gloss": "n. 诀窍；秘密 adj. 秘密的；隐秘的"
+    },
+    {
+      "slug": "secretly",
+      "lemma": "secretly",
+      "pos": "adv.",
+      "gloss": "秘密地"
+    },
+    {
+      "slug": "section",
+      "lemma": "section",
+      "pos": "n.",
+      "gloss": "部分；地区"
+    },
+    {
+      "slug": "security",
+      "lemma": "security",
+      "pos": "n.",
+      "gloss": "安全；保安；保障"
+    },
+    {
+      "slug": "seem",
+      "lemma": "seem",
+      "pos": "v.",
+      "gloss": "似乎"
+    },
+    {
+      "slug": "self",
+      "lemma": "self",
+      "pos": "n.",
+      "gloss": "自我；本来面目"
+    },
+    {
+      "slug": "self-improvement",
+      "lemma": "self-improvement",
+      "pos": "n.",
+      "gloss": "自我改进；自我提高"
+    },
+    {
+      "slug": "selfish",
+      "lemma": "selfish",
+      "pos": "adj.",
+      "gloss": "自私的"
+    },
+    {
+      "slug": "sentence",
+      "lemma": "sentence",
+      "pos": "n. & v.",
+      "gloss": "n. 句子；判决 v. 判决；宣判"
+    },
+    {
+      "slug": "separate",
+      "lemma": "separate",
+      "pos": "adj. & v.",
+      "gloss": "adj. 单独的；分开的 v. (使)分开；(使)分离"
+    },
+    {
+      "slug": "serious",
+      "lemma": "serious",
+      "pos": "adj.",
+      "gloss": "严肃的；严重的"
+    },
+    {
+      "slug": "seriously",
+      "lemma": "seriously",
+      "pos": "adv.",
+      "gloss": "严肃地；认真地"
+    },
+    {
+      "slug": "serve",
+      "lemma": "serve",
+      "pos": "v.",
+      "gloss": "能满足…的需要；服务；提供"
+    },
+    {
+      "slug": "serving",
+      "lemma": "serving",
+      "pos": "adj. & n.",
+      "gloss": "分菜用的；一份食物"
+    },
+    {
+      "slug": "set",
+      "lemma": "set",
+      "pos": "v.",
+      "gloss": "使处于某种状况；使开始"
+    },
+    {
+      "slug": "several",
+      "lemma": "several",
+      "pos": "pron. & adj.",
+      "gloss": "几个；一些；各自的"
+    },
+    {
+      "slug": "shake",
+      "lemma": "shake",
+      "pos": "v.",
+      "gloss": "与(某人)握手；摇动"
+    },
+    {
+      "slug": "shall",
+      "lemma": "shall",
+      "pos": "modal v.",
+      "gloss": "(should) 将；将要"
+    },
+    {
+      "slug": "shame",
+      "lemma": "shame",
+      "pos": "n.",
+      "gloss": "羞耻；让人遗憾的事"
+    },
+    {
+      "slug": "shine",
+      "lemma": "shine",
+      "pos": "v.",
+      "gloss": "照耀"
+    },
+    {
+      "slug": "shocked",
+      "lemma": "shocked",
+      "pos": "adj.",
+      "gloss": "震惊的"
+    },
+    {
+      "slug": "shortly",
+      "lemma": "shortly",
+      "pos": "adv.",
+      "gloss": "不久"
+    },
+    {
+      "slug": "shoulder",
+      "lemma": "shoulder",
+      "pos": "n.",
+      "gloss": "肩膀；肩部"
+    },
+    {
+      "slug": "shout",
+      "lemma": "shout",
+      "pos": "v. & n.",
+      "gloss": "喊叫"
+    },
+    {
+      "slug": "shut",
+      "lemma": "shut",
+      "pos": "v.",
+      "gloss": "关闭；合上；住嘴"
+    },
+    {
+      "slug": "shy",
+      "lemma": "shy",
+      "pos": "adj.",
+      "gloss": "害羞的"
+    },
+    {
+      "slug": "sick",
+      "lemma": "sick",
+      "pos": "adj.",
+      "gloss": "生病的；恶心的"
+    },
+    {
+      "slug": "sign",
+      "lemma": "sign",
+      "pos": "n. & v.",
+      "gloss": "n. 手势；迹象；标志 v. 签（名）；签字"
+    },
+    {
+      "slug": "sign-off",
+      "lemma": "sign-off",
+      "pos": "n.",
+      "gloss": "结束写信"
+    },
+    {
+      "slug": "silk",
+      "lemma": "silk",
+      "pos": "n.",
+      "gloss": "丝绸；（蚕）丝"
+    },
+    {
+      "slug": "silly",
+      "lemma": "silly",
+      "pos": "adj.",
+      "gloss": "愚蠢的；傻的"
+    },
+    {
+      "slug": "silver",
+      "lemma": "silver",
+      "pos": "adj. & n.",
+      "gloss": "银色的；银"
+    },
+    {
+      "slug": "similar",
+      "lemma": "similar",
+      "pos": "adj.",
+      "gloss": "类似的；相像的"
+    },
+    {
+      "slug": "similarity",
+      "lemma": "similarity",
+      "pos": "n.",
+      "gloss": "相似之处"
+    },
+    {
+      "slug": "simple",
+      "lemma": "simple",
+      "pos": "adj.",
+      "gloss": "简单的；朴素的"
+    },
+    {
+      "slug": "simply",
+      "lemma": "simply",
+      "pos": "adv.",
+      "gloss": "仅仅；只；简单地"
+    },
+    {
+      "slug": "since",
+      "lemma": "since",
+      "pos": "prep. & adv. & conj.",
+      "gloss": "自……以后；从……以来；既然；由于"
+    },
+    {
+      "slug": "sincere",
+      "lemma": "sincere",
+      "pos": "adj.",
+      "gloss": "真诚的；诚实的"
+    },
+    {
+      "slug": "sincerely",
+      "lemma": "sincerely",
+      "pos": "adv.",
+      "gloss": "真诚地；诚实地"
+    },
+    {
+      "slug": "singer",
+      "lemma": "singer",
+      "pos": "n.",
+      "gloss": "歌手"
+    },
+    {
+      "slug": "single",
+      "lemma": "single",
+      "pos": "adj.",
+      "gloss": "单个的；单身的"
+    },
+    {
+      "slug": "situation",
+      "lemma": "situation",
+      "pos": "n.",
+      "gloss": "情况；状况"
+    },
+    {
+      "slug": "skate",
+      "lemma": "skate",
+      "pos": "v.",
+      "gloss": "滑冰"
+    },
+    {
+      "slug": "skill",
+      "lemma": "skill",
+      "pos": "n.",
+      "gloss": "技能"
+    },
+    {
+      "slug": "slice",
+      "lemma": "slice",
+      "pos": "n. & v.",
+      "gloss": "n. 薄片；片 v. 把……切成薄片；切；割"
+    },
+    {
+      "slug": "slowly",
+      "lemma": "slowly",
+      "pos": "adv.",
+      "gloss": "缓慢地"
+    },
+    {
+      "slug": "smart",
+      "lemma": "smart",
+      "pos": "adj.",
+      "gloss": "智能的；聪明的"
+    },
+    {
+      "slug": "smoke",
+      "lemma": "smoke",
+      "pos": "n. & v.",
+      "gloss": "烟；吸烟；冒烟"
+    },
+    {
+      "slug": "snake",
+      "lemma": "snake",
+      "pos": "n.",
+      "gloss": "蛇"
+    },
+    {
+      "slug": "snorkel",
+      "lemma": "snorkel",
+      "pos": "v. & n.",
+      "gloss": "使用呼吸管潜泳；(浮潜用的)呼吸管"
+    },
+    {
+      "slug": "snowstorm",
+      "lemma": "snowstorm",
+      "pos": "n.",
+      "gloss": "雪暴；暴风雪"
+    },
+    {
+      "slug": "social",
+      "lemma": "social",
+      "pos": "adj. & n.",
+      "gloss": "adj. 社会的；社交的 n. 联谊会；联欢会"
+    },
+    {
+      "slug": "society",
+      "lemma": "society",
+      "pos": "n.",
+      "gloss": "社会；社团"
+    },
+    {
+      "slug": "solve",
+      "lemma": "solve",
+      "pos": "v.",
+      "gloss": "解决；解答"
+    },
+    {
+      "slug": "somebody",
+      "lemma": "somebody",
+      "pos": "pron.",
+      "gloss": "某人；有人"
+    },
+    {
+      "slug": "someone",
+      "lemma": "someone",
+      "pos": "pron.",
+      "gloss": "某人；有人"
+    },
+    {
+      "slug": "something",
+      "lemma": "something",
+      "pos": "pron.",
+      "gloss": "某事；某物"
+    },
+    {
+      "slug": "sometime",
+      "lemma": "sometime",
+      "pos": "adv.",
+      "gloss": "在某时"
+    },
+    {
+      "slug": "somewhere",
+      "lemma": "somewhere",
+      "pos": "adv. & pron.",
+      "gloss": "在某处；到某处；某处；某个地方"
+    },
+    {
+      "slug": "son",
+      "lemma": "son",
+      "pos": "n.",
+      "gloss": "儿子"
+    },
+    {
+      "slug": "sore",
+      "lemma": "sore",
+      "pos": "adj.",
+      "gloss": "疼痛的；酸痛的"
+    },
+    {
+      "slug": "soundly",
+      "lemma": "soundly",
+      "pos": "adv.",
+      "gloss": "(睡觉)酣畅地；可靠地"
+    },
+    {
+      "slug": "south",
+      "lemma": "south",
+      "pos": "n.",
+      "gloss": "南部；南；南方"
+    },
+    {
+      "slug": "southern",
+      "lemma": "southern",
+      "pos": "adj.",
+      "gloss": "南部的；向南的"
+    },
+    {
+      "slug": "southwestern",
+      "lemma": "southwestern",
+      "pos": "adj.",
+      "gloss": "西南的；西南方向的"
+    },
+    {
+      "slug": "spaghetti",
+      "lemma": "spaghetti",
+      "pos": "n.",
+      "gloss": "意大利细面条"
+    },
+    {
+      "slug": "spare",
+      "lemma": "spare",
+      "pos": "adj. & v.",
+      "gloss": "adj. 空闲的；备用的 v. 抽出；拨出"
+    },
+    {
+      "slug": "speaker",
+      "lemma": "speaker",
+      "pos": "n.",
+      "gloss": "说话者；发言者"
+    },
+    {
+      "slug": "speech",
+      "lemma": "speech",
+      "pos": "n.",
+      "gloss": "演说；发言"
+    },
+    {
+      "slug": "spell",
+      "lemma": "spell",
+      "pos": "v.",
+      "gloss": "用字母拼；拼写"
+    },
+    {
+      "slug": "spirit",
+      "lemma": "spirit",
+      "pos": "n.",
+      "gloss": "精神；情绪"
+    },
+    {
+      "slug": "spoiled",
+      "lemma": "spoiled",
+      "pos": "adj.",
+      "gloss": "宠坏的；娇惯坏的 (= spoilt)"
+    },
+    {
+      "slug": "square",
+      "lemma": "square",
+      "pos": "n. & adj.",
+      "gloss": "广场；正方形；正方形的；平方的"
+    },
+    {
+      "slug": "stadium",
+      "lemma": "stadium",
+      "pos": "n.",
+      "gloss": "体育馆；运动场"
+    },
+    {
+      "slug": "stamp",
+      "lemma": "stamp",
+      "pos": "n.",
+      "gloss": "邮票"
+    },
+    {
+      "slug": "standard",
+      "lemma": "standard",
+      "pos": "n. & adj.",
+      "gloss": "标准；水平；标准的"
+    },
+    {
+      "slug": "starter",
+      "lemma": "starter",
+      "pos": "n.",
+      "gloss": "过渡单元"
+    },
+    {
+      "slug": "state",
+      "lemma": "state",
+      "pos": "n. & v.",
+      "gloss": "状态；国家；州；陈述"
+    },
+    {
+      "slug": "station",
+      "lemma": "station",
+      "pos": "n.",
+      "gloss": "火车站；公共汽车站"
+    },
+    {
+      "slug": "steal",
+      "lemma": "steal",
+      "pos": "v.",
+      "gloss": "偷；窃取 (stole, stolen)"
+    },
+    {
+      "slug": "step",
+      "lemma": "step",
+      "pos": "n.",
+      "gloss": "步骤；脚步"
+    },
+    {
+      "slug": "stick",
+      "lemma": "stick",
+      "pos": "v. & n.",
+      "gloss": "v. (stuck) 粘贴；将……刺入 n. 枝条；棍"
+    },
+    {
+      "slug": "stir-fry",
+      "lemma": "stir-fry",
+      "pos": "v.",
+      "gloss": "翻炒；炒；爆"
+    },
+    {
+      "slug": "stomach",
+      "lemma": "stomach",
+      "pos": "n.",
+      "gloss": "胃；腹部"
+    },
+    {
+      "slug": "stomachache",
+      "lemma": "stomachache",
+      "pos": "n.",
+      "gloss": "胃痛；肚子疼"
+    },
+    {
+      "slug": "store",
+      "lemma": "store",
+      "pos": "v. & n.",
+      "gloss": "v. 贮存；存储 n. 百货商店；店铺"
+    },
+    {
+      "slug": "storm",
+      "lemma": "storm",
+      "pos": "n.",
+      "gloss": "暴风雨"
+    },
+    {
+      "slug": "stormy",
+      "lemma": "stormy",
+      "pos": "adj.",
+      "gloss": "有暴风雨的"
+    },
+    {
+      "slug": "storyteller",
+      "lemma": "storyteller",
+      "pos": "n.",
+      "gloss": "故事(或小说)作者"
+    },
+    {
+      "slug": "stove",
+      "lemma": "stove",
+      "pos": "n.",
+      "gloss": "厨房灶具；炉子"
+    },
+    {
+      "slug": "straightforward",
+      "lemma": "straightforward",
+      "pos": "adj.",
+      "gloss": "坦率的；简单的"
+    },
+    {
+      "slug": "strange",
+      "lemma": "strange",
+      "pos": "adj.",
+      "gloss": "奇怪的；陌生的"
+    },
+    {
+      "slug": "stranger",
+      "lemma": "stranger",
+      "pos": "n.",
+      "gloss": "陌生人"
+    },
+    {
+      "slug": "strict",
+      "lemma": "strict",
+      "pos": "adj.",
+      "gloss": "严格的；严厉的"
+    },
+    {
+      "slug": "string",
+      "lemma": "string",
+      "pos": "n.",
+      "gloss": "琴弦；细绳"
+    },
+    {
+      "slug": "stroke",
+      "lemma": "stroke",
+      "pos": "n.",
+      "gloss": "笔画；击球"
+    },
+    {
+      "slug": "structure",
+      "lemma": "structure",
+      "pos": "n.",
+      "gloss": "结构(体)；构造；体系"
+    },
+    {
+      "slug": "succeed",
+      "lemma": "succeed",
+      "pos": "v.",
+      "gloss": "成功"
+    },
+    {
+      "slug": "success",
+      "lemma": "success",
+      "pos": "n.",
+      "gloss": "成功"
+    },
+    {
+      "slug": "successful",
+      "lemma": "successful",
+      "pos": "adj.",
+      "gloss": "成功的；有成就的"
+    },
+    {
+      "slug": "successfully",
+      "lemma": "successfully",
+      "pos": "adv.",
+      "gloss": "成功地；顺利地"
+    },
+    {
+      "slug": "such",
+      "lemma": "such",
+      "pos": "adj. & prep.",
+      "gloss": "这样的；例如"
+    },
+    {
+      "slug": "sudden",
+      "lemma": "sudden",
+      "pos": "adj.",
+      "gloss": "突然的；骤然的"
+    },
+    {
+      "slug": "suddenly",
+      "lemma": "suddenly",
+      "pos": "adv.",
+      "gloss": "突然地；出乎意料地"
+    },
+    {
+      "slug": "suffering",
+      "lemma": "suffering",
+      "pos": "n.",
+      "gloss": "痛苦，苦难"
+    },
+    {
+      "slug": "sugar",
+      "lemma": "sugar",
+      "pos": "n.",
+      "gloss": "糖"
+    },
+    {
+      "slug": "suggestion",
+      "lemma": "suggestion",
+      "pos": "n.",
+      "gloss": "建议；提议"
+    },
+    {
+      "slug": "sunlight",
+      "lemma": "sunlight",
+      "pos": "n.",
+      "gloss": "阳光"
+    },
+    {
+      "slug": "sunshine",
+      "lemma": "sunshine",
+      "pos": "n.",
+      "gloss": "阳光"
+    },
+    {
+      "slug": "supporting",
+      "lemma": "supporting",
+      "pos": "adj.",
+      "gloss": "次要的，配角的"
+    },
+    {
+      "slug": "suppose",
+      "lemma": "suppose",
+      "pos": "v.",
+      "gloss": "认为，推断；假设"
+    },
+    {
+      "slug": "surely",
+      "lemma": "surely",
+      "pos": "adv.",
+      "gloss": "想必；必定"
+    },
+    {
+      "slug": "surface",
+      "lemma": "surface",
+      "pos": "n.",
+      "gloss": "表面；表层"
+    },
+    {
+      "slug": "surprise",
+      "lemma": "surprise",
+      "pos": "n. & v.",
+      "gloss": "惊奇；惊讶 / 使感到意外"
+    },
+    {
+      "slug": "surprised",
+      "lemma": "surprised",
+      "pos": "adj.",
+      "gloss": "惊奇的；惊讶的"
+    },
+    {
+      "slug": "surprisingly",
+      "lemma": "surprisingly",
+      "pos": "adv.",
+      "gloss": "出人意料地；惊人地"
+    },
+    {
+      "slug": "sustainable",
+      "lemma": "sustainable",
+      "pos": "adj.",
+      "gloss": "可持续的"
+    },
+    {
+      "slug": "swan",
+      "lemma": "swan",
+      "pos": "n.",
+      "gloss": "天鹅"
+    },
+    {
+      "slug": "sweet",
+      "lemma": "sweet",
+      "pos": "n. & adj.",
+      "gloss": "糖果；甜的"
+    },
+    {
+      "slug": "sweetness",
+      "lemma": "sweetness",
+      "pos": "n.",
+      "gloss": "甜；芬芳；愉悦"
+    },
+    {
+      "slug": "swimmer",
+      "lemma": "swimmer",
+      "pos": "n.",
+      "gloss": "游泳者"
+    },
+    {
+      "slug": "tablespoon",
+      "lemma": "tablespoon",
+      "pos": "n.",
+      "gloss": "一汤匙（的量）；餐匙；汤匙"
+    },
+    {
+      "slug": "talented",
+      "lemma": "talented",
+      "pos": "adj.",
+      "gloss": "有天赋的"
+    },
+    {
+      "slug": "task",
+      "lemma": "task",
+      "pos": "n.",
+      "gloss": "任务；工作"
+    },
+    {
+      "slug": "teammate",
+      "lemma": "teammate",
+      "pos": "n.",
+      "gloss": "同队队员；队友"
+    },
+    {
+      "slug": "teamwork",
+      "lemma": "teamwork",
+      "pos": "n.",
+      "gloss": "团队合作"
+    },
+    {
+      "slug": "technique",
+      "lemma": "technique",
+      "pos": "n.",
+      "gloss": "技巧，技艺"
+    },
+    {
+      "slug": "technological",
+      "lemma": "technological",
+      "pos": "adj.",
+      "gloss": "科技的"
+    },
+    {
+      "slug": "technology",
+      "lemma": "technology",
+      "pos": "n.",
+      "gloss": "科技；工艺"
+    },
+    {
+      "slug": "temper",
+      "lemma": "temper",
+      "pos": "n.",
+      "gloss": "脾气；怒气"
+    },
+    {
+      "slug": "temperature",
+      "lemma": "temperature",
+      "pos": "n.",
+      "gloss": "温度"
+    },
+    {
+      "slug": "tennis",
+      "lemma": "tennis",
+      "pos": "n.",
+      "gloss": "网球"
+    },
+    {
+      "slug": "term",
+      "lemma": "term",
+      "pos": "n.",
+      "gloss": "学期"
+    },
+    {
+      "slug": "terrible",
+      "lemma": "terrible",
+      "pos": "adj.",
+      "gloss": "糟糕的；可怕的"
+    },
+    {
+      "slug": "terribly",
+      "lemma": "terribly",
+      "pos": "adv.",
+      "gloss": "非常糟地；非常"
+    },
+    {
+      "slug": "test",
+      "lemma": "test",
+      "pos": "n. & v.",
+      "gloss": "检查；测验"
+    },
+    {
+      "slug": "text",
+      "lemma": "text",
+      "pos": "n. & v.",
+      "gloss": "n. 正文；文本 v. (用手机给某人)发短信"
+    },
+    {
+      "slug": "thankful",
+      "lemma": "thankful",
+      "pos": "adj.",
+      "gloss": "感谢的；感激的"
+    },
+    {
+      "slug": "thankfully",
+      "lemma": "thankfully",
+      "pos": "adv.",
+      "gloss": "幸亏；感激地"
+    },
+    {
+      "slug": "theatre",
+      "lemma": "theatre",
+      "pos": "n.",
+      "gloss": "戏院；剧场"
+    },
+    {
+      "slug": "themselves",
+      "lemma": "themselves",
+      "pos": "pron.",
+      "gloss": "他（或她、它）们自己"
+    },
+    {
+      "slug": "theory",
+      "lemma": "theory",
+      "pos": "n.",
+      "gloss": "理论；学说"
+    },
+    {
+      "slug": "thick",
+      "lemma": "thick",
+      "pos": "adj.",
+      "gloss": "厚的；浓密的"
+    },
+    {
+      "slug": "thinker",
+      "lemma": "thinker",
+      "pos": "n.",
+      "gloss": "思想家；思考者"
+    },
+    {
+      "slug": "thinking",
+      "lemma": "thinking",
+      "pos": "n.",
+      "gloss": "思考；想法"
+    },
+    {
+      "slug": "thirdly",
+      "lemma": "thirdly",
+      "pos": "adv.",
+      "gloss": "第三"
+    },
+    {
+      "slug": "thirsty",
+      "lemma": "thirsty",
+      "pos": "adj.",
+      "gloss": "口渴的"
+    },
+    {
+      "slug": "though",
+      "lemma": "though",
+      "pos": "conj.",
+      "gloss": "虽然；尽管"
+    },
+    {
+      "slug": "thoughtful",
+      "lemma": "thoughtful",
+      "pos": "adj.",
+      "gloss": "深思熟虑的；体贴的"
+    },
+    {
+      "slug": "throat",
+      "lemma": "throat",
+      "pos": "n.",
+      "gloss": "喉咙"
+    },
+    {
+      "slug": "throne",
+      "lemma": "throne",
+      "pos": "n.",
+      "gloss": "宝座；王位"
+    },
+    {
+      "slug": "through",
+      "lemma": "through",
+      "pos": "prep.",
+      "gloss": "穿过；凭借"
+    },
+    {
+      "slug": "throw",
+      "lemma": "throw",
+      "pos": "v.",
+      "gloss": "猛动身体(部位)；扔；抛 (threw, thrown)"
+    },
+    {
+      "slug": "thunder",
+      "lemma": "thunder",
+      "pos": "n. & v.",
+      "gloss": "雷；雷声；打雷"
+    },
+    {
+      "slug": "tight",
+      "lemma": "tight",
+      "pos": "adj.",
+      "gloss": "疼痛的；憋气的；紧的；牢实的"
+    },
+    {
+      "slug": "tiny",
+      "lemma": "tiny",
+      "pos": "adj.",
+      "gloss": "极小的；微小的"
+    },
+    {
+      "slug": "tireless",
+      "lemma": "tireless",
+      "pos": "adj.",
+      "gloss": "不知疲倦的"
+    },
+    {
+      "slug": "tiring",
+      "lemma": "tiring",
+      "pos": "adj.",
+      "gloss": "令人疲倦的"
+    },
+    {
+      "slug": "tofu",
+      "lemma": "tofu",
+      "pos": "n.",
+      "gloss": "豆腐"
+    },
+    {
+      "slug": "ton",
+      "lemma": "ton",
+      "pos": "n.",
+      "gloss": "吨"
+    },
+    {
+      "slug": "tonight",
+      "lemma": "tonight",
+      "pos": "adv. & n.",
+      "gloss": "在今晚；今夜"
+    },
+    {
+      "slug": "tool",
+      "lemma": "tool",
+      "pos": "n.",
+      "gloss": "工具；手段"
+    },
+    {
+      "slug": "toothache",
+      "lemma": "toothache",
+      "pos": "n.",
+      "gloss": "牙痛"
+    },
+    {
+      "slug": "total",
+      "lemma": "total",
+      "pos": "n. & adj.",
+      "gloss": "总数；合计 / 总的；全体的"
+    },
+    {
+      "slug": "touching",
+      "lemma": "touching",
+      "pos": "adj.",
+      "gloss": "感人的"
+    },
+    {
+      "slug": "tour",
+      "lemma": "tour",
+      "pos": "n. & v.",
+      "gloss": "旅行；旅游"
+    },
+    {
+      "slug": "tourist",
+      "lemma": "tourist",
+      "pos": "n.",
+      "gloss": "旅行者；观光客"
+    },
+    {
+      "slug": "towards",
+      "lemma": "towards",
+      "pos": "prep.",
+      "gloss": "向；朝（= toward）"
+    },
+    {
+      "slug": "tower",
+      "lemma": "tower",
+      "pos": "n.",
+      "gloss": "塔；塔楼"
+    },
+    {
+      "slug": "town",
+      "lemma": "town",
+      "pos": "n.",
+      "gloss": "镇；商业区"
+    },
+    {
+      "slug": "traditional",
+      "lemma": "traditional",
+      "pos": "adj.",
+      "gloss": "传统的"
+    },
+    {
+      "slug": "traffic",
+      "lemma": "traffic",
+      "pos": "n. & v.",
+      "gloss": "n. 交通；运输 v. (非法)进行交易"
+    },
+    {
+      "slug": "training",
+      "lemma": "training",
+      "pos": "n.",
+      "gloss": "训练；培训"
+    },
+    {
+      "slug": "traveller",
+      "lemma": "traveller",
+      "pos": "n.",
+      "gloss": "旅行者；游客 (= traveler)"
+    },
+    {
+      "slug": "treasure",
+      "lemma": "treasure",
+      "pos": "n. & v.",
+      "gloss": "n. 宝物；财富 v. 珍视"
+    },
+    {
+      "slug": "treat",
+      "lemma": "treat",
+      "pos": "v. & n.",
+      "gloss": "对待；治疗；款待"
+    },
+    {
+      "slug": "trouble",
+      "lemma": "trouble",
+      "pos": "n. & v.",
+      "gloss": "苦恼；困难；使忧虑"
+    },
+    {
+      "slug": "truck",
+      "lemma": "truck",
+      "pos": "n.",
+      "gloss": "卡车"
+    },
+    {
+      "slug": "true",
+      "lemma": "true",
+      "pos": "adj.",
+      "gloss": "符合事实的；真正的"
+    },
+    {
+      "slug": "trunk",
+      "lemma": "trunk",
+      "pos": "n.",
+      "gloss": "象鼻"
+    },
+    {
+      "slug": "trust",
+      "lemma": "trust",
+      "pos": "n. & v.",
+      "gloss": "信任；相信"
+    },
+    {
+      "slug": "truth",
+      "lemma": "truth",
+      "pos": "n.",
+      "gloss": "真相；事实"
+    },
+    {
+      "slug": "try",
+      "lemma": "try",
+      "pos": "v. & n.",
+      "gloss": "尝试；努力"
+    },
+    {
+      "slug": "turtle",
+      "lemma": "turtle",
+      "pos": "n.",
+      "gloss": "海龟；龟"
+    },
+    {
+      "slug": "twin",
+      "lemma": "twin",
+      "pos": "n. & adj.",
+      "gloss": "双胞胎之一 / 双胞胎之一的"
+    },
+    {
+      "slug": "ugly",
+      "lemma": "ugly",
+      "pos": "adj.",
+      "gloss": "丑陋的；难看的"
+    },
+    {
+      "slug": "unable",
+      "lemma": "unable",
+      "pos": "adj.",
+      "gloss": "未能，无法"
+    },
+    {
+      "slug": "uncomfortable",
+      "lemma": "uncomfortable",
+      "pos": "adj.",
+      "gloss": "不自在的，使人不舒服的"
+    },
+    {
+      "slug": "uncommon",
+      "lemma": "uncommon",
+      "pos": "adj.",
+      "gloss": "罕见的；不寻常的"
+    },
+    {
+      "slug": "underwater",
+      "lemma": "underwater",
+      "pos": "adj. & adv.",
+      "gloss": "水下的；在水下"
+    },
+    {
+      "slug": "undoubtedly",
+      "lemma": "undoubtedly",
+      "pos": "adv.",
+      "gloss": "无疑地"
+    },
+    {
+      "slug": "unfamiliar",
+      "lemma": "unfamiliar",
+      "pos": "adj.",
+      "gloss": "不熟悉的"
+    },
+    {
+      "slug": "unfortunately",
+      "lemma": "unfortunately",
+      "pos": "adv.",
+      "gloss": "不幸地；可惜地"
+    },
+    {
+      "slug": "unhealthy",
+      "lemma": "unhealthy",
+      "pos": "adj.",
+      "gloss": "不健康的"
+    },
+    {
+      "slug": "uniform",
+      "lemma": "uniform",
+      "pos": "n.",
+      "gloss": "校服；制服"
+    },
+    {
+      "slug": "unit",
+      "lemma": "unit",
+      "pos": "n.",
+      "gloss": "单元"
+    },
+    {
+      "slug": "university",
+      "lemma": "university",
+      "pos": "n.",
+      "gloss": "（综合性）大学；高等学府"
+    },
+    {
+      "slug": "unless",
+      "lemma": "unless",
+      "pos": "conj.",
+      "gloss": "除非；如果不"
+    },
+    {
+      "slug": "unlike",
+      "lemma": "unlike",
+      "pos": "prep.",
+      "gloss": "不像"
+    },
+    {
+      "slug": "unlock",
+      "lemma": "unlock",
+      "pos": "v.",
+      "gloss": "开……的锁；发现；揭开"
+    },
+    {
+      "slug": "unlucky",
+      "lemma": "unlucky",
+      "pos": "adj.",
+      "gloss": "不幸的；不顺利的；不吉利的"
+    },
+    {
+      "slug": "unsafe",
+      "lemma": "unsafe",
+      "pos": "adj.",
+      "gloss": "不安全的；危险的"
+    },
+    {
+      "slug": "untidy",
+      "lemma": "untidy",
+      "pos": "adj.",
+      "gloss": "不整洁的"
+    },
+    {
+      "slug": "until",
+      "lemma": "until",
+      "pos": "prep. & conj.",
+      "gloss": "到……时；直到……为止"
+    },
+    {
+      "slug": "unused",
+      "lemma": "unused",
+      "pos": "adj.",
+      "gloss": "未用过的"
+    },
+    {
+      "slug": "upon",
+      "lemma": "upon",
+      "pos": "prep.",
+      "gloss": "在……上"
+    },
+    {
+      "slug": "usual",
+      "lemma": "usual",
+      "pos": "adj.",
+      "gloss": "通常的；寻常的"
+    },
+    {
+      "slug": "valuable",
+      "lemma": "valuable",
+      "pos": "adj.",
+      "gloss": "很有用的；宝贵的"
+    },
+    {
+      "slug": "value",
+      "lemma": "value",
+      "pos": "n.",
+      "gloss": "重要作用；价值"
+    },
+    {
+      "slug": "vessel",
+      "lemma": "vessel",
+      "pos": "n.",
+      "gloss": "大船；轮船"
+    },
+    {
+      "slug": "victory",
+      "lemma": "victory",
+      "pos": "n.",
+      "gloss": "胜利；成功"
+    },
+    {
+      "slug": "viewpoint",
+      "lemma": "viewpoint",
+      "pos": "n.",
+      "gloss": "观点；视角"
+    },
+    {
+      "slug": "violin",
+      "lemma": "violin",
+      "pos": "n.",
+      "gloss": "小提琴"
+    },
+    {
+      "slug": "virus",
+      "lemma": "virus",
+      "pos": "n.",
+      "gloss": "病毒"
+    },
+    {
+      "slug": "visible",
+      "lemma": "visible",
+      "pos": "adj.",
+      "gloss": "看得见的；可见的"
+    },
+    {
+      "slug": "visitor",
+      "lemma": "visitor",
+      "pos": "n.",
+      "gloss": "参观者；来访者"
+    },
+    {
+      "slug": "vivid",
+      "lemma": "vivid",
+      "pos": "adj.",
+      "gloss": "生动的；鲜艳的"
+    },
+    {
+      "slug": "voice",
+      "lemma": "voice",
+      "pos": "n.",
+      "gloss": "嗓音；声音"
+    },
+    {
+      "slug": "voluntary",
+      "lemma": "voluntary",
+      "pos": "adj.",
+      "gloss": "自愿的；无偿的"
+    },
+    {
+      "slug": "vs",
+      "lemma": "vs",
+      "pos": "prep.",
+      "gloss": "对；对抗（= versus）"
+    },
+    {
+      "slug": "wait",
+      "lemma": "wait",
+      "pos": "v.",
+      "gloss": "等待"
+    },
+    {
+      "slug": "wallet",
+      "lemma": "wallet",
+      "pos": "n.",
+      "gloss": "钱包；皮夹"
+    },
+    {
+      "slug": "war",
+      "lemma": "war",
+      "pos": "n.",
+      "gloss": "战争"
+    },
+    {
+      "slug": "warmly",
+      "lemma": "warmly",
+      "pos": "adv.",
+      "gloss": "热情地；温暖地"
+    },
+    {
+      "slug": "warn",
+      "lemma": "warn",
+      "pos": "v.",
+      "gloss": "警告；提醒注意"
+    },
+    {
+      "slug": "wasteful",
+      "lemma": "wasteful",
+      "pos": "adj.",
+      "gloss": "浪费的"
+    },
+    {
+      "slug": "wastewater",
+      "lemma": "wastewater",
+      "pos": "n.",
+      "gloss": "废水"
+    },
+    {
+      "slug": "weak",
+      "lemma": "weak",
+      "pos": "adj.",
+      "gloss": "虚弱的"
+    },
+    {
+      "slug": "weekday",
+      "lemma": "weekday",
+      "pos": "n.",
+      "gloss": "工作日"
+    },
+    {
+      "slug": "weigh",
+      "lemma": "weigh",
+      "pos": "v.",
+      "gloss": "有……重；称重量"
+    },
+    {
+      "slug": "west",
+      "lemma": "west",
+      "pos": "n.",
+      "gloss": "西部；西；西方"
+    },
+    {
+      "slug": "whatever",
+      "lemma": "whatever",
+      "pos": "pron.",
+      "gloss": "无论什么，不管什么"
+    },
+    {
+      "slug": "whenever",
+      "lemma": "whenever",
+      "pos": "adv. & conj.",
+      "gloss": "每当；在任何……的时候"
+    },
+    {
+      "slug": "wherever",
+      "lemma": "wherever",
+      "pos": "adv. & conj.",
+      "gloss": "无论去哪里；在任何地方"
+    },
+    {
+      "slug": "whether",
+      "lemma": "whether",
+      "pos": "conj.",
+      "gloss": "是否"
+    },
+    {
+      "slug": "while",
+      "lemma": "while",
+      "pos": "n. & conj.",
+      "gloss": "一段时间；一会儿 / 在……期间；当……的时候"
+    },
+    {
+      "slug": "whiteboard",
+      "lemma": "whiteboard",
+      "pos": "n.",
+      "gloss": "白板；白色书写板"
+    },
+    {
+      "slug": "whom",
+      "lemma": "whom",
+      "pos": "pron.",
+      "gloss": "谁；什么人"
+    },
+    {
+      "slug": "widely",
+      "lemma": "widely",
+      "pos": "adv.",
+      "gloss": "普遍地，广泛地"
+    },
+    {
+      "slug": "wife",
+      "lemma": "wife",
+      "pos": "n.",
+      "gloss": "(pl. wives) 妻子"
+    },
+    {
+      "slug": "wildfire",
+      "lemma": "wildfire",
+      "pos": "n.",
+      "gloss": "野火"
+    },
+    {
+      "slug": "wildlife",
+      "lemma": "wildlife",
+      "pos": "n.",
+      "gloss": "野生动物；野生生物"
+    },
+    {
+      "slug": "will",
+      "lemma": "will",
+      "pos": "n.",
+      "gloss": "意志，毅力；意愿"
+    },
+    {
+      "slug": "wing",
+      "lemma": "wing",
+      "pos": "n.",
+      "gloss": "翅膀；翼"
+    },
+    {
+      "slug": "wise",
+      "lemma": "wise",
+      "pos": "adj.",
+      "gloss": "明智的；高明的"
+    },
+    {
+      "slug": "wisely",
+      "lemma": "wisely",
+      "pos": "adv.",
+      "gloss": "聪明地；明智地"
+    },
+    {
+      "slug": "without",
+      "lemma": "without",
+      "pos": "prep.",
+      "gloss": "没有；缺乏"
+    },
+    {
+      "slug": "wolf",
+      "lemma": "wolf",
+      "pos": "n.",
+      "gloss": "狼"
+    },
+    {
+      "slug": "wonder",
+      "lemma": "wonder",
+      "pos": "n. & v.",
+      "gloss": "奇观；惊叹；琢磨；想知道"
+    },
+    {
+      "slug": "world-class",
+      "lemma": "world-class",
+      "pos": "adj.",
+      "gloss": "世界级的，世界一流的"
+    },
+    {
+      "slug": "worldwide",
+      "lemma": "worldwide",
+      "pos": "adj. & adv.",
+      "gloss": "世界范围的；在全世界"
+    },
+    {
+      "slug": "worse",
+      "lemma": "worse",
+      "pos": "adj. & adv.",
+      "gloss": "(bad/badly 的比较级) 更差的；更坏的；更糟"
+    },
+    {
+      "slug": "worst",
+      "lemma": "worst",
+      "pos": "adj. & adv.",
+      "gloss": "最坏(的)；最糟(的)"
+    },
+    {
+      "slug": "worth",
+      "lemma": "worth",
+      "pos": "adj.",
+      "gloss": "值得；有价值"
+    },
+    {
+      "slug": "would",
+      "lemma": "would",
+      "pos": "modal v.",
+      "gloss": "想；将会"
+    },
+    {
+      "slug": "writing",
+      "lemma": "writing",
+      "pos": "n.",
+      "gloss": "著作，作品"
+    },
+    {
+      "slug": "yard",
+      "lemma": "yard",
+      "pos": "n.",
+      "gloss": "院子；园圃"
+    },
+    {
+      "slug": "yet",
+      "lemma": "yet",
+      "pos": "adv. & conj.",
+      "gloss": "(用于否定句和疑问句)还；但是"
+    },
+    {
+      "slug": "yoga",
+      "lemma": "yoga",
+      "pos": "n.",
+      "gloss": "瑜伽"
+    },
+    {
+      "slug": "yogurt",
+      "lemma": "yogurt",
+      "pos": "n.",
+      "gloss": "酸奶 (=yoghurt)"
+    },
+    {
+      "slug": "yourself",
+      "lemma": "yourself",
+      "pos": "pron.",
+      "gloss": "(pl. yourselves) 你自己；您自己"
+    },
+    {
+      "slug": "zone",
+      "lemma": "zone",
+      "pos": "n.",
+      "gloss": "区；地带"
+    }
+  ]
+}
