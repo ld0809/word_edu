@@ -358,7 +358,7 @@ describe('learning MVP routes', () => {
     )
   })
 
-  it('blocks middle school but saves elementary and high school stages', async () => {
+  it('saves elementary, middle, and high school stages', async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const path = pathOf(input)
       if (path === '/api/auth/me') {
@@ -379,12 +379,13 @@ describe('learning MVP routes', () => {
     renderAt('/onboarding/stage')
     await screen.findByRole('heading', { name: '选择你的学习阶段' })
 
-    // 初中暂未开放：提示并禁用提交
+    // 初中已开放：可选并启用提交
     await user.click(screen.getByRole('radio', { name: /初中/ }))
-    expect(screen.getByRole('alert')).toHaveTextContent('当前仅支持小学与高中阶段学习')
-    expect(screen.getByRole('button', { name: '开始学习' })).toBeDisabled()
+    expect(
+      await screen.findByRole('button', { name: '开始学习' }),
+    ).toBeEnabled()
 
-    // 小学已开放：不再出现告警
+    // 小学也已开放
     await user.click(screen.getByRole('radio', { name: /小学/ }))
     expect(
       await screen.findByRole('button', { name: '开始学习' }),

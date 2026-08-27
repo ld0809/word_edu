@@ -7,8 +7,9 @@ export interface TextbookMeta {
 
 /**
  * Recommended learning order: 2024 修订版三年级上 → 六年级上, then the legacy
- * 五下/六下 (no 2024 revision published yet), then 必修一 → 选必四. Hidden
- * legacy books stay listed so ordering helpers keep working for their words.
+ * 五下/六下 (no 2024 revision published yet), then 2024 修订版初中七上 →
+ * 九下, then 必修一 → 选必四. Hidden legacy books stay listed so ordering
+ * helpers keep working for their words.
  */
 export const TEXTBOOK_ORDER = [
   'pep-2024-3a',
@@ -25,6 +26,12 @@ export const TEXTBOOK_ORDER = [
   'pep-primary-4b',
   'pep-primary-5a',
   'pep-primary-6a',
+  'pep-2024-7a',
+  'pep-2024-7b',
+  'pep-2024-8a',
+  'pep-2024-8b',
+  'pep-2024-9a',
+  'pep-2024-9b',
   'pep-2019-b1',
   'pep-2019-b2',
   'pep-2019-b3',
@@ -35,7 +42,7 @@ export const TEXTBOOK_ORDER = [
 ] as const
 
 /** Stages that have vocabulary content in the database. */
-export const SUPPORTED_STAGES = ['elementary', 'high'] as const
+export const SUPPORTED_STAGES = ['elementary', 'middle', 'high'] as const
 
 /**
  * Legacy primary books hidden from user-facing textbook pickers because the
@@ -78,6 +85,12 @@ const TEXTBOOK_LABELS: Record<string, string> = {
   'pep-2024-4b': '四年级下（2024）',
   'pep-2024-5a': '五年级上（2024）',
   'pep-2024-6a': '六年级上（2024）',
+  'pep-2024-7a': '七年级上（2024）',
+  'pep-2024-7b': '七年级下（2024）',
+  'pep-2024-8a': '八年级上（2024）',
+  'pep-2024-8b': '八年级下（2024）',
+  'pep-2024-9a': '九年级上（2024）',
+  'pep-2024-9b': '九年级下（2024）',
   'pep-2019-b1': '必修一',
   'pep-2019-b2': '必修二',
   'pep-2019-b3': '必修三',
@@ -114,35 +127,48 @@ export const AVAILABLE_TEXTBOOK_ORDER: readonly string[] = (
   TEXTBOOK_ORDER as readonly string[]
 ).filter((id) => !isTextbookDeprecated(id))
 
-/** Learning stage a textbook belongs to; pep-primary-* and pep-2024-* books are elementary, the rest senior high. */
-export function textbookStage(textbookId: string): 'elementary' | 'high' {
-  return textbookId.startsWith('pep-primary-') || textbookId.startsWith('pep-2024-')
-    ? 'elementary'
-    : 'high'
+/**
+ * Learning stage a textbook belongs to: pep-primary-* and pep-2024-(3-6)[ab]
+ * are elementary, pep-2024-(7-9)[ab] are middle, pep-2019-* are senior high.
+ */
+export function textbookStage(textbookId: string): 'elementary' | 'middle' | 'high' {
+  const match = /^pep-2024-(\d)[ab]$/.exec(textbookId)
+  if (match) {
+    const grade = parseInt(match[1], 10)
+    return grade <= 6 ? 'elementary' : 'middle'
+  }
+  if (textbookId.startsWith('pep-primary-')) return 'elementary'
+  return 'high'
 }
 
 /**
  * Stage bucket used for grouping on the landing page and in any UI surface that
- * asks "which school stage is this book from?" pep-primary-* / pep-2024-*
- * primary books all share `primary`; pep-2019-* senior high books use `high`.
+ * asks "which school stage is this book from?" pep-primary-* / pep-2024-(3-6)[ab]
+ * primary books all share `primary`; pep-2024-(7-9)[ab] middle school books use
+ * `middle`; pep-2019-* senior high books use `high`.
  */
 export interface TextbookGradeGroup {
-  id: 'primary' | 'high'
+  id: 'primary' | 'middle' | 'high'
   label: string
 }
 
 const GRADE_GROUP_PRIMARY: TextbookGradeGroup = { id: 'primary', label: '小学' }
+const GRADE_GROUP_MIDDLE: TextbookGradeGroup = { id: 'middle', label: '初中' }
 const GRADE_GROUP_HIGH: TextbookGradeGroup = { id: 'high', label: '高中' }
 
 export function textbookGradeGroup(textbookId: string): TextbookGradeGroup {
-  return textbookStage(textbookId) === 'elementary' ? GRADE_GROUP_PRIMARY : GRADE_GROUP_HIGH
+  const stage = textbookStage(textbookId)
+  if (stage === 'elementary') return GRADE_GROUP_PRIMARY
+  if (stage === 'middle') return GRADE_GROUP_MIDDLE
+  return GRADE_GROUP_HIGH
 }
 
 /** Display order for stage buckets on landing pages. */
-export const GRADE_GROUP_ORDER: readonly TextbookGradeGroup['id'][] = ['primary', 'high']
+export const GRADE_GROUP_ORDER: readonly TextbookGradeGroup['id'][] = ['primary', 'middle', 'high']
 
 /** Stable lookup table used by the UI to label stage buckets in order. */
 export const GRADE_GROUPS: Record<TextbookGradeGroup['id'], TextbookGradeGroup> = {
   primary: GRADE_GROUP_PRIMARY,
+  middle: GRADE_GROUP_MIDDLE,
   high: GRADE_GROUP_HIGH,
 }

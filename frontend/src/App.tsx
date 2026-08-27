@@ -22,9 +22,9 @@ import { StageSelectionPage } from './pages/StageSelectionPage'
 import { WordDetailPage } from './pages/WordDetailPage'
 import { WordsIndexPage } from './pages/WordsIndexPage'
 
-const SUPPORTED_STAGES = ['elementary', 'high']
+const SUPPORTED_STAGES = ['elementary', 'middle', 'high']
 
-function isSupportedStage(stage: string | null | undefined): stage is 'elementary' | 'high' {
+function isSupportedStage(stage: string | null | undefined): stage is 'elementary' | 'middle' | 'high' {
   return stage !== null && stage !== undefined && SUPPORTED_STAGES.includes(stage)
 }
 

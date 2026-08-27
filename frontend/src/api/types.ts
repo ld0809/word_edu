@@ -241,7 +241,7 @@ export interface PublicTextbookSummary {
   label: string
   badge: string
   wordCount: number
-  gradeGroupId: 'primary' | 'high'
+  gradeGroupId: 'primary' | 'middle' | 'high'
   gradeGroupLabel: string
 }
 

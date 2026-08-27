@@ -84,11 +84,18 @@ describe('learning API', () => {
 
     await agent.get('/api/auth/me').expect(200, registration.body)
 
-    const unsupported = await agent
+    // 'middle' is now a supported stage (PEP 2024 middle school vocabulary)
+    const middleStage = await agent
       .patch('/api/users/me/stage')
       .send({ stage: 'middle' })
-      .expect(422)
-    expect(unsupported.body.code).toBe('STAGE_NOT_SUPPORTED')
+      .expect(200)
+    expect(middleStage.body.user.learningStage).toBe('middle')
+
+    // An invalid stage value is rejected by the DTO validation pipe
+    await agent
+      .patch('/api/users/me/stage')
+      .send({ stage: 'kindergarten' })
+      .expect(400)
 
     const stage = await agent.patch('/api/users/me/stage').send({ stage: 'high' }).expect(200)
     expect(stage.body.user.learningStage).toBe('high')

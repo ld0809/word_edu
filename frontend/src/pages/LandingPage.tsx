@@ -11,7 +11,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle'
 const features = [
   {
     title: '教材词汇全覆盖',
-    detail: '人教版小学（2024 修订版与旧版）与高中英语教材共 14 册，按单元编排，与课堂进度同步。',
+    detail: '人教版小学（2024 修订版与旧版）、初中（2024 修订版）与高中英语教材共 27 册，按单元编排，与课堂进度同步。',
   },
   {
     title: '间隔重复记忆',
@@ -23,7 +23,7 @@ const features = [
   },
 ]
 
-const GRADE_GROUP_ORDER: PublicTextbookSummary['gradeGroupId'][] = ['primary', 'high']
+const GRADE_GROUP_ORDER: PublicTextbookSummary['gradeGroupId'][] = ['primary', 'middle', 'high']
 
 export function LandingPage() {
   useDocumentTitle('知词 · 英语单词学习，人教版小学与高中全覆盖')
@@ -54,6 +54,7 @@ export function LandingPage() {
   const booksByGrade = useMemo(() => {
     const groups: Record<PublicTextbookSummary['gradeGroupId'], PublicTextbookSummary[]> = {
       primary: [],
+      middle: [],
       high: [],
     }
     for (const book of landing?.textbooks ?? []) {

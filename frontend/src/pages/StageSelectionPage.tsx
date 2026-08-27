@@ -22,7 +22,7 @@ const stages = [
   {
     value: 'middle' as const,
     title: '初中',
-    detail: '核心词汇与语法积累',
+    detail: '人教版初中英语（2024 修订版）七至九年级词汇',
     icon: <ExperimentOutlined aria-hidden="true" />,
   },
   {
@@ -33,7 +33,7 @@ const stages = [
   },
 ]
 
-const SUPPORTED_STAGES: LearningStage[] = ['elementary', 'high']
+const SUPPORTED_STAGES: LearningStage[] = ['elementary', 'middle', 'high']
 
 export function StageSelectionPage() {
   useDocumentTitle('选择学习阶段 · 知词')
@@ -103,8 +103,8 @@ export function StageSelectionPage() {
             <Alert
               type="warning"
               showIcon
-              title="当前仅支持小学与高中阶段学习"
-              description="初中内容正在准备中，请先选择小学或高中阶段。"
+              title="该阶段暂未开放"
+              description="请先选择小学、初中或高中阶段。"
             />
           )}
           {errorMessage && <Alert type="error" showIcon title={errorMessage} />}
