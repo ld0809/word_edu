@@ -53,9 +53,9 @@ UA = {
 }
 
 DELAY = 0.1
-TIMEOUT = 8
+TIMEOUT = 5
 MAX_RETRIES = 1
-WORKERS = 4
+WORKERS = 8
 
 
 def utc_now() -> str:
@@ -114,7 +114,10 @@ def fetch_api(lemma: str) -> list[dict]:
     for attempt in range(MAX_RETRIES + 1):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                data = json.load(r)
+                raw = r.read()
+            if not raw or not raw.strip():
+                return []
+            data = json.loads(raw)
             break
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -123,7 +126,7 @@ def fetch_api(lemma: str) -> list[dict]:
                 time.sleep(1.0 * (attempt + 1))
                 continue
             return []
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
             if attempt < MAX_RETRIES:
                 time.sleep(1.0 * (attempt + 1))
                 continue
@@ -235,6 +238,16 @@ def main() -> None:
                         (entry_id, p["variant"], p["text"], src, "pending")
                     )
             if done % 50 == 0 or done == len(rows):
+                # Incremental write: flush accumulated rows to DB
+                if not args.dry_run and insert_rows:
+                    conn.executemany(
+                        """INSERT OR IGNORE INTO pronunciations
+                           (entry_id, variant, ipa, source_id, verification_status)
+                           VALUES (?, ?, ?, ?, ?)""",
+                        insert_rows,
+                    )
+                    conn.commit()
+                    insert_rows.clear()
                 print(f"  [{done}/{len(rows)}] api={api_hits} cmu={cmu_hits} miss={len(missed)}", flush=True)
 
     print(f"api hits: {api_hits}, cmu fallback: {cmu_hits}, missed: {len(missed)}")
