@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-08-26T02:56:36Z",
+  "generated_at": "2026-08-29T06:03:01Z",
   "database": "db/pep_senior_high_english.sqlite",
   "textbook_id": null,
-  "status": "fail",
+  "status": "pass",
   "checks": {
     "sqlite_integrity": true,
     "foreign_keys_enabled": true,
@@ -20,7 +20,7 @@
     "official_ipa_clean": true,
     "official_display_order_strict": true,
     "official_display_order_matches_normalized_lemma": true,
-    "edge_tts_audio_complete": false,
+    "edge_tts_audio_complete": true,
     "tatoeba_examples_auditable": true,
     "form_examples_auditable": true
   },
@@ -30,8 +30,8 @@
     "entries": 6353,
     "senses": 6691,
     "forms": 6354,
-    "pronunciations": 5446,
-    "audio_enrichments": 4179,
+    "pronunciations": 7318,
+    "audio_enrichments": 6377,
     "rejections": 72,
     "examples": 4244
   },
@@ -166,20 +166,15 @@
   },
   "edge_tts_audio": {
     "source_present": true,
-    "rows": 4155,
-    "entries_with_audio": 4155,
+    "rows": 6353,
+    "entries_with_audio": 6353,
     "expected_entries": 6353,
     "missing_files": 0,
     "bad_status": 0,
     "source_ids": [
       "source-edge-tts"
     ],
-    "incomplete_sources": [
-      {
-        "source_id": "source-edge-tts",
-        "entries_with_audio": 4155
-      }
-    ]
+    "incomplete_sources": []
   },
   "tatoeba_examples": {
     "table_present": true,
@@ -212,9 +207,7 @@
     "duplicate_rows": 0,
     "auditable": true
   },
-  "failures": [
-    "edge TTS audio incomplete: entries=4155/6353, missing_files=0, bad_status=0, incomplete_sources=[{'source_id': 'source-edge-tts', 'entries_with_audio': 4155}]"
-  ],
+  "failures": [],
   "notes": [
     "A passing integrity/coverage check does not turn the internet-collected source into an official textbook source.",
     "The database intentionally contains pending records and a rejected malformed source row.",
